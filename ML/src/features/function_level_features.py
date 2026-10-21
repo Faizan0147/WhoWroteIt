@@ -1,7 +1,7 @@
 
 import ast
 import pandas as pd
-from basic_features import calculate_basic_features
+from ML.src.features.basic_features import calculate_basic_features
 
 
 def extract_function_features(code):
@@ -48,7 +48,7 @@ def greet(name):
 
     # Save the DataFrame as a CSV file
     df.to_csv(
-        "data/processed/sample_function_features.csv",
+        "ML/data/processed/sample_function_features.csv",
         index=False
     )
 
