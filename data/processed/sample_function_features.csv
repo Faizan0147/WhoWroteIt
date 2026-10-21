@@ -1,0 +1,4 @@
+total_lines,non_empty_lines,character_count,function_count,if_count,for_count,while_count,comment_count,function_name,line_number
+2,2,31,1,0,0,0,0,add,2
+2,2,47,1,0,0,0,0,is_even,5
+3,3,65,1,0,0,0,0,greet,8
