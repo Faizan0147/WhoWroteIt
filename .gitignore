@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ML dataset files (keep large raw datasets out of Git)
+ML/data/raw/
+
+# Generated ML outputs (optional)
+# ML/data/processed/
