@@ -1,4 +1,4 @@
-"""Combined features per function (#40)."""
+"""Combined features per function """
 import textwrap
 
 from ML.src.parsing.source_parser import parse_source
@@ -17,7 +17,7 @@ def extract_all_features(func) -> dict:
 
 
 def extract_file_features(source: str) -> list:
-    """One record per function. Empty list = no functions (SR-13)."""
+    """One record per function. Empty list = no functions"""
     parsed = parse_source(source)
     if not parsed.is_valid:
         raise ValueError(parsed.error_message)
