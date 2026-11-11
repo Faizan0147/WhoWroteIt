@@ -1,5 +1,5 @@
-from src.parsing.source_parser import parse_source
-from src.parsing.function_extractor import extract_functions
+from ML.src.parsing.source_parser import parse_source
+from ML.src.parsing.function_extractor import extract_functions
 
 CODE = '''
 def add(a, b=2, *args, **kwargs):

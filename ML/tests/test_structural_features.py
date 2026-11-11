@@ -1,6 +1,6 @@
-from src.parsing.source_parser import parse_source
-from src.parsing.function_extractor import extract_functions
-from src.features.structural_features import extract_structural_features
+from ML.src.parsing.source_parser import parse_source
+from ML.src.parsing.function_extractor import extract_functions
+from ML.src.features.structural_features import extract_structural_features
 
 CODE = '''
 def simple(a, b):

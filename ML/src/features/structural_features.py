@@ -45,7 +45,7 @@ def _decision_weight(node) -> int:
 
 
 def extract_structural_features(func) -> StructuralFeatures:
-    """func is a FunctionInfo from src.parsing.function_extractor."""
+    """func is a FunctionInfo from ML.src.parsing.function_extractor."""
     depths = []
     internal_nodes = 0
     child_total = 0
