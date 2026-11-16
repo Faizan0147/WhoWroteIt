@@ -1,0 +1,7 @@
+﻿"Model","Evaluation","Accuracy","AI_Precision","AI_Recall","AI_F1","ROC_AUC"
+"Logistic Regression","Original test comparison","64.12","37.07","75.44","49.71","Not available"
+"Random Forest","Original test comparison","73.81","44.04","42.11","43.05","Not available"
+"Gradient Boosting","Original test comparison","77.53","59.26","14.04","22.7","Not available"
+"Tuned Logistic Regression","Tuned test comparison","64.33","37.23","75.44","49.86","Not available"
+"Tuned Random Forest","Tuned test comparison","68.04","37.87","56.14","45.23","Not available"
+"Final TF-IDF + Logistic Regression","5-fold grouped CV","72.83","47.55","67.1","55.66","79.09"

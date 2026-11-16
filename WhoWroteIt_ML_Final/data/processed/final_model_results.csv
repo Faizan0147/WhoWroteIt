@@ -1,0 +1,2 @@
+﻿"Model","Evaluation","Accuracy","Balanced_Accuracy","AI_Precision","AI_Recall","AI_F1_Score","ROC_AUC","Decision_Threshold"
+"TF-IDF + Logistic Regression","5-fold Stratified Group Cross-Validation","72.83","70.94","47.55","67.1","55.66","79.09","Fold-specific"
