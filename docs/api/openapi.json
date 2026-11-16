@@ -12,7 +12,7 @@
           "auth"
         ],
         "summary": "Register",
-        "description": "Create a Student account (SR-02). 409 `USERNAME_TAKEN` / `EMAIL_TAKEN` (case-insensitive).",
+        "description": "Create a Student account (SR-02). 409 `USERNAME_TAKEN` / `EMAIL_TAKEN` (case-insensitive);\n422 `INVALID_EMAIL_DOMAIN` for a non-institutional e-mail.",
         "operationId": "register_api_v1_auth_register_post",
         "requestBody": {
           "content": {
@@ -1926,8 +1926,9 @@
             "type": "string",
             "maxLength": 50,
             "minLength": 3,
+            "pattern": "^[A-Za-z0-9._-]+$",
             "title": "Username",
-            "description": "Student ID for students, e.g. CS-086"
+            "description": "Student ID for students, e.g. CS-086. Letters, digits, . _ - only"
           },
           "email": {
             "type": "string",

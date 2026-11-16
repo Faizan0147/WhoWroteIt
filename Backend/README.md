@@ -21,7 +21,8 @@ FastAPI + PostgreSQL (Neon) backend for the AI-vs-Human Code Authorship Detector
    pip install -r requirements.txt
 ```
 
-4. Copy `.env.example` to `.env` and set your database URLs. Never commit `.env`.
+4. Copy `.env.example` to `.env`, set your database URLs and a `JWT_SECRET` (the file shows how to
+   generate one). Never commit `.env`.
 
 5. Create the tables (run again whenever new migrations arrive):
 ```

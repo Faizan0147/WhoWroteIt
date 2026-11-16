@@ -6,6 +6,8 @@ alembic
 pydantic-settings
 python-dotenv
 python-multipart
+argon2-cffi
+PyJWT
 
 
 
