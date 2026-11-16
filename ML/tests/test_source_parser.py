@@ -1,4 +1,4 @@
-from src.parsing.source_parser import parse_source, parse_file
+from ML.src.parsing.source_parser import parse_source, parse_file
 
 
 def test_valid_code():
