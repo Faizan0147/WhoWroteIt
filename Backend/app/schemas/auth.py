@@ -1,0 +1,35 @@
+"""Registration and login (SR-01, SR-02)."""
+from pydantic import BaseModel, Field
+
+from .common import OrmModel, Role
+
+EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+
+
+class RegisterRequest(BaseModel):
+    """Self-registration always creates a Student. Instructors and admins are created by an admin (SR-05)."""
+
+    username: str = Field(min_length=3, max_length=50, description="Student ID for students, e.g. CS-086")
+    email: str = Field(max_length=120, pattern=EMAIL_PATTERN, description="Institutional e-mail")
+    password: str = Field(min_length=8, max_length=128)
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=50)
+    password: str = Field(min_length=1, max_length=128)
+
+
+class UserOut(OrmModel):
+    user_id: int
+    username: str
+    email: str
+    role: Role
+
+
+class TokenResponse(BaseModel):
+    """Send the token on every later request as `Authorization: Bearer <access_token>`."""
+
+    access_token: str
+    token_type: str = "bearer"
+    expires_in: int = Field(description="Seconds until the token expires")
+    user: UserOut

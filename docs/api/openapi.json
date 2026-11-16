@@ -1,0 +1,2404 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WhoWroteIt API",
+    "description": "\nDecision support for detecting AI-generated Python code. The system never makes the final decision.\n\n* **Auth:** `POST /api/v1/auth/login` returns a JWT. Send it as `Authorization: Bearer <token>`.\n* **Errors:** every error body is `{\"error\": {\"code\": \"<MACHINE_CODE>\", \"message\": \"<text>\"}}`.\n* **Roles:** Students only upload and see processing state. Instructors see results of their own\n  assignments only (403 otherwise). Admins manage users, the classifier and thresholds.\n* **Rate limit:** 50 requests/min per user (429 `TOO_MANY_REQUESTS` with `Retry-After`).\n  Poll `/submissions/{id}/status` at most every 2 seconds.\n* Admin, analytics and classifier/config endpoints are added by their owners in the same format.\n",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Register",
+        "description": "Create a Student account (SR-02). 409 `USERNAME_TAKEN` / `EMAIL_TAKEN` (case-insensitive).",
+        "operationId": "register_api_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "description": "Log in (SR-01). 401 `INVALID_CREDENTIALS`; 403 `ACCOUNT_LOCKED` after 5 failures for 30 min (SR-03)\nor `ACCOUNT_INACTIVE`.",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Me",
+        "description": "The logged-in user; the frontend uses `role` to choose the dashboard.",
+        "operationId": "me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assignments": {
+      "get": {
+        "tags": [
+          "assignments"
+        ],
+        "summary": "List Assignments",
+        "description": "Students: every assignment (to choose one for upload). Instructors: only their own. Admins: all.",
+        "operationId": "list_assignments_api_v1_assignments_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AssignmentOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Assignments Api V1 Assignments Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "assignments"
+        ],
+        "summary": "Create Assignment",
+        "description": "Instructors only (SR-25). The caller becomes the owner.",
+        "operationId": "create_assignment_api_v1_assignments_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assignments/{assignment_id}": {
+      "get": {
+        "tags": [
+          "assignments"
+        ],
+        "summary": "Get Assignment",
+        "operationId": "get_assignment_api_v1_assignments__assignment_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assignment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Assignment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "assignments"
+        ],
+        "summary": "Update Assignment",
+        "description": "Owner instructor only; 403 `NOT_YOUR_ASSIGNMENT` otherwise (SR-04).",
+        "operationId": "update_assignment_api_v1_assignments__assignment_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assignment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Assignment Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignmentOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/assignments/{assignment_id}/submissions": {
+      "post": {
+        "tags": [
+          "submissions"
+        ],
+        "summary": "Upload Submission",
+        "description": "Students only; one `.py` file per upload (SR-06). Rejected, never analysed (SR-07), with codes\n`FILE_TOO_LARGE` (413), `NOT_PYTHON_FILE`, `EMPTY_FILE`, `NOT_UTF8`, `SYNTAX_ERROR` (400, message names\nthe line). Same file again for the same assignment: 409 `DUPLICATE_SUBMISSION` (SR-08).",
+        "operationId": "upload_submission_api_v1_assignments__assignment_id__submissions_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assignment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Assignment Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_submission_api_v1_assignments__assignment_id__submissions_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmissionAccepted"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Content Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "submissions"
+        ],
+        "summary": "Submission Queue",
+        "description": "Review queue sorted by risk (SR-20). Owner instructor or admin.",
+        "operationId": "submission_queue_api_v1_assignments__assignment_id__submissions_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assignment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Assignment Id"
+            }
+          },
+          {
+            "name": "verdict",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Human",
+                    "AI_Generated",
+                    "Needs_Review"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Verdict"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Pending",
+                    "Processed",
+                    "Needs_Review",
+                    "Reviewed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueuePage"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/me/submissions": {
+      "get": {
+        "tags": [
+          "submissions"
+        ],
+        "summary": "My Submissions",
+        "description": "Students: their own uploads with processing state only, never verdicts.",
+        "operationId": "my_submissions_api_v1_me_submissions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/StudentSubmissionOut"
+                  },
+                  "type": "array",
+                  "title": "Response My Submissions Api V1 Me Submissions Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/submissions/{submission_id}/status": {
+      "get": {
+        "tags": [
+          "submissions"
+        ],
+        "summary": "Submission Status",
+        "description": "Poll after upload (NFR-01). The owner student, the assignment's instructor, or an admin.",
+        "operationId": "submission_status_api_v1_submissions__submission_id__status_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmissionStatusOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}": {
+      "get": {
+        "tags": [
+          "submissions"
+        ],
+        "summary": "Submission Detail",
+        "description": "File verdict, per-function verdicts and plagiarism matches (SR-21). Owner instructor or admin.",
+        "operationId": "submission_detail_api_v1_submissions__submission_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmissionDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/functions/{function_id}": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Function Detail",
+        "description": "Source snippet, the 12 feature values, verdict and plagiarism matches (SR-22).\nTop contributing features (explainability) are added by the ML owner.",
+        "operationId": "function_detail_api_v1_functions__function_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "function_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Function Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FunctionDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/override": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "summary": "Override Verdict",
+        "description": "Owner instructor only (SR-23). 409 `NOT_PROCESSED` while still Pending.",
+        "operationId": "override_verdict_api_v1_submissions__submission_id__override_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OverrideRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewActionOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/escalate": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "summary": "Escalate Submission",
+        "description": "Owner instructor only (SR-24). Sets `is_escalated`.",
+        "operationId": "escalate_submission_api_v1_submissions__submission_id__escalate_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EscalateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewActionOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/v1/submissions/{submission_id}/review-actions": {
+      "get": {
+        "tags": [
+          "review"
+        ],
+        "summary": "Review Actions",
+        "description": "Audit trail of overrides and escalations, oldest first (NFR-18).",
+        "operationId": "review_actions_api_v1_submissions__submission_id__review_actions_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReviewActionOut"
+                  },
+                  "title": "Response Review Actions Api V1 Submissions  Submission Id  Review Actions Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssignmentCreate": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "AssignmentCreate"
+      },
+      "AssignmentOut": {
+        "properties": {
+          "assignment_id": {
+            "type": "integer",
+            "title": "Assignment Id"
+          },
+          "instructor_id": {
+            "type": "integer",
+            "title": "Instructor Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assignment_id",
+          "instructor_id",
+          "title",
+          "description",
+          "due_date"
+        ],
+        "title": "AssignmentOut"
+      },
+      "AssignmentUpdate": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "due_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Date"
+          }
+        },
+        "type": "object",
+        "title": "AssignmentUpdate",
+        "description": "Only the fields that are sent are changed."
+      },
+      "Body_upload_submission_api_v1_assignments__assignment_id__submissions_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_submission_api_v1_assignments__assignment_id__submissions_post"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "description": "Body of every error response."
+      },
+      "EscalateRequest": {
+        "properties": {
+          "remark": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Remark"
+          }
+        },
+        "type": "object",
+        "required": [
+          "remark"
+        ],
+        "title": "EscalateRequest"
+      },
+      "FeatureValues": {
+        "properties": {
+          "identifier_avg_length": {
+            "type": "number",
+            "title": "Identifier Avg Length"
+          },
+          "naming_convention_ratio": {
+            "type": "number",
+            "title": "Naming Convention Ratio"
+          },
+          "comment_density": {
+            "type": "number",
+            "title": "Comment Density"
+          },
+          "docstring_present": {
+            "type": "boolean",
+            "title": "Docstring Present"
+          },
+          "avg_line_length": {
+            "type": "number",
+            "title": "Avg Line Length"
+          },
+          "empty_line_ratio": {
+            "type": "number",
+            "title": "Empty Line Ratio"
+          },
+          "ast_depth_avg": {
+            "type": "number",
+            "title": "Ast Depth Avg"
+          },
+          "ast_depth_max": {
+            "type": "integer",
+            "title": "Ast Depth Max"
+          },
+          "branching_factor": {
+            "type": "number",
+            "title": "Branching Factor"
+          },
+          "nesting_depth_max": {
+            "type": "integer",
+            "title": "Nesting Depth Max"
+          },
+          "decision_points": {
+            "type": "integer",
+            "title": "Decision Points"
+          },
+          "params_per_function": {
+            "type": "integer",
+            "title": "Params Per Function"
+          }
+        },
+        "type": "object",
+        "required": [
+          "identifier_avg_length",
+          "naming_convention_ratio",
+          "comment_density",
+          "docstring_present",
+          "avg_line_length",
+          "empty_line_ratio",
+          "ast_depth_avg",
+          "ast_depth_max",
+          "branching_factor",
+          "nesting_depth_max",
+          "decision_points",
+          "params_per_function"
+        ],
+        "title": "FeatureValues",
+        "description": "The 12 features used for the verdict (SR-12, SR-22)."
+      },
+      "FunctionDetail": {
+        "properties": {
+          "function_id": {
+            "type": "integer",
+            "title": "Function Id"
+          },
+          "submission_id": {
+            "type": "integer",
+            "title": "Submission Id"
+          },
+          "function_name": {
+            "type": "string",
+            "title": "Function Name"
+          },
+          "start_line": {
+            "type": "integer",
+            "title": "Start Line"
+          },
+          "end_line": {
+            "type": "integer",
+            "title": "End Line"
+          },
+          "source_snippet": {
+            "type": "string",
+            "title": "Source Snippet"
+          },
+          "features": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeatureValues"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FunctionVerdictOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/MatchedFunctionOut"
+            },
+            "type": "array",
+            "title": "Matches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "function_id",
+          "submission_id",
+          "function_name",
+          "start_line",
+          "end_line",
+          "source_snippet",
+          "features",
+          "verdict",
+          "matches"
+        ],
+        "title": "FunctionDetail"
+      },
+      "FunctionSummary": {
+        "properties": {
+          "function_id": {
+            "type": "integer",
+            "title": "Function Id"
+          },
+          "function_name": {
+            "type": "string",
+            "title": "Function Name"
+          },
+          "start_line": {
+            "type": "integer",
+            "title": "Start Line"
+          },
+          "end_line": {
+            "type": "integer",
+            "title": "End Line"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FunctionVerdictOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until classified"
+          }
+        },
+        "type": "object",
+        "required": [
+          "function_id",
+          "function_name",
+          "start_line",
+          "end_line",
+          "verdict"
+        ],
+        "title": "FunctionSummary"
+      },
+      "FunctionVerdictOut": {
+        "properties": {
+          "predicted_label": {
+            "type": "string",
+            "enum": [
+              "Human",
+              "AI_Generated"
+            ],
+            "title": "Predicted Label"
+          },
+          "confidence_score": {
+            "type": "number",
+            "title": "Confidence Score",
+            "description": "0.0 - 1.0"
+          },
+          "needs_review": {
+            "type": "boolean",
+            "title": "Needs Review",
+            "description": "True when confidence is below the threshold (SR-17)"
+          },
+          "flagged": {
+            "type": "boolean",
+            "title": "Flagged",
+            "description": "AI_Generated and not needs_review: highlight in the UI"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "classified_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Classified At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "predicted_label",
+          "confidence_score",
+          "needs_review",
+          "flagged",
+          "model_version",
+          "classified_at"
+        ],
+        "title": "FunctionVerdictOut"
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "MatchedFunctionOut": {
+        "properties": {
+          "function_id": {
+            "type": "integer",
+            "title": "Function Id",
+            "description": "Function in this submission"
+          },
+          "other_function_id": {
+            "type": "integer",
+            "title": "Other Function Id"
+          },
+          "other_function_name": {
+            "type": "string",
+            "title": "Other Function Name"
+          },
+          "function_similarity": {
+            "type": "number",
+            "title": "Function Similarity",
+            "description": "0 - 100"
+          }
+        },
+        "type": "object",
+        "required": [
+          "function_id",
+          "other_function_id",
+          "other_function_name",
+          "function_similarity"
+        ],
+        "title": "MatchedFunctionOut"
+      },
+      "OverrideRequest": {
+        "properties": {
+          "remark": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Remark"
+          },
+          "new_verdict": {
+            "type": "string",
+            "enum": [
+              "Human",
+              "AI_Generated",
+              "Needs_Review"
+            ],
+            "title": "New Verdict"
+          }
+        },
+        "type": "object",
+        "required": [
+          "remark",
+          "new_verdict"
+        ],
+        "title": "OverrideRequest",
+        "description": "The original system verdict is kept in the audit record; the submission becomes Reviewed."
+      },
+      "QueueItem": {
+        "properties": {
+          "submission_id": {
+            "type": "integer",
+            "title": "Submission Id"
+          },
+          "student_id": {
+            "type": "integer",
+            "title": "Student Id"
+          },
+          "student_username": {
+            "type": "string",
+            "title": "Student Username"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "upload_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Upload Timestamp"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Pending",
+              "Processed",
+              "Needs_Review",
+              "Reviewed"
+            ],
+            "title": "Status"
+          },
+          "aggregate_verdict": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Human",
+                  "AI_Generated",
+                  "Needs_Review"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aggregate Verdict",
+            "description": "Null while Pending"
+          },
+          "aggregate_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aggregate Confidence",
+            "description": "0.0 - 1.0, length-weighted (SR-19)"
+          },
+          "plagiarism_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plagiarism Score",
+            "description": "0 - 100, highest pair score (SR-15)"
+          },
+          "flagged_function_count": {
+            "type": "integer",
+            "title": "Flagged Function Count"
+          },
+          "needs_review_function_count": {
+            "type": "integer",
+            "title": "Needs Review Function Count"
+          },
+          "is_escalated": {
+            "type": "boolean",
+            "title": "Is Escalated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "submission_id",
+          "student_id",
+          "student_username",
+          "filename",
+          "upload_timestamp",
+          "status",
+          "aggregate_verdict",
+          "aggregate_confidence",
+          "plagiarism_score",
+          "flagged_function_count",
+          "needs_review_function_count",
+          "is_escalated"
+        ],
+        "title": "QueueItem"
+      },
+      "QueuePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/QueueItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "QueuePage",
+        "description": "Sorted by risk: flagged functions first, then plagiarism score (SR-20)."
+      },
+      "RegisterRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 3,
+            "title": "Username",
+            "description": "Student ID for students, e.g. CS-086"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "title": "Email",
+            "description": "Institutional e-mail"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "email",
+          "password"
+        ],
+        "title": "RegisterRequest",
+        "description": "Self-registration always creates a Student. Instructors and admins are created by an admin (SR-05)."
+      },
+      "ReviewActionOut": {
+        "properties": {
+          "action_id": {
+            "type": "integer",
+            "title": "Action Id"
+          },
+          "submission_id": {
+            "type": "integer",
+            "title": "Submission Id"
+          },
+          "instructor_id": {
+            "type": "integer",
+            "title": "Instructor Id"
+          },
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "Override",
+              "Escalate"
+            ],
+            "title": "Action Type"
+          },
+          "original_verdict": {
+            "type": "string",
+            "enum": [
+              "Human",
+              "AI_Generated",
+              "Needs_Review"
+            ],
+            "title": "Original Verdict"
+          },
+          "new_verdict": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Human",
+                  "AI_Generated",
+                  "Needs_Review"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Verdict"
+          },
+          "remark": {
+            "type": "string",
+            "title": "Remark"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_id",
+          "submission_id",
+          "instructor_id",
+          "action_type",
+          "original_verdict",
+          "new_verdict",
+          "remark",
+          "created_at"
+        ],
+        "title": "ReviewActionOut"
+      },
+      "SimilarityPairOut": {
+        "properties": {
+          "other_submission_id": {
+            "type": "integer",
+            "title": "Other Submission Id"
+          },
+          "other_student_username": {
+            "type": "string",
+            "title": "Other Student Username"
+          },
+          "similarity_score": {
+            "type": "number",
+            "title": "Similarity Score",
+            "description": "0 - 100"
+          },
+          "is_flagged": {
+            "type": "boolean",
+            "title": "Is Flagged",
+            "description": "similarity_score >= PLAGIARISM_ALERT_THRESHOLD"
+          },
+          "matched_functions": {
+            "items": {
+              "$ref": "#/components/schemas/MatchedFunctionOut"
+            },
+            "type": "array",
+            "title": "Matched Functions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "other_submission_id",
+          "other_student_username",
+          "similarity_score",
+          "is_flagged",
+          "matched_functions"
+        ],
+        "title": "SimilarityPairOut"
+      },
+      "StudentSubmissionOut": {
+        "properties": {
+          "submission_id": {
+            "type": "integer",
+            "title": "Submission Id"
+          },
+          "assignment_id": {
+            "type": "integer",
+            "title": "Assignment Id"
+          },
+          "assignment_title": {
+            "type": "string",
+            "title": "Assignment Title"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "upload_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Upload Timestamp"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "Processing",
+              "Complete"
+            ],
+            "title": "State"
+          }
+        },
+        "type": "object",
+        "required": [
+          "submission_id",
+          "assignment_id",
+          "assignment_title",
+          "filename",
+          "upload_timestamp",
+          "state"
+        ],
+        "title": "StudentSubmissionOut",
+        "description": "A student's own upload, as listed in GET /me/submissions."
+      },
+      "SubmissionAccepted": {
+        "properties": {
+          "submission_id": {
+            "type": "integer",
+            "title": "Submission Id"
+          },
+          "assignment_id": {
+            "type": "integer",
+            "title": "Assignment Id"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "upload_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Upload Timestamp"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "Processing",
+              "Complete"
+            ],
+            "title": "State",
+            "default": "Processing"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "File accepted. Analysis has started."
+          }
+        },
+        "type": "object",
+        "required": [
+          "submission_id",
+          "assignment_id",
+          "filename",
+          "upload_timestamp"
+        ],
+        "title": "SubmissionAccepted",
+        "description": "Returned right after the file passes validation (SR-09); analysis then runs in the background."
+      },
+      "SubmissionDetail": {
+        "properties": {
+          "submission_id": {
+            "type": "integer",
+            "title": "Submission Id"
+          },
+          "assignment_id": {
+            "type": "integer",
+            "title": "Assignment Id"
+          },
+          "student_id": {
+            "type": "integer",
+            "title": "Student Id"
+          },
+          "student_username": {
+            "type": "string",
+            "title": "Student Username"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "upload_timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Upload Timestamp"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Pending",
+              "Processed",
+              "Needs_Review",
+              "Reviewed"
+            ],
+            "title": "Status"
+          },
+          "is_processing": {
+            "type": "boolean",
+            "title": "Is Processing",
+            "description": "True while Pending: show a processing state, poll /status"
+          },
+          "aggregate_verdict": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Human",
+                  "AI_Generated",
+                  "Needs_Review"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aggregate Verdict"
+          },
+          "aggregate_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aggregate Confidence"
+          },
+          "plagiarism_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plagiarism Score"
+          },
+          "is_escalated": {
+            "type": "boolean",
+            "title": "Is Escalated"
+          },
+          "scoring_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scoring Note",
+            "description": "Set when function-level scoring was not possible, e.g. no functions (SR-13)"
+          },
+          "source_code": {
+            "type": "string",
+            "title": "Source Code"
+          },
+          "functions": {
+            "items": {
+              "$ref": "#/components/schemas/FunctionSummary"
+            },
+            "type": "array",
+            "title": "Functions"
+          },
+          "similar_submissions": {
+            "items": {
+              "$ref": "#/components/schemas/SimilarityPairOut"
+            },
+            "type": "array",
+            "title": "Similar Submissions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "submission_id",
+          "assignment_id",
+          "student_id",
+          "student_username",
+          "filename",
+          "upload_timestamp",
+          "status",
+          "is_processing",
+          "aggregate_verdict",
+          "aggregate_confidence",
+          "plagiarism_score",
+          "is_escalated",
+          "scoring_note",
+          "source_code",
+          "functions",
+          "similar_submissions"
+        ],
+        "title": "SubmissionDetail"
+      },
+      "SubmissionStatusOut": {
+        "properties": {
+          "submission_id": {
+            "type": "integer",
+            "title": "Submission Id"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "Processing",
+              "Complete"
+            ],
+            "title": "State"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Pending",
+                  "Processed",
+                  "Needs_Review",
+                  "Reviewed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status",
+            "description": "Full status, only for instructors and admins; null for students"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "submission_id",
+          "state",
+          "message"
+        ],
+        "title": "SubmissionStatusOut",
+        "description": "Poll this until `state` is `Complete`. Poll at most every 2 s (rate limit: 50 requests/min)."
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In",
+            "description": "Seconds until the token expires"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "expires_in",
+          "user"
+        ],
+        "title": "TokenResponse",
+        "description": "Send the token on every later request as `Authorization: Bearer <access_token>`."
+      },
+      "UserOut": {
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "Student",
+              "Instructor",
+              "Admin"
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id",
+          "username",
+          "email",
+          "role"
+        ],
+        "title": "UserOut"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "description": "JWT from POST /api/v1/auth/login",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
