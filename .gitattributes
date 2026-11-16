@@ -1,0 +1,4 @@
+# Binary design files: never diff or convert line endings
+*.pdf binary
+*.png binary
+*.gz binary
