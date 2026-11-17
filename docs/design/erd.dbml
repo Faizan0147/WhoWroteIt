@@ -1,0 +1,145 @@
+
+Enum role_t { Student Instructor Admin }
+Enum language_t { Python }
+Enum status_t { Pending Processed Needs_Review Reviewed }
+Enum verdict_t { Human AI_Generated Needs_Review }
+Enum label_t { Human AI_Generated }
+Enum action_t { Override Escalate }
+Enum dataset_t { Whodunit DROID Other }
+Enum split_t { Train Validation Test Domain_Shift_Test }
+
+Table users {
+  user_id int [pk, increment]
+  username varchar(50) [not null, unique, note: 'unique case-insensitively; student ID for students']
+  email varchar(120) [not null, unique, note: 'unique case-insensitively']
+  password_hash varchar(255) [not null, note: 'salted hash only']
+  role role_t [not null]
+  failed_login_count int [not null, default: 0]
+  locked_until timestamptz
+  is_active boolean [not null, default: true]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table assignments {
+  assignment_id int [pk, increment]
+  instructor_id int [not null, ref: > users.user_id]
+  title varchar(150) [not null]
+  description text
+  due_date timestamptz
+}
+
+Table model_versions {
+  model_version varchar(30) [pk, note: 'e.g. rf_v1.2']
+  trained_at timestamptz [not null, default: `now()`]
+  trained_by int [ref: > users.user_id]
+  accuracy float [note: '0.0 - 1.0']
+  is_active boolean [not null, default: false, note: 'at most one row true']
+}
+
+Table submissions {
+  submission_id int [pk, increment]
+  student_id int [not null, ref: > users.user_id]
+  assignment_id int [not null, ref: > assignments.assignment_id]
+  filename varchar(255) [not null]
+  file_hash varchar(64) [not null, note: 'SHA-256, detects identical re-uploads']
+  source_code text [not null]
+  upload_timestamp timestamptz [not null, default: `now()`]
+  language language_t [not null, default: 'Python']
+  status status_t [not null, default: 'Pending']
+  aggregate_verdict verdict_t [note: 'NULL until processed']
+  aggregate_confidence float [note: '0.0 - 1.0']
+  plagiarism_score float [note: '0.0 - 100.0']
+  is_escalated boolean [not null, default: false]
+
+  indexes {
+    (student_id, assignment_id, file_hash) [unique]
+    (assignment_id, status)
+  }
+}
+
+Table functions {
+  function_id int [pk, increment]
+  submission_id int [not null, ref: > submissions.submission_id, note: 'ON DELETE CASCADE']
+  function_name varchar(128) [not null]
+  start_line int [not null]
+  end_line int [not null, note: '>= start_line']
+  source_snippet text [not null]
+}
+
+Table feature_vectors {
+  feature_vector_id int [pk, increment]
+  function_id int [not null, unique, ref: - functions.function_id, note: 'one vector per function; CASCADE']
+  identifier_avg_length float [not null]
+  naming_convention_ratio float [not null]
+  comment_density float [not null]
+  docstring_present boolean [not null]
+  avg_line_length float [not null]
+  empty_line_ratio float [not null]
+  ast_depth_avg float [not null]
+  ast_depth_max int [not null]
+  branching_factor float [not null]
+  nesting_depth_max int [not null]
+  decision_points int [not null]
+  params_per_function int [not null]
+}
+
+Table classification_verdicts {
+  verdict_id int [pk, increment]
+  function_id int [not null, unique, ref: - functions.function_id, note: 'one verdict per function; CASCADE']
+  model_version varchar(30) [not null, ref: > model_versions.model_version]
+  predicted_label label_t [not null]
+  confidence_score float [not null, note: '0.0 - 1.0']
+  needs_review boolean [not null, default: false]
+  classified_at timestamptz [not null, default: `now()`]
+}
+
+Table similarity_results {
+  similarity_id int [pk, increment]
+  submission_id_a int [not null, ref: > submissions.submission_id, note: 'CASCADE']
+  submission_id_b int [not null, ref: > submissions.submission_id, note: 'CASCADE; a < b']
+  similarity_score float [not null, note: '0.0 - 100.0']
+  is_flagged boolean [not null, default: false]
+
+  indexes {
+    (submission_id_a, submission_id_b) [unique]
+  }
+}
+
+Table similarity_matched_functions {
+  similarity_id int [not null, ref: > similarity_results.similarity_id]
+  function_id_a int [not null, ref: > functions.function_id]
+  function_id_b int [not null, ref: > functions.function_id]
+  function_similarity float [not null, note: '0.0 - 100.0']
+
+  indexes {
+    (similarity_id, function_id_a, function_id_b) [pk]
+  }
+}
+
+Table review_actions {
+  action_id int [pk, increment]
+  submission_id int [not null, ref: > submissions.submission_id, note: 'CASCADE']
+  instructor_id int [not null, ref: > users.user_id]
+  action_type action_t [not null]
+  original_verdict verdict_t [not null, note: 'system verdict kept for audit']
+  new_verdict verdict_t [note: 'required for Override, NULL for Escalate']
+  remark text [not null]
+  created_at timestamptz [not null, default: `now()`]
+}
+
+Table system_config {
+  config_key varchar(50) [pk, note: 'CONFIDENCE_THRESHOLD | PLAGIARISM_ALERT_THRESHOLD | MAX_FILE_SIZE']
+  config_value varchar(50) [not null]
+  updated_by int [ref: > users.user_id]
+  updated_at timestamptz [not null, default: `now()`]
+}
+
+// Standalone on purpose: no relationships to live data
+Table training_data_records {
+  record_id int [pk, increment]
+  source_dataset dataset_t [not null]
+  code_snippet text [not null]
+  label label_t [not null]
+  language language_t [not null, default: 'Python']
+  split split_t [not null]
+}
