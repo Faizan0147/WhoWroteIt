@@ -1,0 +1,5097 @@
+total_lines,non_empty_lines,character_count,function_count,if_count,for_count,while_count,comment_count,identifier_count,average_identifier_length,keyword_count,operator_count,whitespace_ratio,function_name,line_number,function_code,submission_id,label,problem_id,predicted_label,prediction,ai_probability,is_correct
+6,6,125,1,1,0,0,0,10,2.1,5,21,0.392,main,1,"def main():
+    N, R = map(int, input().split())
+    if N >= 10:
+        return R
+    else:
+        return R + 100 * (10 - N)",s555726174,1,p02765,0,Human-written,0.3692,False
+40,36,868,1,7,4,1,0,84,3.392857142857143,30,153,0.3122119815668203,main,3,"def main():
+  n, m, p = map(int, input().split())
+  edges = []
+  for _ in range(m):
+    a, b, c = map(int, input().split())
+    edges.append((a-1, b-1, c))  # 辺の重みの正負反転（最長路→最短路にしたいので）
+
+  dist = [INF for _ in range(n)]
+  frome = [-1 for _ in range(n)]
+  dist[0] = 0
+  for _ in range(n):
+    for edge in edges:
+      if dist[edge[0]] == INF:
+        continue
+      if dist[edge[1]] > dist[edge[0]] + edge[2]:
+        dist[edge[1]] = dist[edge[0]] + edge[2]
+        frome[edge[1]] = edge[0]
+
+  fromd = {}
+  f = n-1
+  while frome[f] != -1:
+    if f in fromd:
+      break
+    fromd[f] = frome[f]
+    f = frome[f]
+
+  is_loop = False
+  for edge in edges:
+    if dist[edge[1]] > dist[edge[0]] + edge[2]:
+      if edge[0] in fromd:
+        is_loop = True
+        break
+
+  if is_loop:
+    print(-1)
+  else:
+    if dist[-1] == INF:
+      print(-1)
+    else:
+      print(dist[-1])",s966173643,1,p02949,0,Human-written,0.2228,False
+2,2,133,1,0,0,0,0,10,9.9,2,12,0.0977443609022556,count_elements_in_range,3,"def count_elements_in_range(arr, lower_bound, upper_bound):
+    return bisect_right(arr, upper_bound) - bisect_left(arr, lower_bound)",unrelated,1,p03559,1,AI-generated,0.8099,True
+12,10,349,1,0,1,0,0,28,6.821428571428571,4,39,0.2320916905444126,count_possible_altars,6,"def count_possible_altars(N, A, B, C):
+    A.sort()
+    B.sort()
+    C.sort()
+
+    total_altars = 0
+    for i in range(N):
+        possible_middle = count_elements_in_range(B, A[i], float('inf'))
+        possible_lower = count_elements_in_range(C, B[i], float('inf'))
+        total_altars += possible_middle * possible_lower
+
+    return total_altars",unrelated,1,p03559,1,AI-generated,0.9125,True
+9,9,264,1,1,2,0,0,33,2.333333333333333,7,53,0.3939393939393939,min_watering_operations,1,"def min_watering_operations(h):
+    n = len(h)
+    dp = [0] * (n + 1)
+    for i in range(1, n + 1):
+        dp[i] = min(dp[i - 1] + 1, dp[i])
+        for j in range(i):
+            if h[j] <= h[i - 1]:
+                dp[i] = min(dp[i], dp[j] + 1)
+    return dp[n]",unrelated,1,p03147,1,AI-generated,0.8994,True
+13,13,292,1,1,0,1,0,18,4.055555555555555,5,39,0.4143835616438356,get_ans,1,"def get_ans():
+    n = int(input().rstrip())
+    dv = 1
+    bit_list = []
+    while n!= 0:
+        tmp = n % (dv*2)
+        if tmp == 0:
+            bit_list.append(""0"")
+        else:
+            bit_list.append(""1"")
+            n -= dv
+        dv *= -2
+    return """".join(reversed(bit_list))",s968850653,1,p03286,0,Human-written,0.5055,False
+6,6,144,1,1,1,0,0,15,2.8,5,22,0.4097222222222222,tdfs,11,"def tdfs(x, last = -1):
+    for to in edge[x]:
+        if(to == last):
+            continue
+        distt[to] = distt[x] + 1
+        tdfs(to, x)",s143153630,1,p02834,0,Human-written,0.4009,False
+6,6,144,1,1,1,0,0,15,2.8,5,22,0.4097222222222222,adfs,18,"def adfs(x, last = -1):
+    for to in edge[x]:
+        if(to == last):
+            continue
+        dista[to] = dista[x] + 1
+        adfs(to, x)",s143153630,1,p02834,0,Human-written,0.4138,False
+7,7,221,1,0,2,0,0,24,4.5,6,33,0.253393665158371,find_kth_substring,1,"def find_kth_substring(s, k):
+    substrings = set()
+    for i in range(len(s)):
+        for j in range(i, len(s)):
+            substrings.add(s[i:j+1])
+    substrings = sorted(list(substrings))
+    return substrings[k-1]",unrelated,1,p03353,1,AI-generated,0.7803,True
+6,6,181,1,0,2,0,0,20,3.05,6,28,0.2707182320441988,find_kth_substring,43,"def find_kth_substring(s, k):
+    trie = Trie()
+    for i in range(len(s)):
+        for j in range(i, len(s)):
+            trie.insert(s[i:j+1])
+    return trie.find_kth_smallest(k)",unrelated,1,p03353,1,AI-generated,0.7135,True
+6,6,213,1,1,1,0,0,19,6.105263157894737,6,23,0.2394366197183098,dfs,29,"def dfs(node, graph, visited, component):
+    visited[node] = True
+    component.append(node)
+    for neighbor in graph[node]:
+        if not visited[neighbor]:
+            dfs(neighbor, graph, visited, component)",unrelated,1,p03354,1,AI-generated,0.7957,True
+6,6,171,1,1,1,0,0,11,7.818181818181818,5,12,0.3040935672514619,count_fixed_points,37,"def count_fixed_points(component, p):
+    fixed_points = 0
+    for node in component:
+        if p[node - 1] == node:
+            fixed_points += 1
+    return fixed_points",unrelated,1,p03354,1,AI-generated,0.9106,True
+24,21,715,1,2,3,1,0,88,2.5,19,123,0.4167832167832168,solve,7,"def solve(m, n):
+    factors = list(get_prime_factors(m))
+    h = max(c for f, c in factors)
+
+    table = dict()
+    table[1] = [1 for _ in range(h + 1)]
+
+    i = 1
+    while i < n:
+        j = i - 1
+        table[i * 2] = [0 for _ in range(h + 1)]
+        if j != 0:
+            table[i + j] = [0 for _ in range(h + 1)]
+        for x in range(h + 1):
+            for y in range(h + 1 - x):
+                table[i * 2][x + y] = (table[i * 2][x + y] + table[i][x] * table[i][y]) % MOD
+                if j != 0:
+                    table[i + j][x + y] = (table[i + j][x + y] + table[i][x] * table[j][y]) % MOD
+        i *= 2
+
+    ans = 1
+    for f, c in factors:
+        ans = ans * table[n][c] % MOD
+    return ans",s923589297,1,p03253,1,AI-generated,0.627,True
+6,6,125,1,1,1,0,0,14,3.071428571428572,5,16,0.336,count_biscuits,1,"def count_biscuits(A, B, T):
+  count = 0
+  for i in range(1, T + 2):
+    if i * A <= T + 0.5:
+      count += B
+  return count",s747158770,1,p03059,1,AI-generated,0.7859,True
+5,5,134,1,1,1,0,0,11,3.272727272727273,7,17,0.3432835820895522,find_zero,1,"def find_zero(x_1, x_2, x_3, x_4, x_5):
+    for i in range(1, 6):
+        if eval(f""x_{i}"") == 0:
+            return i
+    return None",unrelated,1,p02639,0,Human-written,0.4821,False
+8,8,171,1,1,0,1,0,16,2.75,4,21,0.47953216374269,power,3,"def power(n, p):
+    result = 1
+    while p > 0:
+        if p % 2 == 1:
+            result = (result * n) % MOD
+        n = (n * n) % MOD
+        p //= 2
+    return result",s150349479,1,p02685,1,AI-generated,0.7316,True
+8,8,207,1,1,1,0,0,25,2.96,5,31,0.4009661835748792,choose,12,"def choose(n, k):
+    if k > n - k:
+        k = n - k
+    result = 1
+    for i in range(k):
+        result = (result * (n - i)) % MOD
+        result = (result * power(i + 1, MOD - 2)) % MOD
+    return result",s150349479,1,p02685,1,AI-generated,0.8322,True
+5,5,170,1,0,1,0,0,22,2.9545454545454546,4,30,0.3294117647058823,solve,21,"def solve(n, m, k):
+    result = 0
+    for i in range(k + 1):
+        result = (result + power(m, i + 1) * choose(n - 1, i) * power(m - 1, n - i)) % MOD
+    return result",s150349479,1,p02685,1,AI-generated,0.8069,True
+7,7,126,1,1,0,0,0,10,2.8,4,19,0.3333333333333333,solve,11,"def solve():
+    f = math.ceil(n/1.08)
+    if math.floor(f*1.08)==n:
+        print(f)
+    else:
+        print(':(')
+    return",s006202896,1,p02842,0,Human-written,0.2678,False
+34,31,1218,1,6,4,0,6,83,3.048192771084337,26,123,0.4334975369458128,create_grid,1,"def create_grid(a, b):
+    h = max(a, b) * 2
+    w = max(a, b) * 2
+    grid = [['.' for _ in range(w)] for _ in range(h)]
+
+    # Create white components
+    white_components = 0
+    for i in range(h):
+        for j in range(w):
+            if grid[i][j] == '.' and white_components < a:
+                grid[i][j] = '#'
+                white_components += 1
+                # Connect white components horizontally
+                if j + 1 < w and grid[i][j + 1] == '.':
+                    grid[i][j + 1] = '#'
+                # Connect white components vertically
+                if i + 1 < h and grid[i + 1][j] == '.':
+                    grid[i + 1][j] = '#'
+
+    # Create black components
+    black_components = 0
+    for i in range(h):
+        for j in range(w):
+            if grid[i][j] == '.' and black_components < b:
+                grid[i][j] = '#'
+                black_components += 1
+                # Connect black components horizontally
+                if j + 1 < w and grid[i][j + 1] == '.':
+                    grid[i][j + 1] = '.'
+                # Connect black components vertically
+                if i + 1 < h and grid[i + 1][j] == '.':
+                    grid[i + 1][j] = '.'
+
+    return grid",unrelated,1,p03402,1,AI-generated,0.8906,True
+28,28,638,1,0,2,2,0,73,2.054794520547945,10,103,0.4435736677115987,solve,4,"def solve(N: int, D: int, A: int, X: ""List[int]"", H: ""List[int]""):
+    p = []
+    for i in range(N):
+        p.append([X[i], H[i]])
+    p.sort()
+    ret = 0
+    idx = []
+    val = []
+    nex = 0
+    minus = 0
+    l = 0
+    for i in range(N):
+        v = ret
+        while l < i and idx[l] < i:
+            minus = val[l]
+            l += 1
+        v -= minus
+        p[i][1] = max(0, p[i][1] - v * A)
+        tmp = math.ceil(p[i][1] / A)
+        ret += tmp
+        x = p[i][0] + D
+        while nex < N and p[nex][0] <= x + D:
+            nex += 1
+        nex -= 1
+        idx.append(nex)
+        val.append(ret)
+    print(ret)
+    return",s862850262,1,p02788,1,AI-generated,0.523,True
+12,12,236,1,2,0,1,0,18,3.333333333333333,6,23,0.4745762711864407,prime_factorization,3,"def prime_factorization(n):
+    i = 2
+    factors = []
+    while i * i <= n:
+        if n % i:
+            i += 1
+        else:
+            n //= i
+            factors.append(i)
+    if n > 1:
+        factors.append(n)
+    return factors",unrelated,1,p03213,1,AI-generated,0.6924,True
+12,10,344,1,0,3,0,0,21,8.666666666666666,8,28,0.2761627906976744,count_shichi_go_numbers,16,"def count_shichi_go_numbers(n):
+    factor_count = defaultdict(int)
+    for i in range(2, n + 1):
+        factors = prime_factorization(i)
+        for factor in factors:
+            factor_count[factor] += 1
+
+    shichi_go_count = 1
+    for count in factor_count.values():
+        shichi_go_count *= (count + 1)
+
+    return shichi_go_count // 2",unrelated,1,p03213,1,AI-generated,0.9276,True
+2,2,63,1,0,0,0,0,9,2.333333333333333,3,13,0.1904761904761904,num,15,"def num(n):
+    return len(list(filter(lambda x: x >= n-1, e)))",s257698032,1,p03213,0,Human-written,0.1063,False
+2,2,68,1,0,0,0,0,5,4.4,4,13,0.1911764705882352,inputIntList,1,"def inputIntList():
+    return [int(s) - 1 for s in input().split()]",s740356543,1,p02832,0,Human-written,0.1199,False
+14,14,347,1,1,1,1,0,30,3.8,9,34,0.4524495677233429,main,7,"def main():
+    N = inputInt()
+    a = inputIntList()
+    ans = 0
+    look = 0
+    current = 0
+    while current < len(a) - 1:
+        for i, j in enumerate(a[current:]):
+            if j == look:
+                current += i
+                ans += current - i
+                break
+        look += 1
+    return N - look if look == len(a) else ans",s740356543,1,p02832,1,AI-generated,0.7763,True
+2,2,63,1,0,0,0,0,9,2.333333333333333,3,13,0.1904761904761904,num,15,"def num(n):
+    return len(list(filter(lambda x: x >= n-1, e)))",s257698032,1,p03213,0,Human-written,0.1063,False
+13,11,326,1,2,2,0,0,38,2.8421052631578947,11,50,0.3834355828220859,bellmanFord,13,"def bellmanFord(edges, src, N):
+    inf = float('inf')
+    dist = [inf for i in range(N)]
+    dist[src] = 0
+
+    for i in range(2*N):
+        for s, d, c in edges:
+            if s != inf and dist[d] > dist[s]+c:
+                dist[d] = dist[s]+c
+
+        if i == N-2:
+            prev = dist[-1]
+    return (prev, dist[-1])",s072696250,1,p02949,0,Human-written,0.4631,False
+40,37,926,1,7,3,0,0,85,2.4,24,124,0.4989200863930885,main,16,"def main():
+    N = NI()
+    AB = defaultdict(int)
+    Y, Z = 0, 0
+    for i in range(N):
+        a, b = NMI()
+        if a == b == 0:
+            Z += 1
+            continue
+        if b == 0:
+            Y += 1
+            continue
+
+        if Fraction(a, b) in AB:
+            AB[Fraction(a, b)] += 1
+        else:
+            AB[Fraction(a, b)] = 1
+
+    C = defaultdict(lambda: ())
+    ans = 1
+    for ab, k in list(AB.items()):
+        a = ab.numerator
+        b = ab.denominator
+        if a > 0:
+            if Fraction(-b, a) in AB:
+                t = AB[Fraction(-b, a)]
+            else:
+                t = 0
+        elif a < 0:
+            if Fraction(b, -a) in AB:
+                continue
+            t = 0
+        else:
+            t = Y
+        C[(a, b)] = (k, t)
+
+    for k, t in list(C.values()):
+        tmp = pow(2, k, MOD) + pow(2, t, MOD) - 1
+        ans = ans * tmp % MOD
+    print((ans + Z - 1) % MOD)",s722988947,1,p02679,1,AI-generated,0.6339,True
+12,9,186,1,1,1,0,0,13,3.692307692307693,5,27,0.4301075268817204,main,1,"def main():
+    n = i_input()
+
+    str_n = str(n)
+
+    for i in range(3):
+        if str_n[i] == '1':
+            print(9, end='')
+        else:
+            print(1, end='')
+
+    print()",s215449433,1,p03242,0,Human-written,0.3139,False
+43,40,936,1,7,3,0,0,71,3.3943661971830985,22,97,0.4797008547008547,solve,4,"def solve(N, ABs):
+    groups = {}
+    L = 10**18
+    zero_count = 0
+    for a, b in ABs:
+        if a == 0 and b == 0:
+            zero_count += 1
+            continue
+        if b == 0:
+            k = ""INF""
+        else:
+            k = Decimal(a) / Decimal(b)
+        groups.setdefault(k, 0)
+        groups[k] += 1
+
+    visited = set()
+    possibles = []
+    for k, v in groups.items():
+        if k in visited:
+            continue
+        p = 0
+        p += pow(2, v, MOD)
+        if k == ""INF"":
+            m = 0
+        elif k == 0:
+            m = ""INF""
+        else:
+            m = - (Decimal(1) / Decimal(k))
+        if m in groups.keys():
+            p += pow(2, groups[m], MOD)
+            visited.add(m)
+            p -= 1
+        possibles.append(p % MOD)
+
+    ans = 1
+    for p in possibles:
+        ans *= p
+        ans %= MOD
+
+    if zero_count:
+        ans += zero_count
+        ans %= MOD
+    return (ans - 1) % MOD",s512287404,1,p02679,1,AI-generated,0.7856,True
+41,38,961,1,7,3,0,0,90,2.411111111111111,24,132,0.4994797086368366,main,16,"def main():
+    N = NI()
+    AB = defaultdict(int)
+    Y, Z = 0, 0
+    for i in range(N):
+        a, b = NMI()
+        if a == b == 0:
+            Z += 1
+            continue
+        if b == 0:
+            Y += 1
+            continue
+
+        if Fraction(a, b) in AB:
+            AB[Fraction(a, b)] += 1
+        else:
+            AB[Fraction(a, b)] = 1
+
+    C = defaultdict(lambda: ())
+    ans = 1
+    for ab, k in list(AB.items()):
+        a = ab.numerator
+        b = ab.denominator
+        if a > 0:
+            if Fraction(-b, a) in AB:
+                t = AB[Fraction(-b, a)]
+            else:
+                t = 0
+        elif a < 0:
+            if Fraction(b, -a) in AB:
+                t = AB[Fraction(b, -a)]
+            else:
+                t = 0
+        else:
+            t = Y
+        C[(a, b)] = (k, t)
+
+    for k, t in list(C.values()):
+        tmp = pow(2, k, MOD) + pow(2, t, MOD) - 1
+        ans = ans * tmp % MOD
+    print((ans + Z - 1)%MOD)",s722988947,1,p02679,1,AI-generated,0.6083,True
+7,7,178,1,2,1,0,0,18,2.2222222222222223,13,23,0.3595505617977528,is_isomorphic,1,"def is_isomorphic(s, t):
+    if len(s) != len(t):
+        return False
+    for i in range(len(s)):
+        if s[i] != t[i] and s[i] in t:
+            return False
+    return True",unrelated,1,p02744,1,AI-generated,0.8437,True
+6,6,180,1,1,2,0,0,19,2.473684210526316,11,26,0.3666666666666666,is_in_normal_form,9,"def is_in_normal_form(s):
+    for i in range(len(s)):
+        for j in range(i+1, len(s)):
+            if s[i] != s[j] and s[i] < s[j]:
+                return False
+    return True",unrelated,1,p02744,1,AI-generated,0.8612,True
+12,12,324,1,2,2,0,0,22,4.318181818181818,10,36,0.4382716049382716,get_normal_form_strings,16,"def get_normal_form_strings(N):
+    result = []
+    for i in range(1 << N):
+        s = """"
+        for j in range(N):
+            if i & (1 << j):
+                s += ""a""
+            else:
+                s += ""b""
+        if is_isomorphic(s, s[::-1]) and is_in_normal_form(s):
+            result.append(s)
+    return result",unrelated,1,p02744,1,AI-generated,0.8539,True
+28,27,675,1,3,5,0,0,90,1.7444444444444445,17,131,0.4592592592592592,main,6,"def main():
+    N, M, P = map(int, input().split())
+    E = [[] for _ in range(N)]
+    d = defaultdict(int)
+    for _ in range(M):
+        a, b, c = map(int, input().split())
+        a, b = a-1, b-1
+        d[(a, b)] = c - P
+        E[a].append(b)
+
+    INF = 10**14 * 2
+    V = [INF] * N
+    V[0] = 0
+    for _ in range(N - 1):
+        for e in d:
+            s, t = e
+            if V[s] + d[e] < V[t]:
+                V[t] = V[s] + d[e]
+    ans = V[N - 1]
+    for _ in range(N - 1):
+        for e in d:
+            s, t = e
+            if V[s] + d[e] < V[t]:
+                V[t] = V[s] + d[e]
+    if V[N - 1] < ans:
+        print(-1)
+        return
+    print(max(-ans, 0))",s424770562,1,p02949,1,AI-generated,0.6689,True
+21,18,394,1,3,1,0,0,36,3.5277777777777777,8,52,0.4365482233502538,main,17,"def main():
+    N = NI()
+    A = NLI()
+
+    cnt = 0
+    minimum_abs = float('inf')
+    ans = 0
+    flag = 0
+
+    for n in range(N):
+        ans += abs(A[n])
+        minimum_abs = min(minimum_abs, abs(A[n]))
+        if A[n] < 0:
+            cnt += 1
+        elif A[n] == 0:
+            flag = 1
+
+    if cnt % 2 == 0 or flag == 1:
+        print(ans)
+    else:
+        print(ans - minimum_abs * 2)",s859306100,1,p03062,1,AI-generated,0.5278,True
+9,9,367,1,0,2,0,0,25,7.76,6,48,0.2125340599455041,calculate_factorials,4,"def calculate_factorials(n):
+    factorial = [1]
+    for i in range(1, n + 1):
+        factorial.append(factorial[-1] * i % MODULO)
+    inverse_factorial = [pow(factorial[-1], MODULO - 2, MODULO)]
+    for i in range(n, 0, -1):
+        inverse_factorial.append(inverse_factorial[-1] * i % MODULO)
+    inverse_factorial.reverse()
+    return factorial, inverse_factorial",unrelated,1,p02685,1,AI-generated,0.835,True
+4,4,186,1,1,0,0,0,16,6.625,5,19,0.2150537634408602,calculate_combinations,15,"def calculate_combinations(n, r, factorial, inverse_factorial):
+    if r < 0 or r > n:
+        return 0
+    return factorial[n] * inverse_factorial[r] * inverse_factorial[n - r] % MODULO",unrelated,1,p02685,1,AI-generated,0.7748,True
+8,8,468,1,1,1,0,0,45,6.155555555555556,6,54,0.2243589743589743,calculate_ways,21,"def calculate_ways(n, m, k, factorial, inverse_factorial):
+    if k == 0:
+        return pow(m, n, MODULO)
+    result = 0
+    for i in range(n + 1):
+        result += calculate_combinations(n, i, factorial, inverse_factorial) * pow(m - 1, i, MODULO) * pow(m, n - i, MODULO) * calculate_combinations(n - 1, i - 1, factorial, inverse_factorial) % MODULO
+        result %= MODULO
+    return result * calculate_combinations(n - 1, k, factorial, inverse_factorial) % MODULO",unrelated,1,p02685,1,AI-generated,0.9184,True
+20,17,917,1,2,2,0,8,31,1.870967741935484,10,49,0.3511450381679389,paint_blocks,1,"def paint_blocks(n, m, k):
+    # Initialize the dp array with 1s
+    dp = [1] * (n + 1)
+
+    # Loop through the blocks
+    for i in range(1, n + 1):
+        # Loop through the colors
+        for j in range(1, m + 1):
+            # If the current block is not the first block and the previous block is not painted with the same color
+            if i > 1 and dp[i - 1] != j:
+                # Add the number of ways to paint the previous block with the current color to the current block
+                dp[i] += dp[i - 1]
+
+            # If the current block is not the last block and the next block is not painted with the same color
+            if i < n and dp[i + 1] != j:
+                # Add the number of ways to paint the next block with the current color to the current block
+                dp[i] += dp[i + 1]
+
+    # Return the number of ways to paint the blocks modulo 998244353
+    return dp[n] % 998244353",unrelated,1,p02685,1,AI-generated,0.849,True
+8,8,220,1,1,3,0,0,25,2.4,10,28,0.4545454545454545,count_altars,1,"def count_altars(N, A, B, C):
+    count = 0
+    for i in range(N):
+        for j in range(N):
+            for k in range(N):
+                if B[j] > A[i] and C[k] > B[j]:
+                    count += 1
+    return count",unrelated,1,p03559,1,AI-generated,0.8482,True
+6,6,143,1,1,1,0,0,15,2.8,5,20,0.4195804195804196,tdfs,11,"def tdfs(x, last = -1):
+    for to in edge[x]:
+        if to == last:
+            continue
+        distt[to] = distt[x] + 1
+        tdfs(to, x)",s143153630,1,p02834,0,Human-written,0.4417,False
+6,6,143,1,1,1,0,0,15,2.8,5,20,0.4195804195804196,adfs,18,"def adfs(x, last = -1):
+    for to in edge[x]:
+        if to == last:
+            continue
+        dista[to] = dista[x] + 1
+        adfs(to, x)",s143153630,1,p02834,0,Human-written,0.4555,False
+14,12,296,1,2,0,1,0,16,5.5,6,31,0.4222972972972973,base_negative_two,1,"def base_negative_two(n):
+    if n == 0:
+        return ""0""
+    
+    result = []
+    while n != 0:
+        remainder = n % (-2)
+        n //= -2
+        if remainder < 0:
+            remainder += 2
+            n += 1
+        result.append(str(remainder))
+    
+    return """".join(reversed(result))",unrelated,1,p03286,1,AI-generated,0.6331,True
+6,6,174,1,1,0,0,0,16,3.1875,4,28,0.3793103448275862,choise,5,"def choise(n, m):
+    if n == 0:
+        return 0
+    min_sum = (0 + m - 1) * m // 2 % MOD
+    max_sum = (2*n - m + 1) * m // 2 % MOD
+    return (max_sum - min_sum + 1) % MOD",s553300483,1,p02708,1,AI-generated,0.8275,True
+29,24,880,1,1,3,0,7,63,3.380952380952381,26,106,0.2920454545454545,resolve,39,"def resolve():
+    global graphs
+    # ★get input
+    n = int(input())
+
+    reds = [[int(i) for i in input().split()] for j in range(n)]
+    blues = [[int(i) for i in input().split()] for j in range(n)]
+
+    # 2部グラフ作成(各点が、どの点とマッチングできるか、という組み合わせを格納したリストを作成する。
+    # この形に直さずに再帰処理を作ると、実装が非常に大変になるため。
+    graphs = [[] for i in range(n * 2)]
+    # 赤と青がマッチングする組み合わせを検索
+    for i, red in enumerate(reds):
+        for j, blue in enumerate(blues):
+            # マッチングする場合、情報をグラフに追加。
+            if red[0] < blue[0] and red[1] < blue[1]:
+                graphs[i].append(n + j)  # 赤点の情報
+                graphs[n + j].append(i)  # 青点の情報
+
+    # どの点をペアにしたか保持する変数
+    matches = [-1 for i in range(n*2)]
+    # どの赤点->青点の組み合わせを調査済みか保持する変数
+    visited = []
+
+    for now in range(n*2):
+        dfs(now, visited, matches)
+
+    ans = [not i == -1 for i in matches].count(True) // 2
+    print(int(ans))",s250272508,1,p03409,0,Human-written,0.1675,False
+11,11,303,1,1,1,0,0,27,4.111111111111111,5,39,0.3663366336633663,dfs,3,"def dfs(line, mx):
+    if len(line) == n:
+        ans.append(line)
+    else:
+        for i in range(mx):
+            line_copy = line.copy()
+            line_copy.append(i)
+            dfs(line_copy, max(mx, i))
+        line_copy = line.copy()
+        line_copy.append(mx)
+        dfs(line_copy, mx + 1)",s525922020,1,p02744,1,AI-generated,0.5271,True
+21,21,514,1,4,2,1,0,38,3.473684210526316,22,51,0.4455252918287938,is_reachable,1,"def is_reachable(edges, start, end):
+    g = {}
+    for f, t, w in edges:
+        if f in g:
+            g[f].append(t)
+        else:
+            g[f] = [t]
+    visiting = [start]
+    visited = []
+    while visiting:
+        v = visiting.pop()
+        if v in visited:
+            continue
+        if v == end:
+            return True
+        visited.append(v)
+        for v2 in g.get(v, ()):
+            if v2 in visited or v2 in visiting:
+                continue
+            visiting.append(v2)
+    return False",s436239840,1,p02949,1,AI-generated,0.6889,True
+2,2,54,1,0,0,0,0,8,1.875,2,18,0.1111111111111111,sum_part,1,"def sum_part(N, k):
+  return k*(2*N-k+1)/2-k*(k-1)/2+1",s884093474,1,p02708,0,Human-written,0.2233,False
+18,18,665,1,4,0,0,9,49,4.530612244897959,9,76,0.2962406015037594,draw,25,"def draw(depth, clm):
+    # done
+    if depth == H + 1: return 1
+    # running
+    ## param
+    range_min = max(1, K - (H - depth))
+    range_max = min(W, K + (H - depth))
+    ## calc ans
+    ans = 0
+    # print(""##"", depth, clm, (range_min, range_max))
+    ### go straight
+    if range_min <= clm <= range_max: ans += (possible_route - raw_route[clm - 1] - raw_route[clm]) * draw(depth + 1, clm)
+    ### go left
+    if range_min <= clm - 1 and 1 <= clm - 1: ans += raw_route[clm - 1] * draw(depth + 1, clm - 1)
+    ### go right
+    if clm + 1 <= range_max and clm + 1 <= W: ans += raw_route[clm] * draw(depth + 1, clm + 1)
+    ## end
+    return ans % (10 ** 9 + 7)",s928164493,1,p03222,1,AI-generated,0.9384,True
+9,9,284,1,1,1,1,0,23,5.086956521739131,5,35,0.352112676056338,bfs,4,"def bfs(start, graph, dist):
+    queue = deque([start])
+    dist[start] = 0
+    while queue:
+        node = queue.popleft()
+        for neighbor in graph[node]:
+            if dist[neighbor] == -1:
+                dist[neighbor] = dist[node] + 1
+                queue.append(neighbor)",unrelated,1,p02834,1,AI-generated,0.6948,True
+4,4,178,1,0,0,0,0,21,2.8095238095238093,3,41,0.1853932584269663,main,33,"def main():
+    n, u, v = map(int, sys.stdin.readline().split())
+    edges = [list(map(int, sys.stdin.readline().split())) for _ in range(n - 1)]
+    print(solve(n, u, v, edges))",unrelated,1,p02834,0,Human-written,0.4777,False
+20,20,396,1,4,0,1,0,26,4.0,11,35,0.4924242424242424,main,12,"def main():
+    N = inputInt()
+    a = inputIntList()
+    if len(a) == 1:
+        return 0
+    ans = 0
+    look = 0
+    current = 0
+    while current < len(a):
+        if look >= N:
+            return ans
+        if look + 1 == a[current]:
+            look += 1
+            current += 1
+        else:
+            ans += 1
+            current += 1
+    if look < N:
+        return -1
+    return ans",s740356543,1,p02832,1,AI-generated,0.7886,True
+4,4,91,1,1,0,0,0,12,3.1666666666666665,3,16,0.2747252747252747,find,8,"def find(x):
+    if parent[x]!= x:
+        parent[x] = find(parent[x])
+    return parent[x]",s040494153,1,p03354,1,AI-generated,0.546,True
+12,11,317,1,3,0,0,0,30,4.833333333333333,5,37,0.3690851735015772,union,13,"def union(x, y):
+    root_x = find(x)
+    root_y = find(y)
+
+    if root_x!= root_y:
+        if rank[root_x] < rank[root_y]:
+            parent[root_x] = root_y
+        elif rank[root_x] > rank[root_y]:
+            parent[root_y] = root_x
+        else:
+            parent[root_y] = root_x
+            rank[root_x] += 1",s040494153,1,p03354,1,AI-generated,0.607,True
+9,7,162,1,1,1,0,0,14,3.4285714285714284,5,25,0.3888888888888889,main,1,"def main():
+    A = int(input())
+
+    for i in range(10, 10000+1):
+        if str(i) == base_10_to_n(A, i):
+            print(i)
+            return
+
+    print(-1)",s309548665,1,p03569,0,Human-written,0.2921,False
+21,18,752,1,1,4,0,0,66,5.409090909090909,10,114,0.2805851063829787,solve_knapsack_problem,3,"def solve_knapsack_problem():
+    num_items, total_time = map(int, input().split())
+    item_list = []
+    for _ in range(num_items):
+        weight, value = map(int, input().split())
+        item_list.append((weight, value))
+    item_list.sort()
+
+    dp = [0] * (total_time + 1)
+    prefix_sum = [0] * (num_items + 1)
+    for i in range(num_items):
+        prefix_sum[i + 1] = prefix_sum[i] + item_list[i][1]
+
+    for i in range(num_items):
+        weight, value = item_list[i]
+        for j in range(total_time, -1, -1):
+            if j + weight <= total_time:
+                k = bisect.bisect_right(item_list, (total_time - j - weight, 10**9))
+                dp[j + weight] = max(dp[j + weight], dp[j] + prefix_sum[k] + value)
+
+    print(max(dp))",unrelated,1,p02863,1,AI-generated,0.9046,True
+13,13,289,1,4,1,0,0,28,2.857142857142857,18,43,0.314878892733564,is_isomorphic,1,"def is_isomorphic(s, t):
+  if len(s) != len(t):
+    return False
+  mapping = {}
+  for i in range(len(s)):
+    if s[i] in mapping:
+      if mapping[s[i]] != t[i]:
+        return False
+    else:
+      if t[i] in mapping.values():
+        return False
+      mapping[s[i]] = t[i]
+  return True",unrelated,1,p02744,1,AI-generated,0.772,True
+6,6,157,1,1,2,0,0,19,2.3157894736842106,11,26,0.2929936305732484,is_normal_form,15,"def is_normal_form(s):
+  for i in range(len(s)):
+    for j in range(i + 1, len(s)):
+      if s[i] == s[j] and s[i] < s[j]:
+        return False
+  return True",unrelated,1,p02744,1,AI-generated,0.8406,True
+15,15,391,2,3,1,0,0,32,5.5625,11,45,0.2838874680306905,generate_normal_strings,22,"def generate_normal_strings(n):
+  result = []
+  def backtrack(current, used):
+    if len(current) == n:
+      if is_normal_form(current):
+        result.append(current)
+      return
+    for i in range(26):
+      char = chr(ord('a') + i)
+      if char not in used:
+        used.add(char)
+        backtrack(current + char, used)
+        used.remove(char)
+  backtrack("""", set())
+  return result",unrelated,1,p02744,1,AI-generated,0.6355,True
+5,5,152,1,1,0,0,0,15,5.466666666666667,4,18,0.2236842105263158,find_root,5,"def find_root(node, parent):
+    if parent[node] == node:
+        return node
+    parent[node] = find_root(parent[node], parent)
+    return parent[node]",unrelated,1,p03354,1,AI-generated,0.8037,True
+14,12,347,1,3,0,0,0,34,5.235294117647059,6,41,0.2997118155619596,union,11,"def union(node1, node2, parent, rank):
+    root1 = find_root(node1, parent)
+    root2 = find_root(node2, parent)
+
+    if root1 == root2:
+        return
+
+    if rank[root1] < rank[root2]:
+        parent[root1] = root2
+    elif rank[root1] > rank[root2]:
+        parent[root2] = root1
+    else:
+        parent[root2] = root1
+        rank[root1] += 1",unrelated,1,p03354,1,AI-generated,0.6976,True
+22,17,544,1,1,3,0,0,56,3.642857142857143,11,95,0.3382352941176471,solve,26,"def solve():
+    n, m = map(int, input().split())
+    p = list(map(int, input().split()))
+
+    parent = [i for i in range(n + 1)]
+    rank = [0] * (n + 1)
+
+    for _ in range(m):
+        x, y = map(int, input().split())
+        union(x, y, parent, rank)
+
+    cycle_sizes = [0] * (n + 1)
+    for i in range(1, n + 1):
+        root = find_root(i, parent)
+        cycle_sizes[root] += 1
+
+    result = 0
+    for i in range(1, n + 1):
+        if p[i - 1] == i or cycle_sizes[find_root(i, parent)] % 2 == 0:
+            result += 1
+
+    print(result)",unrelated,1,p03354,1,AI-generated,0.8625,True
+9,9,152,1,1,0,0,0,18,1.2222222222222223,4,19,0.5592105263157895,cul,3,"def cul(s, c):
+    if s >= c // 2:
+        x = c // 2
+        c -= x * 2
+        s -= x
+        x += min(s, c // 2)
+    else:
+        x = s
+    return x",s422337894,1,p03797,1,AI-generated,0.5828,True
+13,13,268,1,1,2,0,0,37,2.1621621621621623,6,42,0.4701492537313433,main,15,"def main():
+    S = SI()
+    T = SI()
+    ls, lt = len(S), len(T)
+    ans = lt
+    for i in range(ls-lt+1):
+        tmp = 0
+        tS = S[i:i+lt]
+        for k, t in zip(tS, T):
+            if k!= t:
+                tmp += 1
+        ans = min(ans, tmp)
+    print(ans)",s704355809,1,p02571,0,Human-written,0.5194,False
+15,11,214,1,1,0,0,0,25,2.72,5,42,0.3037383177570093,main,3,"def main():
+  N, K = map(int, input().split())
+  H = list(map(int, input().split()))
+  
+  if K >= N:
+    print(0)
+    return
+  
+  ans = 0
+  l = sorted(H, reverse=True)
+  
+  del l[:K]
+  ans += sum(l)
+  
+  print(ans)",s290932932,1,p02785,0,Human-written,0.0471,False
+8,8,222,1,1,2,0,0,24,2.25,7,41,0.4279279279279279,count_sequences,4,"def count_sequences(n, m):
+    dp = [0] * (m + 1)
+    dp[1] = 1
+    for i in range(2, m + 1):
+        for j in range(1, i + 1):
+            if i % j == 0:
+                dp[i] = (dp[i] + dp[i // j]) % mod
+    return dp[m]",unrelated,1,p03253,1,AI-generated,0.9131,True
+13,10,240,1,1,2,0,0,30,2.1333333333333333,6,46,0.4458333333333333,main,17,"def main():
+    N = NI()
+    A = NLI()
+    
+    ans = 0
+    for i in range(N):
+        ans += abs(A[i])
+    
+    for i in range(N - 1):
+        if A[i] * A[i + 1] < 0:
+            ans -= 2 * min(abs(A[i]), abs(A[i + 1]))
+    
+    print(ans)",s859306100,1,p03062,0,Human-written,0.164,False
+16,15,296,1,2,0,1,0,24,4.916666666666667,9,28,0.3412162162162162,min_operations,4,"def min_operations(s):
+  n = len(s)
+  if is_palindrome(s):
+    return 0
+  
+  left = 0
+  right = n - 1
+  operations = 0
+  while left < right:
+    if s[left] == s[right]:
+      left += 1
+      right -= 1
+    else:
+      operations += 1
+      left += 1
+  return operations if operations <= n else -1",unrelated,1,p03569,1,AI-generated,0.7738,True
+7,7,186,1,2,1,0,0,26,1.5384615384615383,9,32,0.4247311827956989,dfs,8,"def dfs(k, s):
+    if n == k:
+        ans.append(s)
+    elif n > k:
+        for i in range(max([d[c] for c in s])+1 if s else 0, len(a)):
+            v = s + a[i]
+            dfs(k+1, v)",s694520540,1,p02744,0,Human-written,0.424,False
+9,9,258,1,1,1,0,0,25,3.32,5,43,0.3255813953488372,judge,32,"def judge():
+    cnt00 = count00()
+    for i in range(M):
+        swap(p,xy[i][0]-1,xy[i][1]-1)
+        cnt01 = count01()
+        if cnt01 > cnt00:
+            cnt00 = cnt01
+        swap(p,xy[i][0]-1,xy[i][1]-1) # swap back to original state
+    return cnt00",s645883032,1,p03354,0,Human-written,0.3259,False
+2,2,59,1,0,0,0,0,5,7.2,2,7,0.1186440677966101,get_unique_items,3,"def get_unique_items(my_list):
+    return len(set(my_list))",unrelated,1,p02701,0,Human-written,0.4095,False
+6,6,141,1,0,1,0,0,13,5.153846153846154,3,23,0.2624113475177305,main,6,"def main():
+    n = int(input())
+    my_list = []
+    for i in range(n):
+        my_list.append(input())
+    print(get_unique_items(my_list))",unrelated,1,p02701,0,Human-written,0.3289,False
+4,4,97,1,0,0,0,0,14,1.7857142857142858,2,21,0.3711340206185567,calc,10,"def calc(num, a):
+    a -= num * B
+    a = (a - 1) // (A - B) + 1
+    return sum(a[a > 0]) <= num",s623009900,1,p03700,0,Human-written,0.5079,False
+16,16,425,1,1,2,0,0,56,2.517857142857143,9,87,0.3058823529411765,main,48,"def main():
+    n,u,v=map(int,input().split())
+    u-=1; v-=1
+    Edges=[[] for _ in range(n)]
+    for _ in range(n-1):
+        x,y=map(lambda i: int(i)-1,input().split())
+        Edges[x].append(y)
+        Edges[y].append(x)
+    lca=LCA(n,Edges)
+    ans=0
+    for i in range(n):
+        if len(Edges[i])==1:
+            d_u=lca.dist(u,i)
+            d_v=lca.dist(v,i)
+            ans=max(ans,d_u+(d_v-d_u)//2)
+    print(ans)",s769357396,1,p02834,0,Human-written,0.2343,False
+27,20,591,2,2,1,0,0,64,2.171875,13,108,0.4111675126903553,main,5,"def main():
+    n, k = map(int, input().split())
+    a = list(map(int, input().split()))
+    f = list(map(int, input().split()))
+
+    a.sort()
+    f.sort(reverse=True)
+
+    t = [(ae, fe) for ae, fe in zip(a, f)]
+
+    def bs(l, m, r):
+        if l == m:
+            return m
+        cnt = 0
+        for ae, fe in t:
+            train = max(0, ceil((ae * fe - m) / fe))
+            cnt += train
+
+        if cnt <= k:
+            return bs(l, (m - l) // 2 + l, m)
+
+        else:
+            return bs(m + 1, (r - m - 1) // 2 + m + 1, r)
+
+    ans = bs(0, 10 ** 12 // 2, 10 ** 12)
+
+    print(ans)",s326591525,1,p02883,0,Human-written,0.373,False
+37,32,911,1,2,5,1,2,100,2.46,18,143,0.3940724478594951,solve,5,"def solve():
+    input = sys.stdin.readline
+    N, M = map(int, input().split())
+    A = [int(a) for a in input().split()]
+    A.sort()
+    S = [0] * (N + 1)
+    for i, a in enumerate(A): S[i + 1] = a + S[i]
+
+    l, h = 1, A[N-1] * 2 + 1
+    while h - l > 1: #最小値がｍ以上の要素をM個用意できるか
+        m = (h + l) // 2
+        count = 0
+        for i, a in enumerate(A): count += N - bisect_left(A, m - a)
+        if count >= M: l = m
+        else: h = m
+
+    total = 0
+    count = 0
+    Q = []
+    heapq.heapify(Q)
+    #print(A)
+    for i, a in enumerate(A):
+        j = bisect_left(A, l - a)
+        total += a * (N - j) + (S[N - 1] - S[j - 1])
+        count += (N - j)
+        for k in range(min(3, N - j)):
+            heapq.heappush(Q, a + A[j + k])
+        #print(a, j)
+
+    if count > M:
+        for _ in range(count - M):
+            minus = heapq.heappop(Q)
+            total -= minus
+
+    print(total)
+
+    return 0",s413643801,1,p02821,1,AI-generated,0.8324,True
+2,2,63,1,0,0,0,0,5,3.2,2,13,0.1746031746031746,l,6,"def l():  # intのlist
+    return list(map(int, input().split()))",s094728334,1,p03646,0,Human-written,0.0626,False
+2,2,53,1,0,0,0,0,4,3.0,2,11,0.2075471698113207,m,10,"def m():  # 複数文字
+    return map(int, input().split())",s094728334,1,p03646,0,Human-written,0.0953,False
+2,2,45,1,0,0,0,0,3,4.0,2,7,0.2222222222222222,onem,14,"def onem():  # Nとかの取得
+    return int(input())",s094728334,1,p03646,0,Human-written,0.0496,False
+13,13,256,1,1,1,0,0,25,1.64,6,40,0.51171875,s,18,"def s(x):  # 圧縮
+    a = []
+    aa = x[0]
+    su = 1
+    for i in range(len(x) - 1):
+        if aa != x[i + 1]:
+            a.append([aa, su])
+            aa = x[i + 1]
+            su = 1
+        else:
+            su += 1
+    a.append([aa, su])
+    return a",s094728334,1,p03646,1,AI-generated,0.5951,True
+2,2,62,1,0,0,0,0,5,2.0,2,9,0.1935483870967742,jo,33,"def jo(x):  # listをスペースごとに分ける
+    return "" "".join(map(str, x))",s094728334,1,p03646,0,Human-written,0.0761,False
+2,2,58,1,0,0,0,0,6,2.5,2,8,0.1896551724137931,max2,37,"def max2(x):  # 他のときもどうように作成可能
+    return max(map(max, x))",s094728334,1,p03646,0,Human-written,0.1258,False
+6,6,144,1,1,0,0,0,13,1.3076923076923077,8,17,0.3472222222222222,In,41,"def In(x, a):  # aがリスト(sorted)
+    k = bs.bisect_left(a, x)
+    if k != len(a) and a[k] == x:
+        return True
+    else:
+        return False",s094728334,1,p03646,0,Human-written,0.3731,False
+19,17,411,1,4,3,0,0,43,2.069767441860465,15,51,0.5206812652068127,water,3,"def water(n, h, h_state):
+    for i in range(n):
+        if h_state[i] < h[i]:
+            l = i
+            break
+        elif i == n - 1 and h_state[i] < h[i]:
+            l = i
+        else:
+            l = i + 1
+
+    for j in range(l, n):
+        if h_state[j] == h[j]:
+            r = j - 1
+            break
+        elif j == n - 1:
+            r = j
+
+    for k in range(l, r + 1):
+        h_state[k] += 1",s175922160,1,p03147,1,AI-generated,0.5569,True
+17,14,404,1,3,0,0,0,49,2.979591836734694,9,60,0.344059405940594,search,4,"def search(min_, max_, A, B, arr):
+    if min_ == max_:
+        return min_
+    mid = (max_ + min_) // 2
+
+    tmp = arr - mid * B
+
+    if len(tmp) == 0:
+        return search(min_, mid, A, B, arr)
+
+    tmp = np.maximum(tmp, 0)
+    tmp = np.ceil(tmp / (A - B))
+    sum_ = np.sum(tmp)
+    if sum_ <= mid:
+        return search(min_, mid, A, B, arr)
+    else:
+        return search(mid + 1, max_, A, B, arr)",s360766883,1,p03700,1,AI-generated,0.6574,True
+6,6,109,1,1,0,0,0,10,2.1,5,21,0.3119266055045872,main,1,"def main():
+  n, r = map(int,input().split())
+  if n < 10:
+    return r + 100 * (10 - n)
+  else:
+    return r",s562938024,1,p02765,0,Human-written,0.2617,False
+6,6,174,1,1,0,0,0,16,3.1875,4,28,0.3793103448275862,choose,4,"def choose(n, m):
+    if n == 0:
+        return 0
+    min_sum = (0 + m - 1) * m // 2 % MOD
+    max_sum = (2*n - m + 1) * m // 2 % MOD
+    return (max_sum - min_sum + 1) % MOD",s553300483,1,p02708,1,AI-generated,0.8191,True
+6,6,140,1,1,0,0,0,9,6.0,5,10,0.3214285714285714,will_he_arrive_in_time,1,"def will_he_arrive_in_time(d, t, s):
+    time_to_reach = d / s
+    if time_to_reach <= t:
+        return ""Yes""
+    else:
+        return ""No""",unrelated,1,p02570,1,AI-generated,0.8184,True
+9,9,277,1,1,0,1,0,30,3.566666666666667,5,37,0.371841155234657,binary_search,10,"def binary_search(n: int, k: int, a: List[int], f: List[int]) -> int:
+    left, right = 0, 10**18
+    while left < right:
+        mid = (left + right) // 2
+        if is_possible(n, k, a, f, mid):
+            right = mid
+        else:
+            left = mid + 1
+    return left",unrelated,1,p02883,1,AI-generated,0.6991,True
+6,6,235,1,1,1,0,0,33,2.9696969696969697,5,41,0.3148936170212766,is_possible,20,"def is_possible(n: int, k: int, a: List[int], f: List[int], limit: int) -> bool:
+    count = 0
+    for i in range(n):
+        if a[i] * f[i] > limit:
+            count += (a[i] * f[i] - limit + limit - 1) // limit
+    return count <= k",unrelated,1,p02883,1,AI-generated,0.7145,True
+9,9,259,1,1,2,0,0,17,7.823529411764706,7,23,0.2818532818532818,get_min_recorders,1,"def get_min_recorders(programs):
+    channels = set()
+    for program in programs:
+        channels.add(program[2])
+    recorders = len(channels)
+    for program in programs:
+        if program[1] <= program[0]:
+            recorders += 1
+    return recorders",unrelated,1,p03504,1,AI-generated,0.8778,True
+22,20,824,1,3,6,0,4,46,2.3043478260869565,23,73,0.4781553398058252,get_grid,3,"def get_grid(A, B):
+    # Initialize the grid with all white squares
+    grid = [['.' for _ in range(B)] for _ in range(A)]
+
+    # Iterate over the rows and columns of the grid
+    for i in range(A):
+        for j in range(B):
+            # If the current square is white, check if it is connected to any other white square
+            if grid[i][j] == '.':
+                for k in range(i+1, A):
+                    for l in range(j+1, B):
+                        if grid[k][l] == '.':
+                            grid[i][j] = '#'
+                            break
+                for k in range(i-1, -1, -1):
+                    for l in range(j-1, -1, -1):
+                        if grid[k][l] == '.':
+                            grid[i][j] = '#'
+                            break
+
+    # Return the grid
+    return grid",unrelated,1,p03402,1,AI-generated,0.8389,True
+8,8,221,1,2,1,0,0,20,3.3,6,30,0.3981900452488687,factorize,7,"def factorize(n):
+    factors = []
+    for i in range(1, int(sqrt(n)) + 1):
+        if n % i == 0:
+            factors.append(i)
+            if i!= n // i:
+                factors.append(n // i)
+    return sorted(factors)",unrelated,1,p03253,1,AI-generated,0.69,True
+16,15,363,1,3,1,1,0,27,2.962962962962963,8,53,0.4545454545454545,prime_factor,1,"def prime_factor(n):
+    arr = []
+    temp = n
+    for i in range(2, int(-(-n**0.5//1))+1):
+        if temp % i == 0:
+            cnt = 0
+            while temp % i == 0:
+                cnt += 1
+                temp //= i
+            arr.append([i, cnt])
+
+    if temp!= 1:
+        arr.append([temp, 1])
+    if arr == []:
+        arr.append([n, 1])
+    return arr",s891814011,1,p03253,0,Human-written,0.4528,False
+4,4,96,1,0,1,0,0,11,3.727272727272727,3,16,0.2916666666666667,set_inv,26,"def set_inv(max=lim):
+    inv_t[0] = 0
+    for i in range(1, max):
+        inv_t[i] = mod_inv(i)",s891814011,1,p03253,0,Human-written,0.3355,False
+7,7,154,1,2,0,0,0,17,2.5294117647058822,7,23,0.3701298701298701,get_min_presses,1,"def get_min_presses(x, y):
+    if x == y:
+        return 0
+    if abs(x) > abs(y):
+        return abs(x) - abs(y)
+    else:
+        return abs(y) - abs(x)",unrelated,1,p03838,1,AI-generated,0.6845,True
+21,20,630,1,2,3,0,0,55,2.6,20,71,0.473015873015873,solve,18,"def solve(H: int, W: int, K: int):
+    validptns: ""List[Tuple[bool]]"" = [
+        ptn
+        for ptn in product((False, True), repeat=W - 1)
+        if isvalid(ptn)
+    ]
+    dp: ""List[int]"" = [1 if i == K - 1 else 0 for i in range(W)]
+    for _ in range(H):
+        newdp: ""List[int]"" = [0] * W
+        for ptn in validptns:
+            for s in range(W):
+                t = s
+                if s < W - 1 and ptn[s]:
+                    t = s + 1
+                elif s > 0 and ptn[s - 1]:
+                    t = s - 1
+                newdp[t] += dp[s]
+                newdp[t] %= MOD
+        dp = newdp
+
+    print(dp[K - 1])",s957342310,1,p03222,1,AI-generated,0.5733,True
+6,6,208,1,0,1,0,0,16,8.0,4,15,0.2403846153846154,max_sum,4,"def max_sum(arr):
+    max_ending_here = max_so_far = 0
+    for num in arr:
+        max_ending_here = max(num, max_ending_here + num)
+        max_so_far = max(max_so_far, max_ending_here)
+    return max_so_far",s827005609,1,p03062,1,AI-generated,0.8972,True
+6,6,208,1,0,1,0,0,16,8.0,4,15,0.2403846153846154,min_sum,11,"def min_sum(arr):
+    min_ending_here = min_so_far = 0
+    for num in arr:
+        min_ending_here = min(num, min_ending_here + num)
+        min_so_far = min(min_so_far, min_ending_here)
+    return min_so_far",s827005609,1,p03062,1,AI-generated,0.9034,True
+9,9,173,1,1,0,1,0,19,2.1052631578947367,5,21,0.5028901734104047,find_moves,1,"def find_moves(u, v, A, B):
+    moves = 0
+    while u != v:
+        if A[u] == v:
+            u = B[u]
+        else:
+            u = A[u]
+        moves += 1
+    return moves",unrelated,1,p02834,1,AI-generated,0.6647,True
+21,21,543,1,2,3,0,0,63,2.412698412698413,13,96,0.3793738489871086,main,48,"def main():
+    n, u, v = map(int, input().split())
+    u -= 1; v -= 1
+    Edges = [[] for _ in range(n)]
+    for _ in range(n-1):
+        x, y = map(lambda i: int(i)-1, input().split())
+        Edges[x].append(y)
+        Edges[y].append(x)
+    L = []
+    for i in range(n):
+        if len(Edges[i]) == 1:
+            L.append(i)
+    lca = LCA(n, Edges)
+    ans = 0
+    for l in L:
+        d_u = lca.dist(u, l)
+        d_l = lca.dist(v, l)
+        if d_u >= d_l:
+            continue
+        ans = max(ans, d_u + (d_l - d_u)//2)
+    print(ans)",s769357396,1,p02834,0,Human-written,0.4575,False
+20,15,347,1,0,1,0,0,46,2.8260869565217392,3,59,0.3487031700288184,main,4,"def main():
+  MAX = 998244353
+  n, m, k = map(int, input().split())
+  
+  
+  ncp = m * pow(m-1, n-1, MAX)
+  divmm1 = pow(m-1, MAX-2, MAX)
+  cnt = ncp
+  cmb = 1
+  for ik in range(1, k+1):
+    ncp *= divmm1
+    ncp %= MAX
+    
+    cmb *= ((n-ik+1) * pow(ik, MAX-2, MAX))
+    cmb %= MAX
+    
+    cnt += ncp * cmb
+    cnt %= MAX
+    
+  print(cnt % MAX)",s441216107,1,p02685,0,Human-written,0.0597,False
+10,8,290,1,2,1,0,0,26,4.6923076923076925,9,44,0.2689655172413793,min_operations,4,"def min_operations(s):
+    if is_palindrome(s):
+        return 0
+
+    min_ops = float('inf')
+    for i in range(len(s)):
+        if is_palindrome(s[:i] + s[i+1:]):
+            min_ops = min(min_ops, 1 + min_operations(s[:i] + s[i+1:]))
+
+    return min_ops if min_ops != float('inf') else -1",unrelated,1,p03569,1,AI-generated,0.8108,True
+10,10,171,1,2,1,0,0,18,2.611111111111111,10,17,0.3567251461988304,is_ok,7,"def is_ok(t):
+  cost = 0
+  for aa,ff in zip(a,f):
+    temp = t // ff
+    if temp >= aa:
+      continue
+    cost += aa - temp
+  if cost <= k:
+    return True
+  return False",s710598129,1,p02883,0,Human-written,0.4779,False
+9,7,215,1,0,2,0,0,29,2.2758620689655173,8,45,0.3441860465116279,get_happiness,1,"def get_happiness(arr):
+    n = len(arr)
+    dp = [[0] * n for _ in range(n)]
+
+    for i in range(n):
+        for j in range(i + 1, n):
+            dp[i][j] = max(dp[i][j - 1], dp[i + 1][j])
+
+    return dp[0][n - 1]",unrelated,1,p02709,1,AI-generated,0.6726,True
+10,9,298,1,1,2,0,0,26,1.9615384615384608,7,43,0.4261744966442953,main,3,"def main():
+    n, y = map(int, sys.stdin.readline().split())
+
+    for i in range(y // 10000):
+        for j in range((y - 10000 * i) // 5000):
+            k = n - i - j
+            if 10000 * i + 5000 * j + 1000 * k == y:
+                print(i, j, k)
+                return
+    print('-1 -1 -1')",s979311208,1,p03471,1,AI-generated,0.5724,True
+9,7,152,1,1,1,0,0,13,3.1538461538461537,5,23,0.4144736842105263,main,65,"def main():
+    A = I()
+
+    for i in range(2, 10000+1):
+        if str(i) == base_10_to_n(A, i):
+            print(i)
+            return
+
+    print(-1)",s309548665,1,p03569,0,Human-written,0.3013,False
+9,9,200,1,3,0,0,0,20,1.4,11,30,0.45,can_catch,1,"def can_catch(a, v, b, w, t):
+    if a == b:
+        return True
+    if v == w:
+        return False
+    if v > w:
+        return (b - a) % (v - w) == 0
+    else:
+        return (a - b) % (w - v) == 0",unrelated,1,p02646,1,AI-generated,0.7552,True
+17,13,396,1,1,5,0,0,39,2.435897435897436,17,62,0.4090909090909091,print_grid,1,"def print_grid(a, b):
+    h, w = 2 * a + 1, 2 * b + 1
+    grid = [['.' for _ in range(w)] for _ in range(h)]
+
+    for i in range(a):
+        grid[2 * i][0] = '#'
+
+    for i in range(b):
+        grid[0][2 * i] = '#'
+
+    for i in range(1, h):
+        for j in range(1, w):
+            if i % 2 == 0 and j % 2 == 0:
+                grid[i][j] = '#'
+
+    for row in grid:
+        print(''.join(row))",unrelated,1,p03402,1,AI-generated,0.7709,True
+8,8,162,1,2,1,0,0,16,2.875,6,22,0.3765432098765432,count_divisors,3,"def count_divisors(n):
+  cnt = 0
+  for i in range(1, int(math.sqrt(n)) + 1):
+    if n % i == 0:
+      cnt += 1
+      if i != n // i:
+        cnt += 1
+  return cnt",unrelated,1,p03213,1,AI-generated,0.7459,True
+5,5,84,1,0,1,0,0,9,3.333333333333333,4,10,0.3095238095238095,factorial,12,"def factorial(n):
+  fact = 1
+  for i in range(1, n + 1):
+    fact *= i
+  return fact",unrelated,1,p03213,1,AI-generated,0.6249,True
+8,8,172,1,2,1,0,0,15,4.6,6,20,0.3197674418604651,count_shichi_go,18,"def count_shichi_go(n):
+  fact = factorial(n)
+  cnt = 0
+  for i in range(1, fact + 1):
+    if count_divisors(i) == 75:
+      if fact % i == 0:
+        cnt += 1
+  return cnt",unrelated,1,p03213,1,AI-generated,0.8422,True
+15,15,400,1,3,0,1,2,29,3.3448275862068964,15,41,0.3625,getprime,10,"def getprime(n):
+    if not isinstance(n, int):
+        raise TypeError(""Input int"")
+    if n < 2:
+        raise ValueError(""N >= 2"")
+    prime = []
+    # 約数はsqrt(N)まで調べればOK
+    data = [i+1 for i in range(1,n)]
+    while True:
+        p = data[0]
+        if p >= int(n**0.5):
+            return prime+data
+        prime.append(p)
+        # pで割り切れないものだけを残す
+        data = [d for d in data if d%p != 0]",s242376391,0,p03213,0,Human-written,0.5089,True
+15,15,414,1,2,2,1,1,27,4.444444444444445,10,35,0.4492753623188406,factorization,26,"def factorization(N):
+    factors = defaultdict(int)
+    for n in range(1,N+1):
+        if n <= 3:
+            factors[n] += 1
+            continue
+        primes = getprime(int(n**0.5))
+        for prime in primes:
+            while n % prime == 0:
+                factors[prime] += 1
+                n //= prime
+                # print(factors,n)
+        if n != 1:
+            factors[n] += 1
+    return factors",s242376391,0,p03213,1,AI-generated,0.7009,False
+17,12,228,1,1,0,0,0,27,2.740740740740741,5,44,0.3114035087719298,main,3,"def main():
+  N, K = map(int, input().split())
+  H = list(map(int, input().split()))
+  
+  if K >= N:
+    print(0)
+    return
+  
+  ans = 0
+  l = sorted(H, reverse=True)
+  
+  del l[:K]
+  print(l)
+  
+  ans += sum(l)
+  
+  print(ans)",s290932932,0,p02785,0,Human-written,0.0299,True
+6,6,136,1,0,1,0,1,14,4.071428571428571,3,17,0.2720588235294117,print_str,9,"def print_str( arry , num):
+   str_a = ''
+   for i in range(num):
+     #print(arry,i)
+     str_a = str_a + st[arry[i]-1]
+   print(str_a)",s150061575,0,p02744,0,Human-written,0.3547,True
+19,18,493,1,2,1,1,4,26,3.576923076923077,9,45,0.4239350912778905,do_number_n,17,"def do_number_n( len ):
+   global inis
+   tsti = 0
+   k = len - 1    
+   print_str( inis , len)
+   while True:
+      inis[k] += 1
+      for j in range(k,0,-1):
+         #print(inis[0:j],j)
+         if ( max(inis[0:j]) + 2 ) <= inis[j]  :
+         #if ( inis[j-1] + 2 ) <= inis[j]  :
+            inis[j-1] += 1
+            inis[j] = 1
+         #print('test:  {},{},   {}'.format(j,k,inis))
+            
+      #最後まで行った。
+      if inis[0] > 1 :
+         return        
+      print_str( inis , len)",s150061575,0,p02744,0,Human-written,0.3253,True
+10,10,208,1,0,1,0,4,8,3.875,4,36,0.2163461538461538,main,37,"def main():
+  global inis
+  inis = [1,1,1,1,1,1,1,1,1,1,1]
+  #do_number_n(1)
+  #return
+  for j in range(1,n+1):
+  #for j in range(n+1,1,-1):
+    #print(j)
+    inis = [1,1,1,1,1,1,1,1,1,1,1]
+    do_number_n(j)",s150061575,0,p02744,0,Human-written,0.2503,True
+8,8,147,1,1,0,0,0,19,1.736842105263158,5,27,0.4353741496598639,solve,1,"def solve():
+    A,B,K = [int(i) for i in input().split()]
+    if K >= A:
+        B -= (K-A)
+        A = 0
+    else:
+        A -= K
+    print(A, B)",s921561043,0,p02818,0,Human-written,0.3514,True
+1,1,50,1,0,0,0,0,6,3.0,4,11,0.14,LI2,17,def LI2(): return [int(input()) for i in range(n)],s868866048,0,p03646,0,Human-written,0.0299,True
+1,1,43,1,0,0,0,0,5,2.4,4,11,0.1395348837209302,MXI,18,def MXI(): return [[LI()]for i in range(n)],s868866048,0,p03646,0,Human-written,0.0359,True
+1,1,33,1,0,0,0,0,2,3.5,2,8,0.0909090909090909,SI,19,def SI(): return input().rstrip(),s868866048,0,p03646,0,Human-written,0.044,True
+1,1,35,1,0,0,0,0,4,3.5,1,8,0.0571428571428571,printns,20,def printns(x): print('\n'.join(x)),s868866048,0,p03646,0,Human-written,0.1123,True
+1,1,50,1,0,0,0,0,7,3.4285714285714284,1,13,0.04,printni,21,"def printni(x): print('\n'.join(list(map(str,x))))",s868866048,0,p03646,0,Human-written,0.0726,True
+36,36,1282,1,6,2,0,6,64,2.234375,24,122,0.5187207488299532,check,14,"def check(h): #h番目のX, Y, Zを検索
+    count = 0
+    for i in range(2**(W-1)):
+        flag2 = True
+        flag = False #一つ前が橋のとき、フラグをTrueにする
+        for j in range(W-1):
+            if flag2: #どこかで連続橋になったらそれ以降計算しない
+                # print (j, end = ' ')
+                if (i >> j) & 1: #1を橋とする
+                    if flag: #連続で橋の時
+                        count += 1
+                        # print ('A', end = ' ')
+                        flag = True
+                        flag2 = False
+                        break
+                    else: #一つ前が橋では無い時-->ここに橋をかける
+                        dp[H+1][j] += dp[h-1][j+1]%MOD
+                        dp[H+1][j+1] += dp[h-1][j]%MOD
+                        flag = True
+                else:
+                    if j == W-2: #最後の一本が橋でない時
+                        dp[H+1][j+1] = dp[h-1][j+1]%MOD
+                    if not flag: #連続で橋がかからない時、まっすぐ下ろす
+                        dp[H+1][j] = dp[h-1][j]%MOD
+                    else:
+                        pass
+                    flag = False
+        if flag2: #最後まで条件を満たしていたら、H+1に記録していたものを通常の場所に移す
+            dp[h][:] += dp[H+1][:]%MOD
+            dp[h][:] = dp[h][:]%MOD
+            # print (dp[H+1])
+        dp[H+1][:] = 0
+        # print ()
+    # print (i)
+    # print (count)
+    return 0;",s011088592,0,p03222,0,Human-written,0.0085,True
+18,18,649,1,4,0,0,9,46,4.673913043478261,9,70,0.300462249614792,draw,25,"def draw(depth, clm):
+    # done
+    if depth == H + 1: return 1
+    # running
+    ## param
+    range_min = K - (H - depth)
+    range_max = K + (H - depth)
+    ## calc ans
+    ans = 0
+    # print(""##"", depth, clm, (range_min, range_max))
+    ### go straight
+    if range_min <= clm <= range_max: ans += (possible_route - raw_route[clm - 1] - raw_route[clm]) * draw(depth + 1, clm)
+    ### go left
+    if range_min <= clm - 1 and 1 <= clm - 1: ans += raw_route[clm - 1] * draw(depth + 1, clm - 1)
+    ### go right
+    if clm + 1 <= range_max and clm + 1 <= W: ans += raw_route[clm] * draw(depth + 1, clm + 1)
+    ## end
+    return ans % (10 ** 9 + 7)",s928164493,0,p03222,1,AI-generated,0.9447,False
+19,17,376,1,3,3,0,0,41,2.1219512195121952,15,49,0.4920212765957447,water,3,"def water(n,h,h_state):
+    for i in range(n):
+        if h_state[i]<h[i]:
+            l=i
+            break
+        elif i==n-1 and h_state[i]<h[i]:
+            l=i
+        else:
+            l=i+1
+    
+    for j in range(l,n):
+        if h_state[j]==h[j]:
+            r=j-1
+            break
+        else:
+            r=j
+    
+    for k in range(l,r+1):
+        h_state[k]+=1",s175922160,0,p03147,0,Human-written,0.1833,True
+36,32,1091,1,6,5,0,4,111,1.882882882882883,27,198,0.4427131072410632,main,4,"def main():
+    import sys
+    input = sys.stdin.readline
+    R,C,K = map(int,input().split())
+    items = [[0]*C for _ in range(R)]
+    for _ in range(K):
+        r,c,v = map(int,input().split())
+        items[r-1][c-1] = v
+
+    dp = [[[0]*4 for _ in range(C)]for _ in range(R)]
+
+    for i in range(R):
+        for j in range(C):
+            v = items[i][j]
+            if i == 0 and j == 0 and v != 0:
+                dp[i][j][1] = v
+
+            #上から降りてくる場合の価値を求める
+            if i != 0:
+                #i行目j列のアイテムを取らない場合
+                dp[i][j][0] = max(dp[i-1][j])
+                #i行目j列のアイテムを取る場合
+                if v!=0:
+                    dp[i][j][1] = max(dp[i-1][j]) + v
+
+            #左から入ってくる場合の価値を求める
+            if j != 0:
+                if v == 0:
+                    for k in range(4):
+                        dp[i][j][k] = max(dp[i][j][k],dp[i][j-1][k])
+                else:
+                    for k in range(1,4):
+                        dp[i][j][k] = max(dp[i][j][k],dp[i][j-1][k],dp[i][j-1][k-1]+v)
+        if i > 0:
+            dp[i] = []
+    print(max(dp[-1][-1]))",s194210332,0,p02586,0,Human-written,0.361,True
+11,9,207,1,2,0,0,0,20,3.6,4,30,0.3816425120772946,det_unused,13,"def det_unused(n, m=0):
+    front = n - (start_w + 1)
+    rear = end_w - (n + 1)
+
+    if m == -1:
+        front -= 1
+    elif m == 1:
+        rear -= 1
+
+    ret = int(calc(front) * calc(rear))
+    return ret",s357224728,0,p03222,1,AI-generated,0.5223,False
+4,4,66,1,1,0,0,0,5,2.6,4,8,0.3787878787878788,calc,26,"def calc(n):
+    if n < 1:
+        return 1
+    return calc_f(n+2)",s357224728,0,p03222,0,Human-written,0.2554,True
+4,4,93,1,1,0,0,0,12,2.25,3,19,0.3440860215053763,calc_f,32,"def calc_f(n):
+    if f[n] == 0:
+        f[n] = calc_f(n - 1) + calc_f(n - 2)
+    return f[n]",s357224728,0,p03222,1,AI-generated,0.5542,False
+9,9,172,1,2,0,0,0,24,2.5,4,31,0.3023255813953488,divide,3,"def divide(a,b):
+    minus=0
+    if a*b<0:
+        minus=1
+    t=math.gcd(a,b)
+    ret=str(abs(a)//t)+'/'+str(abs(b)//t)
+    if minus==1:
+        ret=""-""+ret
+    return ret",s455831980,0,p02679,0,Human-written,0.2531,True
+11,11,297,1,1,1,0,0,25,4.28,5,38,0.3636363636363636,dfs,3,"def dfs(line, mx):
+    if len(line) == n:
+        ans.append(line)
+    else:
+        for i in range(mx+1):
+            line_copy = line.copy()
+            line_copy.append(i)
+            dfs(line_copy, mx)
+        line_copy = line.copy()
+        line_copy.append(mx+1)
+        dfs(line_copy, mx+1)",s525922020,0,p02744,0,Human-written,0.4939,True
+30,30,778,1,6,1,1,0,65,3.246153846153846,13,90,0.506426735218509,solve,7,"def solve(lines):
+    S = lines.pop(0)
+    K = int(lines.pop(0))
+    n = 0
+    skip = []
+    res = []
+    while K > 0:
+        min_idx = 0
+        min_str = ""z""
+        for i,x in enumerate(S):
+            if i in skip:
+                continue
+            if min_str > x:
+                min_str = x
+                min_idx = i
+            elif min_str == x:
+                l = len(S[i:])
+                if S[min_idx:min_idx+l] > S[i:]:
+                    min_str = x
+                    min_idx = i
+                elif S[min_idx:min_idx+l] == S[i:]:
+                    skip.append(i)
+        skip.append(min_idx)
+        res = S[min_idx:]
+        if len(res) >= K:
+            print(res[:K])
+            sys.exit(0)
+        else:
+            K -= len(res)
+    sys.exit(1)",s736630306,0,p03353,1,AI-generated,0.6131,False
+13,13,392,1,5,0,0,0,68,1.6029411764705883,9,108,0.3418367346938775,rec,1,"def rec(i,j):
+    if i + j == N:
+        return
+    tmp = dp[i][j] + A[i+j][0] * abs(A[i+j][1] - i)
+    if tmp > dp[i+1][j]:
+        dp[i+1][j] = tmp
+    tmp_ = dp[i][j] + A[i+j][0] * abs(A[i+j][1] - N + j + 1)
+    if tmp_ > dp[i][j+1]:
+        dp[i][j+1] = tmp if tmp > dp[i][j+1] else dp[i][j+1]
+    if tmp > dp[i+1][j]:
+        rec(i + 1, j)
+    if tmp_ > dp[i][j+1]:
+        rec(i, j + 1)",s772140612,0,p02709,1,AI-generated,0.5616,False
+1,1,36,1,0,0,0,0,7,1.8571428571428568,2,9,0.1388888888888889,LM,15,"def LM(t, r): return list(map(t, r))",s596175996,0,p03496,0,Human-written,0.0964,True
+1,1,32,1,0,0,0,0,2,3.0,2,6,0.09375,R,16,def R(): return stdin.readline(),s596175996,0,p03496,0,Human-written,0.0995,True
+1,1,28,1,0,0,0,0,2,1.5,2,8,0.1071428571428571,RS,17,def RS(): return R().split(),s596175996,0,p03496,0,Human-written,0.0437,True
+1,1,24,1,0,0,0,0,3,1.6666666666666667,2,7,0.125,I,18,def I(): return int(R()),s596175996,0,p03496,0,Human-written,0.0421,True
+1,1,26,1,0,0,0,0,3,2.333333333333333,2,7,0.1153846153846153,F,19,def F(): return float(R()),s596175996,0,p03496,0,Human-written,0.0642,True
+1,1,29,1,0,0,0,0,4,2.25,2,8,0.1034482758620689,LI,20,"def LI(): return LM(int,RS())",s596175996,0,p03496,0,Human-written,0.0367,True
+1,1,31,1,0,0,0,0,4,2.75,2,8,0.0967741935483871,LF,21,"def LF(): return LM(float,RS())",s596175996,0,p03496,0,Human-written,0.0435,True
+1,1,34,1,0,0,0,0,3,5.0,2,7,0.088235294117647,ONE_SL,22,def ONE_SL(): return list(input()),s596175996,0,p03496,0,Human-written,0.0653,True
+1,1,38,1,0,0,0,0,4,4.25,2,8,0.1052631578947368,ONE_IL,23,"def ONE_IL(): return LM(int, ONE_SL())",s596175996,0,p03496,0,Human-written,0.0964,True
+1,1,35,1,0,0,0,0,4,4.0,2,6,0.1142857142857142,ALL_I,24,"def ALL_I(): return map(int, stdin)",s596175996,0,p03496,0,Human-written,0.1575,True
+1,1,34,1,0,0,0,0,4,4.0,2,6,0.088235294117647,ALL_IL,25,"def ALL_IL(): return LM(int,stdin)",s596175996,0,p03496,0,Human-written,0.098,True
+1,1,26,1,0,0,0,0,3,1.3333333333333333,2,4,0.1153846153846153,ap,28,def ap(f): return f.append,s596175996,0,p03496,0,Human-written,0.0725,True
+1,1,41,1,0,0,0,0,6,2.833333333333333,1,11,0.048780487804878,pll,29,"def pll(li): print('\n'.join(LM(str,li)))",s596175996,0,p03496,0,Human-written,0.0848,True
+1,1,36,1,0,0,0,0,6,2.833333333333333,1,9,0.0833333333333333,pljoin,30,"def pljoin(li, s): print(s.join(li))",s596175996,0,p03496,0,Human-written,0.141,True
+1,1,76,1,0,0,0,0,10,3.6,3,16,0.0789473684210526,maxAbsIndex,31,"def maxAbsIndex(arr): return max(range(len(arr)), key=lambda x: abs(arr[x]))",s596175996,0,p03496,0,Human-written,0.1876,True
+15,12,211,1,2,1,0,0,33,2.333333333333333,10,42,0.2890995260663507,main,35,"def main():
+	N = I()
+	A = LI()
+	max_A = max(A)
+	min_A = min(A)
+	
+
+	if min_A<0:
+		if abs(max_A) >= abs(min_A):
+			A = [i+max_A for i in A]
+		else:
+			A = [i+min_A for i in A]
+
+	for i in range(N-1):
+		A[i+1]+=A[i]",s596175996,0,p03496,0,Human-written,0.1326,True
+22,19,307,1,1,0,1,0,43,2.302325581395349,6,75,0.1824104234527687,main,28,"def main():
+	NKAF=np.array(read().split(),np.int64)
+	N=NKAF[0]
+	K=NKAF[1]
+	AF=NKAF[2:]
+	A,F=np.split(AF,2)
+	A.sort()
+	F.sort()
+	F=F[::-1]
+	
+	lt=0
+	rt=10**12+1
+	
+	Asum=sum(A)
+	
+	while rt-lt>1:
+		mid=(rt+lt)//2
+		if Asum-np.minimum(A,mid//F).sum()<=K:
+			rt=mid
+		else:
+			lt=mid
+	print(rt if Asum-K>0 else 0)",s229925876,0,p02883,0,Human-written,0.0195,True
+2,2,86,1,0,0,0,0,11,2.272727272727273,2,20,0.0581395348837209,comb,2,"def comb(n,r):
+  return int(math.factorial(n)/(math.factorial(r)*math.factorial(n-r)))",s500846902,0,p03665,0,Human-written,0.1885,True
+9,9,118,1,2,0,0,0,17,1.2352941176470589,6,16,0.4491525423728814,gcd,1,"def gcd(m, n):
+  if m < n:
+    m ^= n
+    n ^= m
+    m ^= n
+  if n == 0:
+    return m
+  else:
+    return gcd(n, n % m)",s179497090,0,p03059,1,AI-generated,0.5238,False
+4,4,60,1,0,0,1,0,10,1.2,3,9,0.4166666666666667,gcd,8,"def gcd(a,b):
+    while a:
+        b,a = a, b%a
+    return b",s103634901,0,p02679,0,Human-written,0.3598,True
+11,11,234,1,1,1,1,0,28,1.9285714285714288,6,44,0.4230769230769231,bfs,19,"def bfs(start,edge):
+    d=[INF]*N
+    d[start]=0
+    q=deque([start])
+    while (q):
+        e=q.popleft()
+        for i in edge[e]:
+            if(d[e]+1<d[i]):
+                d[i]=d[e]+1
+                q.append(i)   
+    return d",s557088801,0,p02834,0,Human-written,0.1706,True
+6,6,166,1,1,0,0,0,15,3.2,4,25,0.3855421686746988,choise,5,"def choise(n, m):
+    if n == 0:
+        return 0
+    min_sum = (0 + m - 1) * m // 2 % MOD
+    max_sum = (2*n - m + 1) * m // 2 % MOD
+    return max_sum - min_sum + 1",s553300483,0,p02708,1,AI-generated,0.8255,False
+3,3,74,1,1,0,0,0,8,1.75,4,12,0.3513513513513513,fact,3,"def fact(n, c):
+    if c == 0:  return 1
+    return n * fact(n - 1, c - 1)",s726018537,0,p03705,0,Human-written,0.5053,True
+24,21,721,1,2,3,1,0,89,2.4831460674157304,19,126,0.4160887656033287,solve,7,"def solve(m, n):
+    factors = list(get_prime_factors(m))
+    h = max(c for f, c in factors)
+
+    table = dict()
+    table[1] = [1 for _ in range(h + 1)]
+
+    i = 1
+    while i < n:
+        j = n & (i - 1)
+        table[i * 2] = [0 for _ in range(h + 1)]
+        if j != 0:
+            table[i + j] = [0 for _ in range(h + 1)]
+        for x in range(h + 1):
+            for y in range(h + 1 - x):
+                table[i * 2][x + y] = (table[i * 2][x + y] + table[i][x] * table[i][y]) % MOD
+                if j != 0:
+                    table[i + j][x + y] = (table[i + j][x + y] + table[i][x] * table[j][y]) % MOD
+        i *= 2
+
+    ans = 1
+    for f, c in factors:
+        ans = ans * table[n][c] % MOD
+    return ans",s923589297,0,p03253,1,AI-generated,0.6244,False
+39,34,1136,1,3,4,1,0,103,3.70873786407767,29,177,0.3582746478873239,main,60,"def main():
+    n, m, p = map(int, input().split())
+    
+    graph = [None]*m
+    tree_forth = [[] for _ in range(n)]
+    tree_back = [[] for _ in range(n)]
+    
+    for i in range(m):
+        a, b, c =map(int, input().split())
+        tree_forth[a-1].append(b-1)
+        tree_back[b-1].append(a-1)
+        c = p-c
+        graph[i] = (a-1, b-1, c)
+    
+    already1, already2 = [True]*n, [True]*n
+    for already, tree, start in zip([already1, already2], [tree_forth, tree_back], [0, n-1]):
+        not_yet = deque([start])
+        already[start] = False
+        while not_yet:
+            key = not_yet.pop()
+            for v in tree[key]:
+                if already[v] == False:
+                    continue
+                already[v] = False
+                not_yet.append(v)
+    
+    graph_new = []
+    for i in range(m):
+        a, b, c = graph[i]
+        if already1[a] or already1[b] or already2[a] or already2[b]:
+            continue
+        graph_new.append((a, b, c))
+       
+    bf = Bellman_Ford(v=n, e=m, lis=graph_new)
+    bf.main()
+    if bf.close_minus:
+        print(-1)
+    else:
+        print(max(0, -bf.cost[n-1]))",s526432765,0,p02949,0,Human-written,0.2259,True
+28,27,662,1,3,5,0,0,90,1.7444444444444445,17,131,0.4486404833836858,main,6,"def main():
+    N, M, P = map( int, input().split())
+    E = [[] for _ in range(N)]
+    d = defaultdict( int)
+    for _ in range(M):
+        a, b, c = map( int, input().split())
+        a, b = a-1, b-1
+        d[(a,b)] = P-c
+        E[a].append(b)
+
+    INF = 10**14*2
+    V = [INF]*N
+    V[0] = 0
+    for _ in range(N-1):
+        for e in d:
+            s, t = e
+            if V[s] + d[e] < V[t]:
+                V[t] = V[s] + d[e]
+    ans = V[N-1]
+    for _ in range(N-1):
+        for e in d:
+            s, t = e
+            if V[s] + d[e] < V[t]:
+                V[t] = V[s] + d[e]
+    if V[N-1] < ans:
+        print(-1)
+        return
+    print(max(-ans,0))",s424770562,0,p02949,0,Human-written,0.505,True
+15,13,529,1,0,1,0,0,35,9.314285714285717,5,46,0.22117202268431,get_data,63,"def get_data(ryouri_goukei_num):
+    list_score_a = np.empty(ryouri_goukei_num)
+    list_score_b = np.empty(ryouri_goukei_num)
+    list_ryouri_is_eatable = np.empty(ryouri_goukei_num)
+
+    for i in range(ryouri_goukei_num):
+        inputData = input()
+        splitData = inputData.split()
+        a_data = int(splitData[0])
+        b_data = int(splitData[1])
+        list_score_a[i] = a_data
+        list_score_b[i] = b_data
+        list_ryouri_is_eatable[i] = True
+
+    return list_score_a, list_score_b, list_ryouri_is_eatable",s174329795,0,p03139,1,AI-generated,0.8543,False
+38,32,1285,1,4,1,0,0,51,9.137254901960784,17,99,0.2778210116731517,main,80,"def main():
+    ryouri_goukei_num = int(input())
+    list_score_a, list_score_b, list_ryouri_is_eatable = get_data(
+        ryouri_goukei_num)
+    sum_score_a = 0
+    sum_score_b = 0
+    a_turn = True
+    b_turn = False
+    takahashi = Person(list_score_a, list_score_b, list_ryouri_is_eatable)
+    aoki = Person(list_score_b, list_score_a, list_ryouri_is_eatable)
+
+    takahashi.print_score()
+    aoki.print_score()
+
+    for i in range(ryouri_goukei_num):
+        if(takahashi.eatable):
+            if(takahashi.is_i_have_same_max_score()):
+                takahashi.eat(takahashi.get_index_of_score_max_other_eatable())
+            else:
+                takahashi.eat(takahashi.get_index_of_score_max_my_eatable())
+
+            takahashi.eatable = False
+            aoki.eatable = True
+            list_ryouri_is_eatable = takahashi.eatable
+            continue
+
+        if(aoki.eatable):
+            if(aoki.is_i_have_same_max_score()):
+                aoki.eat(aoki.get_index_of_score_max_other_eatable())
+            else:
+                aoki.eat(aoki.get_index_of_score_max_my_eatable())
+
+            takahashi.eatable = True
+            aoki.eatable = False
+            list_ryouri_is_eatable = aoki.eatable
+            continue
+
+    print(takahashi.score_sum - aoki.score_sum)",s174329795,0,p03139,1,AI-generated,0.9571,False
+7,7,97,1,1,1,0,0,9,1.4444444444444444,8,11,0.3917525773195876,gen,2,"def gen(n):
+  if n < 10:
+    yield n
+  else:
+    for m in gen(n/10):
+      yield m
+    yield n%10",s393604135,0,p03242,0,Human-written,0.3193,True
+16,16,459,1,3,4,0,0,62,2.403225806451613,18,76,0.3834422657952069,Belman_Ford,2,"def Belman_Ford(s,N,Edge):
+    dist=[INF]*N
+    neg=[False]*N
+    dist[s]=0
+    for i in range(N-1):
+        for f,t,c in Edge:
+            if dist[t]>dist[f]+c and dist[f]!=INF:
+                dist[t]=min(dist[t],dist[f]+c)
+    for i in range(N):
+        for f,t,c in Edge:
+            if dist[t]>dist[f]+c and dist[f]!=INF:
+                dist[t]=dist[f]+c
+                neg[t]=True
+            if neg[f]:
+                neg[t]=True
+    return dist,neg",s797056153,0,p02949,0,Human-written,0.4068,True
+23,23,992,1,8,0,0,9,76,4.565789473684211,17,132,0.2953629032258064,draw,27,"def draw(depth, clm):
+    # done
+    if depth == H + 1: return 1
+    # running
+    if DP[depth - 1][clm - 1] != None: return DP[depth - 1][clm - 1]
+    ## param
+    range_min = K - (H - depth)
+    range_max = K + (H - depth)
+    ## calc ans
+    ans = 0
+    # print(""##"", depth, clm, (range_min, range_max))
+    ### go straight
+    if range_min <= clm <= range_max:
+        if clm == 1: ans += (possible_route - raw_route[clm]) * draw(depth + 1, clm)
+        elif clm == W: ans += (possible_route - raw_route[clm - 1]) * draw(depth + 1, clm)
+        else: ans += (possible_route - raw_route[clm - 1] - raw_route[clm]) * draw(depth + 1, clm)
+    ### go left
+    if range_min <= clm - 1 and 1 <= clm - 1: ans += raw_route[clm - 1] * draw(depth + 1, clm - 1)
+    ### go right
+    if clm + 1 <= range_max and clm + 1 <= W: ans += raw_route[clm] * draw(depth + 1, clm + 1)
+    ## end
+    if DP[depth - 1][clm - 1] == None: DP[depth - 1][clm - 1] = ans % (10 ** 9 + 7)
+    return ans % (10 ** 9 + 7)",s888582836,0,p03222,1,AI-generated,0.9514,False
+5,5,134,1,1,0,0,0,20,1.95,5,27,0.3507462686567164,cmb,39,"def cmb(n, r, p):
+    if (r < 0) or (n < r):
+        return 0
+    r = min(r, n - r)
+    return fact[n] * factinv[r] * factinv[n-r] % p",s152855605,0,p02679,0,Human-written,0.4149,True
+15,13,288,1,1,2,0,0,32,2.46875,10,37,0.4409722222222222,solve,6,"def solve(K: int):
+    N = 50
+    div, mod = divmod(K, N)
+    ans = [i+div for i in range(N)]
+    for i in range(mod):
+        ans[i] += N
+        for j in range(N):
+            if i == j:
+                continue
+            ans[j] -= 1
+
+    print(N)
+    print(*ans, sep="" "")
+
+    return",s269416298,0,p03646,0,Human-written,0.4461,True
+9,8,216,2,0,2,0,0,15,5.133333333333334,7,22,0.3564814814814814,main,23,"def main():
+
+    def iterate_tokens():
+        for line in sys.stdin:
+            for word in line.split():
+                yield word
+    tokens = iterate_tokens()
+    K = int(next(tokens))  # type: int
+    solve(K)",s269416298,0,p03646,0,Human-written,0.2118,True
+16,15,364,1,3,1,1,0,27,2.962962962962963,8,53,0.456043956043956,prime_factor,1,"def prime_factor(n):
+    arr = []
+    temp = n
+    for i in range(2, int(-(-n**0.5//1))+1):
+        if temp % i == 0:
+            cnt = 0
+            while temp % i == 0:
+                cnt += 1
+                temp //= i
+            arr.append([i, cnt])
+
+    if temp != 1:
+        arr.append([temp, 1])
+    if arr == []:
+        arr.append([n, 1])
+    return arr",s891814011,0,p03253,0,Human-written,0.4495,True
+4,4,97,1,0,1,0,0,11,3.727272727272727,3,16,0.2886597938144329,set_inv,26,"def set_inv(max=lim):
+    inv_t[0] = 0
+    for i in range(1, max):
+        inv_t[i] == mod_inv(i)",s891814011,0,p03253,0,Human-written,0.3384,True
+1,1,36,1,0,0,0,0,3,3.0,2,10,0.0833333333333333,I,32,def I(): return int(input().strip()),s852097977,0,p03253,0,Human-written,0.0362,True
+1,1,31,1,0,0,0,0,2,3.0,2,8,0.0967741935483871,S,33,def S(): return input().strip(),s852097977,0,p03253,0,Human-written,0.0447,True
+1,1,47,1,0,0,0,0,5,3.4,2,13,0.0638297872340425,IL,34,"def IL(): return list(map(int,input().split()))",s852097977,0,p03253,0,Human-written,0.0518,True
+1,1,47,1,0,0,0,0,5,3.4,2,13,0.0638297872340425,SL,35,"def SL(): return list(map(str,input().split()))",s852097977,0,p03253,0,Human-written,0.0434,True
+1,1,55,1,0,0,0,0,8,2.875,4,11,0.1272727272727272,ILs,36,def ILs(n): return list(int(input()) for _ in range(n)),s852097977,0,p03253,0,Human-written,0.0509,True
+1,1,58,1,0,0,0,0,7,2.857142857142857,4,12,0.1206896551724138,SLs,37,def SLs(n): return list(input().strip() for _ in range(n)),s852097977,0,p03253,0,Human-written,0.0504,True
+1,1,70,1,0,0,0,0,9,2.888888888888889,4,17,0.1142857142857142,ILL,38,"def ILL(n): return [list(map(int, input().split())) for _ in range(n)]",s852097977,0,p03253,0,Human-written,0.0727,True
+1,1,70,1,0,0,0,0,9,2.888888888888889,4,17,0.1142857142857142,SLL,39,"def SLL(n): return [list(map(str, input().split())) for _ in range(n)]",s852097977,0,p03253,0,Human-written,0.0553,True
+1,1,30,1,0,0,0,0,4,3.0,2,6,0.1,P,42,def P(arg): print(arg); return,s852097977,0,p03253,0,Human-written,0.0863,True
+1,1,29,1,0,0,0,0,2,3.0,2,6,0.1034482758620689,Y,43,"def Y(): print(""Yes""); return",s852097977,0,p03253,0,Human-written,0.049,True
+1,1,28,1,0,0,0,0,2,3.0,2,6,0.1071428571428571,N,44,"def N(): print(""No""); return",s852097977,0,p03253,0,Human-written,0.045,True
+1,1,15,1,0,0,0,0,2,2.5,1,5,0.1333333333333333,E,45,def E(): exit(),s852097977,0,p03253,0,Human-written,0.0566,True
+1,1,31,1,0,0,0,0,5,3.4,1,8,0.0967741935483871,PE,46,def PE(arg): print(arg); exit(),s852097977,0,p03253,0,Human-written,0.0705,True
+1,1,30,1,0,0,0,0,3,3.6666666666666665,1,8,0.1,YE,47,"def YE(): print(""Yes""); exit()",s852097977,0,p03253,0,Human-written,0.0499,True
+1,1,29,1,0,0,0,0,3,3.6666666666666665,1,8,0.1034482758620689,NE,48,"def NE(): print(""No""); exit()",s852097977,0,p03253,0,Human-written,0.0454,True
+1,1,36,1,0,0,0,0,4,4.75,2,5,0.0833333333333333,DD,51,def DD(arg): return defaultdict(arg),s852097977,0,p03253,0,Human-written,0.1717,True
+1,1,37,1,0,0,0,0,6,2.333333333333333,2,8,0.1351351351351351,inv,54,"def inv(n): return pow(n, MOD-2, MOD)",s852097977,0,p03253,0,Human-written,0.1,True
+5,5,222,1,2,0,1,0,20,5.75,6,38,0.1261261261261261,kaijo,58,"def kaijo(n):
+  if(len(kaijo_memo) > n): return kaijo_memo[n]
+  if(len(kaijo_memo) == 0): kaijo_memo.append(1)
+  while(len(kaijo_memo) <= n): kaijo_memo.append(kaijo_memo[-1] * len(kaijo_memo) % MOD)
+  return kaijo_memo[n]",s852097977,0,p03253,0,Human-written,0.3081,True
+5,5,297,1,2,0,1,0,23,8.0,6,43,0.0942760942760942,gyaku_kaijo,65,"def gyaku_kaijo(n):
+  if(len(gyaku_kaijo_memo) > n): return gyaku_kaijo_memo[n]
+  if(len(gyaku_kaijo_memo) == 0): gyaku_kaijo_memo.append(1)
+  while(len(gyaku_kaijo_memo) <= n): gyaku_kaijo_memo.append(gyaku_kaijo_memo[-1] * pow(len(gyaku_kaijo_memo),MOD-2,MOD) % MOD)
+  return gyaku_kaijo_memo[n]",s852097977,0,p03253,0,Human-written,0.4078,True
+8,8,189,1,2,0,0,0,26,2.8461538461538463,7,26,0.3015873015873015,nCr,71,"def nCr(n,r):
+  if n == r: return 1
+  if n < r or r < 0: return 0
+  ret = 1
+  ret = ret * kaijo(n) % MOD
+  ret = ret * gyaku_kaijo(r) % MOD
+  ret = ret * gyaku_kaijo(n-r) % MOD
+  return ret",s852097977,0,p03253,0,Human-written,0.2875,True
+13,13,284,1,3,1,1,0,27,3.0,8,53,0.2992957746478873,factorization,81,"def factorization(n):
+  arr = []
+  temp = n
+  for i in range(2, int(-(-n**0.5//1))+1):
+    if temp%i==0:
+      cnt=0
+      while temp%i==0: 
+        cnt+=1 
+        temp //= i
+      arr.append([i, cnt])
+  if temp!=1: arr.append([temp, 1])
+  if arr==[]: arr.append([n, 1])
+  return arr",s852097977,0,p03253,0,Human-written,0.0975,True
+8,8,188,1,2,1,0,0,18,3.555555555555556,6,27,0.2978723404255319,make_divisors,96,"def make_divisors(n):
+  divisors = []
+  for i in range(1, int(n**0.5)+1):
+    if n % i == 0:
+      divisors.append(i)
+      if i != n // i: 
+        divisors.append(n//i)
+  return divisors",s852097977,0,p03253,0,Human-written,0.3046,True
+10,10,289,1,0,0,1,0,27,5.111111111111111,8,39,0.2145328719723183,make_primes,106,"def make_primes(N):
+  max = int(math.sqrt(N))
+  seachList = [i for i in range(2,N+1)]
+  primeNum = []
+  while seachList[0] <= max:
+    primeNum.append(seachList[0])
+    tmp = seachList[0]
+    seachList = [i for i in seachList if i % tmp != 0]
+  primeNum.extend(seachList)
+  return primeNum",s852097977,0,p03253,0,Human-written,0.5115,True
+3,3,56,1,0,0,1,0,10,1.2,3,9,0.375,gcd,118,"def gcd(a, b):
+    while b: a, b = b, a % b
+    return a",s852097977,0,p03253,0,Human-written,0.4592,True
+2,2,45,1,0,0,0,0,8,1.5,2,9,0.3111111111111111,lcm,123,"def lcm(a, b):
+    return a * b // gcd (a, b)",s852097977,0,p03253,0,Human-written,0.2998,True
+6,6,83,1,0,0,1,0,8,3.5,3,8,0.3373493975903614,count_bit,127,"def count_bit(n):
+  count = 0
+  while n:
+    n &= n-1
+    count += 1
+  return count",s852097977,0,p03253,1,AI-generated,0.5875,False
+3,3,84,1,1,0,0,0,13,2.6923076923076925,4,17,0.1547619047619047,base_10_to_n,135,"def base_10_to_n(X, n):
+  if X//n: return base_10_to_n(X//n, n)+[X%n]
+  return [X%n]",s852097977,0,p03253,0,Human-written,0.2368,True
+2,2,88,1,0,0,0,0,15,2.6666666666666665,4,22,0.1136363636363636,base_n_to_10,139,"def base_n_to_10(X, n):
+  return sum(int(str(X)[-i-1])*n**i for i in range(len(str(X))))",s852097977,0,p03253,0,Human-written,0.1807,True
+4,4,113,1,1,0,0,0,14,4.0,4,18,0.1592920353982301,base_10_to_n_without_0,142,"def base_10_to_n_without_0(X, n):
+  X -= 1
+  if X//n: return base_10_to_n_without_0(X//n, n)+[X%n]
+  return [X%n]",s852097977,0,p03253,0,Human-written,0.3316,True
+6,6,86,1,0,0,1,0,10,2.8,3,9,0.3372093023255814,int_log,148,"def int_log(n, a):
+  count = 0
+  while n>=a:
+    n //= a
+    count += 1
+  return count",s852097977,0,p03253,1,AI-generated,0.5953,False
+13,13,401,1,4,4,0,0,51,1.803921568627451,17,67,0.4463840399002494,bellman_ford,3,"def bellman_ford(edges, n, s):
+    d = [0] + [INF] * (n-1)
+    for i in range(n):
+        for f, t, c in edges:
+            if d[f] == INF: continue
+            if d[t] > d[f] + c:
+                if i == n-1: d[t] = -INF
+                else: d[t] = d[f] + c
+    for i in range(n):
+        for f, t, c in edges:
+            if d[f] == INF: continue
+            d[t] = min(d[t], d[f] + c)
+    return d",s270971627,0,p02949,1,AI-generated,0.6291,False
+4,4,96,1,1,0,0,0,11,2.1818181818181817,3,18,0.3854166666666667,main,5,"def main():
+    if n >= m // 2: res = m // 2
+    else: res = n + (m - 2 * n) // 4
+    print(res)",s184598953,0,p03797,0,Human-written,0.4879,True
+12,12,248,1,2,2,0,0,24,2.833333333333333,9,32,0.4516129032258064,examB,1,"def examB():
+    s = S()
+    for i,j in enumerate(s):
+        if j==""A"":
+            right = i
+            break
+    for i,j in enumerate(s[::-1]):
+        if j==""Z"":
+            left = i
+            break
+    ans = len(s)-right-left
+    print(ans)",s975671666,0,p03814,0,Human-written,0.4616,True
+1,1,44,1,0,0,0,0,2,2.0,2,10,0.0681818181818181,S,21,def S(): return sys.stdin.readline().strip(),s975671666,0,p03814,0,Human-written,0.086,True
+1,1,24,1,0,0,0,0,2,3.5,2,5,0.125,SS,7,def SS(): return input(),s191572038,0,p03213,0,Human-written,0.0511,True
+1,1,50,1,0,0,0,0,5,2.4,4,12,0.14,LI,8,def LI(): return [int(x) for x in input().split()],s191572038,0,p03213,0,Human-written,0.0398,True
+1,1,53,1,0,0,0,0,5,2.6,4,13,0.1320754716981132,LI_,9,def LI_(): return [int(x)-1 for x in input().split()],s191572038,0,p03213,0,Human-written,0.0447,True
+1,1,52,1,0,0,0,0,5,2.8,4,12,0.1346153846153846,LF,10,def LF(): return [float(x) for x in input().split()],s191572038,0,p03213,0,Human-written,0.0539,True
+1,1,33,1,0,0,0,0,2,4.0,2,8,0.0909090909090909,LSS,11,def LSS(): return input().split(),s191572038,0,p03213,0,Human-written,0.0517,True
+13,13,311,1,1,1,2,0,23,3.782608695652174,7,38,0.3729903536977492,primeFactorization,13,"def primeFactorization(n):
+    ans = []
+    temp = n
+    while temp%2 == 0:
+        ans.append(2)
+        temp //= 2
+    for i in range(3, int(n**0.5)+1, 2):
+        while temp%i == 0:
+            ans.append(i)
+            temp //= i
+    if temp > 1:
+        ans.append(temp)
+    return collections.Counter(ans)",s191572038,0,p03213,0,Human-written,0.5072,True
+27,25,810,1,0,2,0,4,62,4.403225806451613,5,95,0.282716049382716,resolve,27,"def resolve():
+    N = I()
+
+    # N!の素因数を求める
+    pf_N_fact = collections.Counter()
+    for i in range(1, N + 1):
+        pf = primeFactorization(i)
+        for k, v in pf.items():
+            pf_N_fact[k] += v
+    l = list(pf_N_fact.values())
+    l.sort()
+    pf_num = len(pf_N_fact)
+
+    # 約数75個: 素因数の個数+1の積が75になるように組み合わせる
+    # 素因数の個数を以下の組み合わせで何通り取れるかを調べる
+    # (2, 4, 4), (2, 24), (4, 14), (74)
+    ans = 0
+    num_2 = pf_num - bisect.bisect_left(l, 2)
+    num_4 = pf_num - bisect.bisect_left(l, 4)
+    num_14 = pf_num - bisect.bisect_left(l, 14)
+    num_24 = pf_num - bisect.bisect_left(l, 24)
+    num_74 = pf_num - bisect.bisect_left(l, 74)
+    ans += num_4 * (num_4 - 1) // 2 * max(num_2 - 2, 0)
+    ans += num_24 * max(num_2 - 1, 0)
+    ans += num_14 * max(num_4 - 1, 0)
+    ans += num_74
+    print(ans)",s191572038,0,p03213,1,AI-generated,0.8654,False
+6,6,110,1,1,1,0,0,11,2.5454545454545454,6,14,0.4181818181818181,dfs,2,"def dfs(v):
+    seen[v]=True
+    for nv in Graph[v]:
+        if seen[nv]:
+            continue
+        dfs(nv)",s370327023,0,p03354,0,Human-written,0.4252,True
+1,1,43,1,0,0,0,0,3,3.0,2,9,0.0697674418604651,inp,7,def inp(): return int(sys.stdin.readline()),s105354123,0,p02834,0,Human-written,0.0754,True
+1,1,63,1,0,0,0,0,5,3.4,2,15,0.0634920634920634,inpl,8,"def inpl(): return list(map(int, sys.stdin.readline().split()))",s105354123,0,p02834,0,Human-written,0.1486,True
+5,5,121,1,1,1,0,0,13,2.6923076923076925,6,18,0.3636363636363636,dfs,19,"def dfs(node):
+    for v in g[node]:
+        if dist[v] != None: continue
+        dist[v] = dist[node] + 1
+        dfs(v)",s105354123,0,p02834,0,Human-written,0.4831,True
+21,19,486,2,2,1,1,0,52,2.25,13,66,0.4938271604938271,solve,5,"def solve():
+    N, A, B = map(int, rl().split())
+    h = [int(rl()) for _ in range(N)]
+    ad_d = A - B
+    
+    def calc(t):
+        cnt = 0
+        for i in range(N):
+            d = h[i] - B * t
+            if 0 < d:
+                cnt += d // ad_d if d % ad_d == 0 else d // ad_d + 1
+        return cnt <= t
+    
+    ok, ng = 10 ** 9, 0
+    while 1 < ok - ng:
+        mid = (ok + ng) // 2
+        if calc(mid):
+            ok = mid
+        else:
+            ng = mid
+    print(ok)",s619918204,0,p03700,0,Human-written,0.2044,True
+7,6,129,1,1,1,0,0,12,2.4166666666666665,5,21,0.4573643410852713,main,4,"def main():
+    n = int(input())
+
+    for i in range(n+1):
+        if i * (i+1) / 2 >= n:
+            print(i)
+            return",s706057167,0,p03779,0,Human-written,0.2341,True
+5,5,69,1,1,0,0,0,9,2.111111111111111,5,12,0.2318840579710145,root,12,"def root(x):
+	if par[x] == x:
+		return x
+	else:
+		return root(par[x])",s838513058,0,p03354,0,Human-written,0.2338,True
+6,6,73,1,1,0,0,0,14,1.8571428571428568,3,15,0.3013698630136986,merge,17,"def merge(x, y):
+	x = root(x)
+	y = root(y)
+	if x != y:
+		par[x] = y
+	pass",s838513058,0,p03354,0,Human-written,0.3036,True
+21,21,600,1,2,2,1,2,47,3.3191489361702127,14,91,0.3283333333333333,dijkstra_heap,66,"def dijkstra_heap(s, edge, n):
+    #始点sから各頂点への最短距離
+    d = [10**20] * n
+    used = [True] * n #True:未確定
+    d[s] = 0
+    used[s] = False
+    edgelist = []
+    for a,b in edge[s]:
+        heapq.heappush(edgelist,a*(10**6)+b)
+    while len(edgelist):
+        minedge = heapq.heappop(edgelist)
+        #まだ使われてない頂点の中から最小の距離のものを探す
+        if not used[minedge%(10**6)]:
+            continue
+        v = minedge%(10**6)
+        d[v] = minedge//(10**6)
+        used[v] = False
+        for e in edge[v]:
+            if used[e[1]]:
+                heapq.heappush(edgelist,(e[0]+d[v])*(10**6)+e[1])
+    return d",s724661503,0,p03569,1,AI-generated,0.5534,False
+18,15,351,1,3,1,1,0,27,3.0,8,53,0.433048433048433,factorization,89,"def factorization(n):
+    arr = []
+    temp = n
+    for i in range(2, int(-(-n**0.5//1))+1):
+        if temp%i==0:
+            cnt=0
+            while temp%i==0:
+                cnt+=1
+                temp //= i
+            arr.append([i, cnt])
+
+    if temp!=1:
+        arr.append([temp, 1])
+
+    if arr==[]:
+        arr.append([n, 1])
+
+    return arr",s724661503,0,p03569,0,Human-written,0.281,True
+7,7,200,1,1,0,0,0,24,3.375,4,32,0.315,combinations_count,109,"def combinations_count(n, r):
+    if n < r:
+        return 0
+    r = min(r, n - r)
+    numer = reduce(mul, range(n, n - r, -1), 1)
+    denom = reduce(mul, range(1, r + 1), 1)
+    return numer // denom",s724661503,0,p03569,1,AI-generated,0.563,False
+2,2,46,1,0,0,0,0,8,1.5,2,11,0.2826086956521739,lcm,118,"def lcm(x, y):
+    return (x * y) // gcd(x, y)",s724661503,0,p03569,0,Human-written,0.2167,True
+2,2,57,1,0,0,0,0,5,6.2,2,7,0.1578947368421052,lcm_list,122,"def lcm_list(numbers):
+    return reduce(lcm, numbers, 1)",s724661503,0,p03569,0,Human-written,0.3164,True
+2,2,54,1,0,0,0,0,5,6.2,2,6,0.1481481481481481,gcd_list,126,"def gcd_list(numbers):
+    return reduce(gcd, numbers)",s724661503,0,p03569,0,Human-written,0.2984,True
+11,11,198,1,3,0,1,0,9,1.7777777777777777,13,14,0.5252525252525253,is_prime,130,"def is_prime(n):
+    if n <= 1:
+        return False
+    p = 2
+    while True:
+        if p ** 2 > n:
+            break
+        if n % p == 0:
+            return False
+        p += 1
+    return True",s724661503,0,p03569,1,AI-generated,0.651,False
+23,17,441,1,2,1,2,0,31,2.6129032258064515,13,42,0.5578231292517006,eratosthenes,144,"def eratosthenes(limit):
+    A = [i for i in range(2, limit+1)]
+    P = []
+
+    while True:
+        prime = min(A)
+        
+        if prime > sqrt(limit):
+            break
+            
+        P.append(prime)
+            
+        i = 0
+        while i < len(A):
+            if A[i] % prime == 0:
+                A.pop(i)
+                continue
+            i += 1
+            
+    for a in A:
+        P.append(a)
+            
+    return P",s724661503,0,p03569,0,Human-written,0.066,True
+20,13,343,1,1,2,0,1,21,4.523809523809524,9,37,0.4314868804664723,permutation_with_duplicates,169,"def permutation_with_duplicates(L):
+
+    if L == []:
+        return [[]]
+
+    else:
+        ret = []
+
+        # set（集合）型で重複を削除、ソート
+        S = sorted(set(L))
+
+        for i in S:
+
+            data = L[:]
+            data.remove(i)
+
+            for j in permutation_with_duplicates(data):
+                ret.append([i] + j)
+
+        return ret",s724661503,0,p03569,0,Human-written,0.4687,True
+10,10,292,1,2,0,1,0,21,5.285714285714286,5,34,0.3664383561643836,make_divisors,190,"def make_divisors(n):
+    lower_divisors , upper_divisors = [], []
+    i = 1
+    while i*i <= n:
+        if n % i == 0:
+            lower_divisors.append(i)
+            if i != n // i:
+                upper_divisors.append(n//i)
+        i += 1
+    return lower_divisors + upper_divisors[::-1]",s724661503,0,p03569,1,AI-generated,0.579,False
+29,29,728,1,6,0,1,3,45,1.6222222222222222,21,79,0.5728021978021978,func,205,"def func(s, n):
+    if ""x"" not in s:
+        if s == s[::-1]:
+            # print(0)
+            return 0
+        else:
+            # print(-1)
+            return -1
+    else:
+        s3 = s.replace(""x"", """")
+        if s3 != s3[::-1]:
+            return -1
+        ans = 0
+        s2 = s
+        i = 0
+        while True:
+            m = len(s2)
+            if i >= m:
+                break
+            if s2[i] == ""x"" and s2[m - i - 1] != ""x"":
+                s2 = s2[:i] + s2[i + 1:]
+                ans += 1
+            elif s2[i] != ""x"" and s2[m - i - 1] == ""x"":
+                s2 = s2[:m - i - 1] + s2[m - i:]
+                ans += 1
+            else:
+                i += 1
+        # print(ans)       
+        return ans",s724661503,0,p03569,0,Human-written,0.5174,True
+37,32,905,1,2,5,1,2,100,2.46,18,141,0.3944751381215469,solve,5,"def solve():
+    input = sys.stdin.readline
+    N, M = map(int, input().split())
+    A = [int(a) for a in input().split()]
+    A.sort()
+    S = [0] * (N + 1)
+    for i, a in enumerate(A): S[i + 1] = a + S[i]
+ 
+    l, h = 1, A[N-1] * 2 + 1
+    while h - l > 1: #最小値がｍ以上の要素をM個用意できるか
+        m = (h + l) // 2
+        count = 0
+        for i, a in enumerate(A): count += N - bisect_left(A, m - a)
+        if count >= M: l = m
+        else: h = m
+
+    total = 0
+    count = 0 
+    Q = []
+    heapq.heapify(Q)
+    #print(A)
+    for i, a in enumerate(A):
+        j = bisect_left(A, l - a)
+        total += a * (N - j) + (S[N] - S[j])
+        count += (N - j)
+        for k in range(min(3, N - j)):
+            heapq.heappush(Q, a + A[j + k])
+        #print(a, j)
+
+    if count > M:
+        for _ in range(count - M):
+            minus = heapq.heappop(Q)
+            total -= minus
+
+    print(total)
+
+    return 0",s413643801,0,p02821,1,AI-generated,0.6402,False
+1,1,71,1,0,0,0,0,10,3.2,4,14,0.1549295774647887,make_grid_int,15,"def make_grid_int(h, w, num): return [[int(num)] * w for _ in range(h)]",s488208676,0,p02586,0,Human-written,0.2057,True
+40,34,1293,1,0,3,0,4,172,2.313953488372093,25,268,0.3882443928847641,main,18,"def main():
+    R, C, K = NMI()
+    grid = make_grid_int(R, C, 0)
+    for i in range(K):
+        r, c, v = NMI()
+        grid[r-1][c-1] = v
+
+    dp0 = [[0 for _ in range(C + 2)] for _ in range(R + 2)]
+    dp1 = [[0 for _ in range(C + 2)] for _ in range(R + 2)]
+    dp2 = [[0 for _ in range(C + 2)] for _ in range(R + 2)]
+    dp3 = [[0 for _ in range(C + 2)] for _ in range(R + 2)]
+
+    for r in range(R+1):
+        for c in range(C+1):
+            now0 = dp0[r][c]
+            now1 = dp1[r][c]
+            now2 = dp2[r][c]
+            now3 = dp3[r][c]
+            try:
+                val = grid[r][c]
+            except:
+                val = 0
+
+            dp0[r+1][c] = max(now3, dp0[r+1][c])
+
+            # 取って下
+            dp0[r+1][c] = max(now0 + val, now1 + val, now2 + val, dp0[r+1][c])
+            # 取らずに下
+            dp0[r+1][c] = max(now0, now1, now2, now3, dp0[r+1][c])
+            # 取って横
+            dp1[r][c+1] = max(now0 + val, dp1[r][c+1])
+            dp2[r][c+1] = max(now1 + val, dp2[r][c+1])
+            dp3[r][c+1] = max(now2 + val, dp3[r][c+1])
+
+            # 取らずに横
+            dp1[r][c+1] = max(now1, dp1[r][c+1])
+            dp2[r][c+1] = max(now2, dp2[r][c+1])
+            dp0[r][c+1] = max(now0, dp0[r][c+1])
+
+    print(max(dp0[R][C], dp1[R][C], dp2[R][C], dp3[R][C]))",s488208676,0,p02586,0,Human-written,0.2053,True
+27,21,393,1,3,0,1,0,27,1.9259259259259256,9,39,0.5928753180661578,main,1,"def main():
+    s = input()
+
+    l = 0
+    r = len(s) - 1
+
+    ans = 0
+    while l < r:
+        if s[l] == s[r]:
+            l += 1
+            r -= 1
+            continue
+
+        if s[l] == 'x':
+            l += 1
+            ans += 1
+            continue
+
+        if s[r] == 'x':
+            r -= 1
+            ans += 1
+            continue
+
+        print(-1)
+        return
+
+    print(ans)",s747030400,0,p03569,0,Human-written,0.4233,True
+1,1,36,1,0,0,0,0,3,3.0,2,10,0.0833333333333333,I,31,def I(): return int(input().strip()),s732803806,0,p03139,0,Human-written,0.0362,True
+1,1,31,1,0,0,0,0,2,3.0,2,8,0.0967741935483871,S,32,def S(): return input().strip(),s732803806,0,p03139,0,Human-written,0.0447,True
+1,1,47,1,0,0,0,0,5,3.4,2,13,0.0638297872340425,IL,33,"def IL(): return list(map(int,input().split()))",s732803806,0,p03139,0,Human-written,0.0518,True
+1,1,47,1,0,0,0,0,5,3.4,2,13,0.0638297872340425,SL,34,"def SL(): return list(map(str,input().split()))",s732803806,0,p03139,0,Human-written,0.0434,True
+1,1,55,1,0,0,0,0,8,2.875,4,11,0.1272727272727272,ILs,35,def ILs(n): return list(int(input()) for _ in range(n)),s732803806,0,p03139,0,Human-written,0.0509,True
+1,1,58,1,0,0,0,0,7,2.857142857142857,4,12,0.1206896551724138,SLs,36,def SLs(n): return list(input().strip() for _ in range(n)),s732803806,0,p03139,0,Human-written,0.0504,True
+1,1,70,1,0,0,0,0,9,2.888888888888889,4,17,0.1142857142857142,ILL,37,"def ILL(n): return [list(map(int, input().split())) for _ in range(n)]",s732803806,0,p03139,0,Human-written,0.0727,True
+1,1,70,1,0,0,0,0,9,2.888888888888889,4,17,0.1142857142857142,SLL,38,"def SLL(n): return [list(map(str, input().split())) for _ in range(n)]",s732803806,0,p03139,0,Human-written,0.0553,True
+1,1,30,1,0,0,0,0,4,3.0,2,6,0.1,P,41,def P(arg): print(arg); return,s732803806,0,p03139,0,Human-written,0.0863,True
+1,1,29,1,0,0,0,0,2,3.0,2,6,0.1034482758620689,Y,42,"def Y(): print(""Yes""); return",s732803806,0,p03139,0,Human-written,0.049,True
+1,1,28,1,0,0,0,0,2,3.0,2,6,0.1071428571428571,N,43,"def N(): print(""No""); return",s732803806,0,p03139,0,Human-written,0.045,True
+1,1,15,1,0,0,0,0,2,2.5,1,5,0.1333333333333333,E,44,def E(): exit(),s732803806,0,p03139,0,Human-written,0.0566,True
+1,1,31,1,0,0,0,0,5,3.4,1,8,0.0967741935483871,PE,45,def PE(arg): print(arg); exit(),s732803806,0,p03139,0,Human-written,0.0705,True
+1,1,30,1,0,0,0,0,3,3.6666666666666665,1,8,0.1,YE,46,"def YE(): print(""Yes""); exit()",s732803806,0,p03139,0,Human-written,0.0499,True
+1,1,29,1,0,0,0,0,3,3.6666666666666665,1,8,0.1034482758620689,NE,47,"def NE(): print(""No""); exit()",s732803806,0,p03139,0,Human-written,0.0454,True
+1,1,36,1,0,0,0,0,4,4.75,2,5,0.0833333333333333,DD,50,def DD(arg): return defaultdict(arg),s732803806,0,p03139,0,Human-written,0.1717,True
+1,1,37,1,0,0,0,0,6,2.333333333333333,2,8,0.1351351351351351,inv,54,"def inv(n): return pow(n, MOD-2, MOD)",s732803806,0,p03139,0,Human-written,0.1,True
+8,8,234,1,2,0,1,0,20,5.75,6,38,0.1709401709401709,kaijo,58,"def kaijo(n):
+  if(len(kaijo_memo) > n):
+    return kaijo_memo[n]
+  if(len(kaijo_memo) == 0):
+    kaijo_memo.append(1)
+  while(len(kaijo_memo) <= n):
+    kaijo_memo.append(kaijo_memo[-1] * len(kaijo_memo) % MOD)
+  return kaijo_memo[n]",s732803806,0,p03139,0,Human-written,0.3809,True
+8,8,309,1,2,0,1,0,23,8.0,6,43,0.1294498381877022,gyaku_kaijo,68,"def gyaku_kaijo(n):
+  if(len(gyaku_kaijo_memo) > n):
+    return gyaku_kaijo_memo[n]
+  if(len(gyaku_kaijo_memo) == 0):
+    gyaku_kaijo_memo.append(1)
+  while(len(gyaku_kaijo_memo) <= n):
+    gyaku_kaijo_memo.append(gyaku_kaijo_memo[-1] * pow(len(gyaku_kaijo_memo),MOD-2,MOD) % MOD)
+  return gyaku_kaijo_memo[n]",s732803806,0,p03139,0,Human-written,0.4903,True
+10,10,199,1,2,0,0,0,26,2.8461538461538463,7,30,0.3165829145728643,nCr,77,"def nCr(n,r):
+  if(n == r):
+    return 1
+  if(n < r or r < 0):
+    return 0
+  ret = 1
+  ret = ret * kaijo(n) % MOD
+  ret = ret * gyaku_kaijo(r) % MOD
+  ret = ret * gyaku_kaijo(n-r) % MOD
+  return ret",s732803806,0,p03139,0,Human-written,0.2881,True
+15,15,292,1,3,1,1,0,27,3.0,8,53,0.3184931506849315,factorization,89,"def factorization(n):
+  arr = []
+  temp = n
+  for i in range(2, int(-(-n**0.5//1))+1):
+    if temp%i==0:
+      cnt=0
+      while temp%i==0: 
+        cnt+=1 
+        temp //= i
+      arr.append([i, cnt])
+  if temp!=1:
+    arr.append([temp, 1])
+  if arr==[]:
+    arr.append([n, 1])
+  return arr",s732803806,0,p03139,0,Human-written,0.1104,True
+8,8,188,1,2,1,0,0,18,3.555555555555556,6,27,0.2978723404255319,make_divisors,106,"def make_divisors(n):
+  divisors = []
+  for i in range(1, int(n**0.5)+1):
+    if n % i == 0:
+      divisors.append(i)
+      if i != n // i: 
+        divisors.append(n//i)
+  return divisors",s732803806,0,p03139,0,Human-written,0.3046,True
+10,10,289,1,0,0,1,0,27,5.111111111111111,8,39,0.2145328719723183,make_primes,116,"def make_primes(N):
+  max = int(math.sqrt(N))
+  seachList = [i for i in range(2,N+1)]
+  primeNum = []
+  while seachList[0] <= max:
+    primeNum.append(seachList[0])
+    tmp = seachList[0]
+    seachList = [i for i in seachList if i % tmp != 0]
+  primeNum.extend(seachList)
+  return primeNum",s732803806,0,p03139,0,Human-written,0.5115,True
+2,2,45,1,0,0,0,0,8,1.5,2,9,0.3111111111111111,lcm,134,"def lcm(a, b):
+    return a * b // gcd (a, b)",s732803806,0,p03139,0,Human-written,0.2998,True
+6,6,84,1,0,0,1,0,8,3.5,3,8,0.3452380952380952,count_bit,138,"def count_bit(n):
+  count = 0
+  while n:
+    n &= n -1
+    count += 1
+  return count",s732803806,0,p03139,1,AI-generated,0.6267,False
+4,4,88,1,1,0,0,0,13,2.6923076923076925,4,17,0.1931818181818181,base_10_to_n,146,"def base_10_to_n(X, n):
+  if X//n:
+    return base_10_to_n(X//n, n)+[X%n]
+  return [X%n]",s732803806,0,p03139,0,Human-written,0.2728,True
+2,2,88,1,0,0,0,0,15,2.6666666666666665,4,22,0.1136363636363636,base_n_to_10,151,"def base_n_to_10(X, n):
+  return sum(int(str(X)[-i-1])*n**i for i in range(len(str(X))))",s732803806,0,p03139,0,Human-written,0.1807,True
+6,6,86,1,0,0,1,0,10,2.8,3,9,0.3372093023255814,int_log,155,"def int_log(n, a):
+  count = 0
+  while n>=a:
+    n //= a
+    count += 1
+  return count",s732803806,0,p03139,1,AI-generated,0.5953,False
+29,24,879,1,1,3,0,7,63,3.380952380952381,26,106,0.2923777019340159,resolve,39,"def resolve():
+    global graphs
+    # ★get input
+    n = int(input())
+
+    reds = [[int(i) for i in input().split()] for j in range(n)]
+    blues = [[int(i) for i in input().split()] for j in range(n)]
+
+    # 2部グラフ作成(各点が、どの点とマッチングできるか、という組み合わせを格納したリストを作成する。
+    # この形に直さずに再帰処理を作ると、実装が非常に大変になるため。
+    graphs = [[] for i in range(n * 2)]
+    # 赤と青がマッチングする組み合わせを検索
+    for i, red in enumerate(reds):
+        for j, blue in enumerate(blues):
+            # マッチングする場合、情報をグラフに追加。
+            if red[0] < blue[0] and red[1] < blue[1]:
+                graphs[i].append(n + j)  # 赤点の情報
+                graphs[n + j].append(i)  # 青点の情報
+
+    # どの点をペアにしたか保持する変数
+    matches = [-1 for i in range(n*2)]
+    # どの赤点->青点の組み合わせを調査済みか保持する変数
+    visited = []
+
+    for now in range(n*2):
+        dfs(now, visited, matches)
+
+    ans = [not i == -1 for i in matches].count(True) / 2
+    print(int(ans))",s250272508,0,p03409,0,Human-written,0.1636,True
+2,2,58,1,0,0,0,0,9,2.333333333333333,3,13,0.1206896551724138,num,12,"def num(m):
+  return len(list(filter(lambda x: x>=m-1,e)))",s443443409,0,p03213,0,Human-written,0.1099,True
+20,20,454,1,3,0,2,0,34,1.6764705882352942,11,47,0.6299559471365639,xcounter,1,"def xcounter(s,nx):
+    l=len(s)
+    cl=[0]*(nx)
+    i=tc=0
+    while tc<nx:
+        if s[i]!='x':
+            if i==l-1:cl[tc]=0
+            else:
+                i+=1
+                c=0
+                while i<l:
+                    if s[i]=='x':
+                        i+=1
+                        c+=1
+                    else:
+                        cl[tc]=c
+                        break
+                else:cl[tc]=c
+        tc+=1
+    return cl",s732988161,0,p03569,0,Human-written,0.4657,True
+43,40,928,1,7,3,0,0,70,3.4,22,94,0.4816810344827586,solve,4,"def solve(N, ABs):
+    groups = {}
+    L = 10**18
+    zero_count = 0
+    for a, b in ABs:
+        if a == 0 and b == 0:
+            zero_count += 1
+            continue
+        if b == 0:
+            k = ""INF""
+        else:
+            k = Decimal(a) / Decimal(b)
+        groups.setdefault(k, 0)
+        groups[k] += 1
+
+    visited = set()
+    possibles = []
+    for k, v in groups.items():
+        if k in visited:
+            continue
+        p = 0
+        p += pow(2, v, MOD)
+        if k == ""INF"":
+            m = 0
+        elif k == 0:
+            m = ""INF""
+        else:
+            m = - (Decimal(1) / Decimal(k))
+        if m in groups.keys():
+            p += pow(2, groups[m], MOD)
+            visited.add(m)
+            p -= 1
+        possibles.append(p % MOD)
+
+    ans = 1
+    for p in possibles:
+        ans *= p
+        ans %= MOD
+
+    if zero_count:
+        ans += zero_count
+        ans %= MOD
+    return ans - 1",s512287404,0,p02679,1,AI-generated,0.7772,False
+16,15,468,1,3,2,0,0,33,3.363636363636364,12,67,0.3952991452991453,slow_solve,49,"def slow_solve(N, ABs):
+    import itertools
+    ans = 0
+    for k in range(1, 2**N):
+        b = (""{:0"" + str(N) + ""b}"").format(k)
+        taken = []
+        for i, c in enumerate(b):
+            if c == ""1"":
+                taken.append(ABs[i])
+
+        if len(taken) == 1:
+            ans += 1
+        elif all(comb[0][0] * comb[1][0] + comb[0][1] * comb[1][1] != 0
+                 for comb in itertools.combinations(taken, 2)):
+            ans += 1
+    return ans",s512287404,0,p02679,1,AI-generated,0.7257,False
+21,19,584,1,1,0,0,5,10,3.5,15,33,0.25,main,1,"def main():
+    import sys
+    input = sys.stdin.readline
+    sys.setrecursionlimit(10**7)
+    from collections import Counter, deque
+    #from collections import defaultdict
+    from itertools import combinations, permutations, accumulate, groupby
+    #from itertools import product
+    from bisect import bisect_left,bisect_right
+    from heapq import heapify, heappop, heappush
+    from math import floor, ceil
+    #from operator import itemgetter
+
+    #inf = 10**17
+    #mod = 10**9 + 7
+
+    x = int(input())
+    if x in [3,5,7]:
+        print('YES')
+    else:
+        print('NO')",s590955526,0,p03210,1,AI-generated,0.7047,False
+7,7,143,1,1,0,0,0,14,1.7857142857142858,7,23,0.4125874125874126,calc,10,"def calc(num, a):
+    a -= num * B
+    a = (a - 1)//(A - B) + 1
+    if sum(a[a > 0]) <= num:
+        return True
+    else:
+        return False",s623009900,0,p03700,0,Human-written,0.4862,True
+18,15,351,1,3,1,1,0,27,3.0,8,53,0.433048433048433,factorization,16,"def factorization(n):
+    arr = []
+    temp = n
+    for i in range(2, int(-(-n**0.5//1))+1):
+        if temp%i==0:
+            cnt=0
+            while temp%i==0:
+                cnt+=1
+                temp //= i
+            arr.append([i, cnt])
+
+    if temp!=1:
+        arr.append([temp, 1])
+
+    if arr==[]:
+        arr.append([n, 1])
+
+    return arr",s259324986,0,p03213,0,Human-written,0.281,True
+32,32,529,1,8,1,0,0,40,3.825,14,59,0.3667296786389414,main,1,"def main():
+	s = input()
+	ans = 0
+	stock_a = 0
+	state = 0 # 0 = prechar is C,B  2 = prestr=(""A""*n|n>0)
+	ans = 0
+	for i in range(len(s)):
+		if state == 0:
+			if s[i] == ""A"":
+				stock_a = 1
+				state = 1
+			else:
+				stock_a = 0
+		elif state == 1:
+			if s[i] == ""B"":
+				state = 2
+			elif s[i] == ""A"":
+				stock_a += 1
+			else:
+				stock_a = 0
+				state = 0
+		elif state == 2:
+			if s[i] == ""C"":
+				ans += stock_a
+				state = 1
+			elif s[i] == ""A"":
+				stock_a = 1
+				state = 1
+			else:
+				state = 0
+				stock_a = 0
+	print(ans)",s495074836,0,p03018,0,Human-written,0.4302,True
+11,11,209,1,3,1,0,0,21,1.380952380952381,13,26,0.4784688995215311,check,12,"def check(x):
+    p=0
+    for i in range(n):
+        if x//f[i]<a[i]:
+            p+=a[i]-x//f[i]
+            if p>k:
+                return False
+    if p>k:
+        return False
+    else:
+        return True",s817012386,0,p02883,0,Human-written,0.489,True
+18,18,680,1,0,3,0,0,82,1.951219512195122,12,191,0.3441176470588235,main,4,"def main():
+    n = int(input())
+    a = [(int(v), i) for i, v in enumerate(input().split())]
+    a.sort(reverse=True)
+    dp = [[0] * (n + 1) for _ in range(n + 1)]
+    dp[0][0] = a[0][0] * (n - 1 - a[0][1])
+    dp[0][1] = a[0][0] * a[0][1]
+    for i, v in enumerate(a[1:]):
+        dp[i+1][0] = dp[i][0] + v[0] * abs(n - 1 - (i + 1) - v[1])
+        dp[i+1][i+2] = dp[i][i+1] + v[0] * abs(v[1] - (i + 1))
+        for j in range(1, i + 2):
+            dp[i+1][j] = max(
+                dp[i][j] + v[0] * abs(n - 1 - (i + 1) + j - v[1]),
+                dp[i][j-1] + v[0] * abs(v[1] - (j - 1)))
+    ans = -float('inf')
+    for i in dp[n-1]:
+        ans = max(ans, i)
+    print(ans)",s267426037,0,p02709,1,AI-generated,0.6295,False
+48,42,1634,7,5,2,0,3,107,2.682242990654206,24,167,0.3971848225214198,d_equals,1,"def d_equals(N, M, P, S):
+    class UnionFind(object):
+        def __init__(self, N):
+            self.p = list(range(N))  # 初期状態ではi番の頂点の親(parent)はi番
+            self.rank = [0] * N  # 初期状態では全頂点がランク0(何もつながってない)
+            self.size = [1] * N  # 初期状態ではどの頂点も連結成分の大きさは1
+
+        def find(self, x):  # 頂点xが属する連結成分の代表(根の番号)を求める
+            if self.p[x] != x:  # 頂点xの代表は他の頂点だった
+                self.p[x] = self.find(self.p[x])  # 経路圧縮(xを代表につなぐ)
+            return self.p[x]
+
+        def is_same(self, x, y):  # 頂点x,yは同じ連結成分に属するか？
+            return self.find(x) == self.find(y)
+
+        def union(self, x, y):  # x,yを同じ連結成分に属させる
+            u = self.find(x)
+            v = self.find(y)
+            if u == v:  # x,yは既に同じ連結成分に属していた
+                return
+            if self.rank[u] < self.rank[v]:
+                self.p[u] = v  # ランクの大きな方につなげる
+                self.size[v] += self.size[u]  # つながっている要素数だけ足す
+                self.size[u] = 0  # ランクが小さかった連結成分は「解散」
+            else:
+                # 上と同様にやる
+                self.p[v] = u
+                self.size[u] += self.size[v]
+                self.size[v] = 0
+                if self.rank[u] == self.rank[v]:
+                    # 根の分だけ1個「ずれる」
+                    self.rank[u] += 1
+
+        def get_size(self, x):  # 頂点xが属する連結成分の大きさ
+            return self.size[self.find(x)]
+
+        def show(self):
+            return self.p
+
+    ans = 0
+    uf = UnionFind(N)
+    for a, b in S:
+        uf.union(a - 1, b - 1)  # Pのa番とb番は繋がっている(0-indexed)
+    for i in range(N):
+        if uf.is_same(P[i] - 1, i):
+            # 2つが同じ連結成分にあるなら、何回かswapしてp_i=iにできる
+            ans += 1
+    return ans",s159614084,0,p03354,0,Human-written,0.0,True
+13,12,282,1,2,2,0,1,29,3.965517241379312,8,30,0.3297872340425531,subst,1,"def subst(S, T)-> int:
+  lenT = len(T)
+  result = lenT
+  for i in range(len(S) - lenT):
+    # tempS = S[i-lenT]
+    tempResult = 0
+    for j in range(lenT):
+      if T[j] != S[j + i]:
+        tempResult += 1
+    if tempResult < result:
+      result = tempResult
+    
+  return result",s887816254,0,p02571,1,AI-generated,0.7123,False
+21,21,504,1,2,3,0,0,63,2.412698412698413,13,96,0.3313492063492063,main,48,"def main():
+    n,u,v=map(int,input().split())
+    u-=1; v-=1
+    Edges=[[] for _ in range(n)]
+    for _ in range(n-1):
+        x,y=map(lambda i: int(i)-1,input().split())
+        Edges[x].append(y)
+        Edges[y].append(x)
+    L=[]
+    for i in range(n):
+        if len(Edges[i])==1:
+            L.append(i)
+    lca=LCA(n,Edges)
+    ans=0
+    for l in L:
+        d_u=lca.dist(u,l)
+        d_l=lca.dist(v,l)
+        if d_u>=d_l:
+            continue
+        ans=max(ans,d_u+(d_l-d_u)//2)
+    print(ans)",s769357396,0,p02834,0,Human-written,0.2488,True
+2,2,63,1,0,0,0,0,11,2.636363636363636,2,14,0.1746031746031746,cmb,19,"def cmb(n, r):
+	return kai[n] * rev_kai[r] * rev_kai[n-r] % mod",s189918389,0,p03253,0,Human-written,0.1908,True
+18,15,351,1,3,1,1,0,27,3.0,8,53,0.433048433048433,factorization,22,"def factorization(n):
+    arr = []
+    temp = n
+    for i in range(2, int(-(-n**0.5//1))+1):
+        if temp%i==0:
+            cnt=0
+            while temp%i==0:
+                cnt+=1
+                temp //= i
+            arr.append([i, cnt])
+
+    if temp!=1:
+        arr.append([temp, 1])
+
+    if arr==[]:
+        arr.append([n, 1])
+
+    return arr",s189918389,0,p03253,0,Human-written,0.281,True
+15,15,282,1,2,0,2,0,21,1.6666666666666667,7,31,0.5177304964539007,prime_factorize,11,"def prime_factorize(n): # Nの素因数分解
+    a = []
+    while n % 2 == 0:
+        a.append(2)
+        n //= 2
+    f = 3
+    while f * f <= n:
+        if n % f == 0:
+            a.append(f)
+            n //= f
+        else:
+            f += 2
+    if n != 1:
+        a.append(n)
+    return a",s129980427,0,p03253,1,AI-generated,0.5682,False
+11,11,343,1,0,1,0,1,38,3.263157894736842,4,57,0.3061224489795918,combination,27,"def combination(n, x, mod=10**9+7):
+    # nCx 組み合わせ ex) combination(5, 2) = 10
+    factorial = [1] * (n+1)
+    t = 1
+    for i in range(1, n+1):
+        t = (t * i) % mod
+        factorial[i] = t
+    tmp = factorial[n]
+    tmp = (tmp * pow(factorial[x], mod-2, mod)) % mod
+    tmp = (tmp * pow(factorial[n-x], mod-2, mod)) % mod
+    return tmp",s129980427,0,p03253,1,AI-generated,0.6612,False
+11,11,183,1,1,1,1,0,20,2.75,7,25,0.3715846994535519,primes,6,"def primes():
+  ans = set()
+  visited = set()
+  for p in range(2,N+1):
+    if p in visited:
+      continue
+    ans.add(p)
+    q = p
+    while q <= N:
+      visited.add(q)
+      q += p",s327596971,0,p03213,0,Human-written,0.3496,True
+9,9,168,1,1,1,1,0,17,2.7058823529411766,8,20,0.3809523809523809,add_fact_ct,18,"def add_fact_ct(n):
+  visited = set()
+  for p in range(2,N+1):
+    if p not in pr:
+      continue
+    while n % p == 0:
+      fact_ct[p] += 1
+      n //= p 
+    n //= p",s327596971,0,p03213,0,Human-written,0.3062,True
+13,11,278,1,2,3,0,0,28,2.321428571428572,12,37,0.4676258992805755,search,9,"def search(st):
+    ans = []
+    cnt = 0
+    for a in st:
+        if len(set(ans)) >= 5:
+            return ans
+        for i in range(len(s)):
+            if s[i] is a:
+                for j in range(6):
+                    ans.append(s[i:min(i+j,len(s))])
+
+    
+    return ans",s544021160,0,p03353,0,Human-written,0.4658,True
+31,26,600,2,3,1,1,0,53,2.4339622641509435,16,85,0.4716666666666667,sol,11,"def sol():
+    _, K = map(int, input().split())
+    A = list(map(int, input().split()))
+    F = list(map(int, input().split()))
+
+    A.sort()
+    F.sort(reverse=True)
+
+    def isOk(t):
+        cnt = 0
+        for a, f in zip(A, F):
+            ness = t // f
+            if a <= ness:
+                continue
+            cnt += a - ness
+
+        if cnt > K:
+            return False
+        else:
+            return True
+
+    ng = -1
+    ok = A[-1] * F[0]
+
+    while ok - ng > 1:
+        mid = (ok + ng) // 2
+        if isOk(mid):
+            ok = mid
+        else:
+            ng = mid
+    print(ok)",s210800729,0,p02883,0,Human-written,0.3758,True
+6,3,69,1,0,0,0,0,11,1.818181818181818,2,14,0.3043478260869565,heikatu,3,"def heikatu(A,B):
+
+    
+    c = math.gcd(A,B)
+
+    return (A//c,B//c)",s022900862,0,p02679,0,Human-written,0.0785,True
+10,10,319,1,2,0,0,0,16,2.25,7,39,0.3510971786833856,pow_r,11,"def pow_r(x, n,mod=10**9+7):
+    """"""
+    O(log n)
+    """"""
+    if n == 0:  # exit case
+        return 1
+    if n % 2 == 0:  # standard case ① n is even
+        return pow_r((x ** 2)%1000000007 , n // 2) % mod
+    else:  # standard case ② n is odd
+        return (x * pow_r((x ** 2)%1000000007, (n - 1) // 2) % mod) % mod",s022900862,0,p02679,0,Human-written,0.0481,True
+59,41,1020,1,8,4,0,0,84,2.5357142857142856,27,152,0.4794117647058823,resolve,24,"def resolve():
+    N = int(input())
+ 
+    
+    km = dict()
+    kp = dict()
+    zero = [0,0]
+    zerozero = 0
+    for i in range(N):
+        A,B = map(int,input().split())
+ 
+        if A == 0 and B == 0:
+            zerozero+=1
+
+            continue
+        
+        if A == 0:
+            B = -abs(B)
+        if B == 0:
+            A = abs(A)
+
+ 
+        if A <0:
+            A *= -1
+            B *= -1
+        xx = heikatu(A,B)
+ 
+ 
+ 
+        if B < 0:
+            if not xx in km:
+                km[xx]=0
+            km[xx]+=1
+        else:
+            if not xx in kp:
+                kp[xx]=0
+            kp[xx]+=1
+
+    ans = 1
+
+    groups = []
+    for (x,y),v in km.items():
+        if (-y,x) in kp:
+            groups.append((v,kp[(-y,x)]))
+            del kp[(-y,x)]
+        else:
+            groups.append((v,0))
+
+    for v in kp.values():
+        groups.append((v,0))
+
+
+    for i,j in groups:
+        ans *= (pow_r(2,i)+pow_r(2,j)-1)%1000000007
+        ans %= 1000000007
+
+
+
+    print((ans+zerozero-1)%(10**9+7))",s022900862,0,p02679,0,Human-written,0.0076,True
+17,17,370,1,3,0,1,0,26,1.8846153846153848,8,45,0.5864864864864865,main,2,"def main():
+    S = input().rstrip()
+    ans, l, r = 0, 0, len(S) - 1
+    while l < r:
+        if S[l] == S[r]:
+            l += 1
+            r -= 1
+        else:
+            ans += 1
+            if S[l] == ""x"":
+                l += 1
+            elif S[r] == ""x"":
+                r -= 1
+            else:
+                print(-1)
+                return
+    print(ans)",s849843604,0,p03569,0,Human-written,0.4608,True
+13,11,326,1,2,2,0,0,38,2.8421052631578947,11,50,0.3834355828220859,bellnabFord,13,"def bellnabFord(edges, src, N):
+    inf = float('inf')
+    dist = [inf for i in range(N)]
+    dist[src] = 0
+
+    for i in range(2*N):
+        for s, d, c in edges:
+            if s != inf and dist[d] > dist[s]+c:
+                dist[d] = dist[s]+c
+
+        if i == N-2:
+            prev = dist[-1]
+    return (prev, dist[-1])",s072696250,0,p02949,0,Human-written,0.469,True
+19,19,473,1,2,3,0,0,60,2.283333333333333,13,95,0.3150105708245243,main,47,"def main():
+    n,u,v=map(int,input().split())
+    u-=1; v-=1
+    Edges=[[] for _ in range(n)]
+    for _ in range(n-1):
+        x,y=map(lambda i: int(i)-1,input().split())
+        Edges[x].append(y)
+        Edges[y].append(x)
+    L=[]
+    for i in range(n):
+        if len(Edges[i])==1:
+            L.append(i)
+    lca=LCA(n,Edges,v)
+    ans=0
+    for l in L:
+        if lca.dist(u,l)>=lca.dist(v,l):
+            continue
+        ans=max(ans,lca.dist(v,l)-1)
+    print(ans)",s996244420,0,p02834,0,Human-written,0.2191,True
+1,1,50,1,0,0,0,0,6,3.0,4,11,0.14,LI2,16,def LI2(): return [int(input()) for i in range(n)],s072052311,0,p03222,0,Human-written,0.0299,True
+1,1,43,1,0,0,0,0,5,2.4,4,11,0.1395348837209302,MXI,17,def MXI(): return [[LI()]for i in range(n)],s072052311,0,p03222,0,Human-written,0.0359,True
+1,1,33,1,0,0,0,0,2,3.5,2,8,0.0909090909090909,SI,18,def SI(): return input().rstrip(),s072052311,0,p03222,0,Human-written,0.044,True
+1,1,35,1,0,0,0,0,4,3.5,1,8,0.0571428571428571,printns,19,def printns(x): print('\n'.join(x)),s072052311,0,p03222,0,Human-written,0.1123,True
+1,1,50,1,0,0,0,0,7,3.4285714285714284,1,13,0.04,printni,20,"def printni(x): print('\n'.join(list(map(str,x))))",s072052311,0,p03222,0,Human-written,0.0726,True
+7,7,136,1,1,1,0,0,15,3.6666666666666665,5,19,0.2794117647058823,search1,15,"def search1(node, t):
+  global tkhs
+  tkhs[node] = t
+  t += 1
+  for edge in edges[node]:
+    if tkhs[edge] == -1:
+      search1(edge, t)",s409912092,0,p02834,0,Human-written,0.4541,True
+7,7,133,1,1,1,0,0,15,3.533333333333333,5,19,0.2857142857142857,search2,23,"def search2(node, t):
+  global aok
+  aok[node] = t
+  t += 1
+  for edge in edges[node]:
+    if aok[edge] == -1:
+      search2(edge, t)",s409912092,0,p02834,0,Human-written,0.4204,True
+5,4,110,1,1,0,0,0,10,2.1,5,21,0.3090909090909091,main,1,"def main():
+
+    N, R = map(int, input().split())
+    if N >= 10: return R
+    else: return R - 100 * (10 - N)",s555726174,0,p02765,0,Human-written,0.2479,True
+10,10,246,1,2,0,0,0,27,2.4074074074074074,8,48,0.3495934959349593,resolve,1,"def resolve():
+    A, V = [int(i) for i in input().split()]
+    B, W = [int(i) for i in input().split()]
+    T = int(input())
+    if V <= W:
+        print(""NO"")
+    elif (V - W) * T < abs(A - B):
+        print(""NO"")
+    else:
+        print(""YES"")",s729733440,0,p02646,0,Human-written,0.2342,True
+14,12,291,1,2,1,0,0,28,4.071428571428571,6,45,0.3539518900343643,solve,1,"def solve():
+    N = int(input())
+    A = list(map(int,input().split()))
+
+    n_negative = 0
+    for a in A:
+        if a < 0:
+            n_negative += 1
+
+    abs_sum = sum(map(abs,A))
+    if n_negative % 2 == 0:
+        print(abs_sum)
+    else:
+        print(abs_sum - 2 * min(map(abs,A)))",s483478486,0,p03062,1,AI-generated,0.5457,False
+17,17,511,1,0,5,0,3,58,2.431034482758621,12,117,0.2426614481409001,solve,6,"def solve(R,C,K,item):
+  dp = np.zeros((C+1,4), dtype=np.int64)
+  for i in range(1,R+1):
+    new_dp = np.zeros((C+1,4), dtype=np.int64)
+    #上から移動
+    for k in range(4):
+      new_dp[:,0] = np.maximum(new_dp[:,0], dp[:,k])
+    dp = new_dp
+    for j in range(1,C+1):
+      #横から移動
+      for k in range(4):
+        new_dp[j][k] = np.maximum(new_dp[j][k],new_dp[j-1][k])
+      #アイテムを取る
+      for k in range(2,-1,-1):
+        dp[j,k+1] = np.maximum(dp[j,k+1],dp[j,k]+item[i-1][j-1])
+  ans = dp[-1].max()
+  return ans",s617683342,0,p02586,0,Human-written,0.2375,True
+1,1,34,1,0,0,0,0,3,5.0,2,7,0.088235294117647,i_input,11,def i_input(): return int(input()),s215449433,0,p03242,0,Human-written,0.0723,True
+1,1,45,1,0,0,0,0,4,4.0,2,11,0.0888888888888888,i_map,12,"def i_map(): return map(int, input().split())",s215449433,0,p03242,0,Human-written,0.1149,True
+1,1,34,1,0,0,0,0,3,5.0,2,7,0.088235294117647,i_list,13,def i_list(): return list(i_map()),s215449433,0,p03242,0,Human-written,0.0805,True
+1,1,50,1,0,0,0,0,6,3.333333333333333,4,9,0.14,i_row,14,def i_row(N): return [i_input() for _ in range(N)],s215449433,0,p03242,0,Human-written,0.084,True
+1,1,54,1,0,0,0,0,6,4.0,4,9,0.1296296296296296,i_row_list,15,def i_row_list(N): return [i_list() for _ in range(N)],s215449433,0,p03242,0,Human-written,0.082,True
+1,1,29,1,0,0,0,0,2,6.0,2,5,0.1034482758620689,s_input,16,def s_input(): return input(),s215449433,0,p03242,0,Human-written,0.1061,True
+1,1,35,1,0,0,0,0,2,5.0,2,8,0.0857142857142857,s_map,17,def s_map(): return input().split(),s215449433,0,p03242,0,Human-written,0.0802,True
+1,1,34,1,0,0,0,0,3,5.0,2,7,0.088235294117647,s_list,18,def s_list(): return list(s_map()),s215449433,0,p03242,0,Human-written,0.0737,True
+1,1,48,1,0,0,0,0,6,3.333333333333333,4,7,0.1458333333333333,s_row,19,def s_row(N): return [s_input for _ in range(N)],s215449433,0,p03242,0,Human-written,0.0965,True
+1,1,54,1,0,0,0,0,6,4.0,4,9,0.1296296296296296,s_row_list,20,def s_row_list(N): return [s_list() for _ in range(N)],s215449433,0,p03242,0,Human-written,0.0842,True
+12,9,196,1,1,1,0,0,13,3.692307692307693,5,27,0.4591836734693877,main,30,"def main():
+    n = i_input()
+    
+    str_n = str(n)
+
+    for i in range(3):
+        if str_n[i] == '1':
+            print(9,end='')
+        else:
+            print(1,end='')
+        
+    print()",s215449433,0,p03242,0,Human-written,0.1547,True
+17,15,338,1,2,2,1,0,29,3.034482758620689,13,35,0.4704142011834319,count,19,"def count(x):
+    num = 0
+    for i in range(n):
+        if 2*A[i] >= x:
+            num += 1
+        else:
+            break
+
+    right = n-1
+    for left in range(n):
+        while left < right and A[left] + A[right] < x:
+            right -= 1
+        if left >= right:
+            break
+        num += 2*(right - left)
+
+    return num",s193330054,0,p02821,1,AI-generated,0.5785,False
+9,9,185,1,1,1,0,0,19,2.3157894736842106,6,21,0.4810810810810811,calc,7,"def calc(n):
+    global N, A, B
+    d = A - B
+    remain = n
+    for h in hs:
+        tmp = h - B * n
+        if tmp > 0:
+            remain -= (tmp + d - 1) // d
+    return remain >= 0",s765774347,0,p03700,1,AI-generated,0.6078,False
+9,9,231,1,2,1,0,0,23,2.652173913043478,13,25,0.4112554112554112,trv,11,"def trv(src, dst, alr=[]):
+    ans=False
+    if src==dst or dst in avl[src]:
+        return True
+    for a in avl[src]:
+        if a not in alr:
+            alr.append(a)            
+            ans|=trv(a, dst, alr)
+    return ans",s594042319,0,p03354,0,Human-written,0.3497,True
+9,9,198,1,1,0,1,0,28,2.0357142857142856,4,38,0.404040404040404,DFS,1,"def DFS(s, mx):
+    if len(s) == N:
+        print(s)
+        return
+    c = 'a'
+    while c <= chr(ord(mx)+1):
+        t = s + c
+        DFS(t, chr(max(ord(c), ord(mx))))
+        c = chr(ord(c) + 1)",s376358173,0,p02744,0,Human-written,0.4814,True
+9,8,273,1,1,2,0,0,24,2.0416666666666665,7,45,0.3809523809523809,main,6,"def main():
+    n, y = map(int, sys.stdin.readline().split())
+
+    for i in range(y // 10000):
+        for j in range((y - 10000 * i) // 5000):
+            if 10000 * i + 5000 * j + 1000 * (n - i - j) == y:
+                print(i, j, k)
+    else:
+        print('-1 -1 -1')",s979311208,0,p03471,1,AI-generated,0.5324,False
+46,45,1353,3,6,3,0,5,108,3.453703703703704,33,149,0.4271988174427198,solve,7,"def solve(N: int, u: int, v: int, A: ""List[int]"", B: ""List[int]""):
+    u -= 1
+    v -= 1
+    conns = [[] for _ in range(N)]
+    for j in range(N - 1):
+        conns[A[j] - 1].append(B[j] - 1)
+        conns[B[j] - 1].append(A[j] - 1)
+
+    can = [True] * N
+    def find_v(idx, dis, visited):
+        visited[idx] = True
+        if idx == v:
+            can[idx] = False
+            return (dis, -1)
+        ret = 0
+        target = -1
+        for conn in conns[idx]:
+            if not visited[conn]:
+                ret, target = find_v(conn, dis + 1, visited)
+                if ret > 0:
+                    if dis >= ret / 2:
+                        can[idx] = False
+                    if dis < ret / 2 and target == -1:
+                        target = idx
+                    break
+        return ret, target
+    visited = [False] * N
+    uv, node = find_v(u, 0, visited)
+    #print(can)
+    #print('uv: ', uv)
+    #print('node: ', node)
+    #print(' ---- ' )
+    def dfs(idx, dis, visited):
+        visited[idx] = True
+        ret = dis
+        for conn in conns[idx]:
+            if not visited[conn] and can[conn]:
+                tmp = dfs(conn, dis + 1, visited)
+                ret = max(ret, tmp)
+        return ret
+    visited = [False] * N
+    ret = dfs(node, 0, visited)
+    #print('ret:', ret)
+    ret += uv // 2
+    print(ret)
+    return",s696122662,0,p02834,0,Human-written,0.4618,True
+15,15,492,2,0,3,0,0,46,3.391304347826087,9,72,0.3333333333333333,main,54,"def main():
+    def iterate_tokens():
+        for line in sys.stdin:
+            for word in line.split():
+                yield word
+    tokens = iterate_tokens()
+    N = int(next(tokens))  # type: int
+    u = int(next(tokens))  # type: int
+    v = int(next(tokens))  # type: int
+    A = [int()] * (N - 1)  # type: ""List[int]""
+    B = [int()] * (N - 1)  # type: ""List[int]""
+    for i in range(N - 1):
+        A[i] = int(next(tokens))
+        B[i] = int(next(tokens))
+    solve(N, u, v, A, B)",s696122662,0,p02834,0,Human-written,0.0566,True
+3,3,68,1,0,0,0,0,10,2.6,2,16,0.1764705882352941,readinput,1,"def readinput():
+    d,t,s=map(int,input().split())
+    return d,t,s",s531205647,0,p02570,0,Human-written,0.1367,True
+5,5,82,1,1,0,0,0,7,1.4285714285714286,5,9,0.3902439024390244,main,5,"def main(d,t,s):
+    if d<=t*s:
+        return 'Yes'
+    else:
+        return 'No'",s531205647,0,p02570,0,Human-written,0.3196,True
+10,10,301,1,2,0,0,0,32,2.46875,11,56,0.3421926910299003,main,5,"def main():
+    n, a, b = tuple(map(int, input().rstrip().split()))
+    if a > b or (n == 1 and abs(a - b) > 1):
+        print(0)
+        return
+    if (n == 1 and a == b) or n == 2:
+        print(1)
+        return
+    ans = {sum(i) for i in product(range(a, b + 1), repeat=n - 2)}
+    print(len(ans))",s103678078,0,p03705,0,Human-written,0.4735,True
+10,10,231,1,1,1,1,0,21,3.0,8,27,0.4458874458874459,dfs,16,"def dfs(edges, s):
+    stack = deque([s])
+    used  = {s}
+    while stack:
+        x = stack.pop()
+        for y in edges[x]:
+            if y not in used:
+                used.add(y)
+                stack.append(y)
+    return used",s636625818,0,p02949,1,AI-generated,0.6078,False
+11,11,248,1,1,1,1,0,21,3.0,8,27,0.4475806451612903,bfs,28,"def bfs(edges, s):
+    queue = deque([s])
+    used  = {s}
+    while queue:
+        x = queue.popleft()
+        for y in edges[x]:
+            if y in used:
+                continue
+            used.add(y)
+            queue.append(y)
+    return used",s636625818,0,p02949,0,Human-written,0.4878,True
+14,14,436,1,2,2,0,1,29,3.0689655172413794,13,44,0.3738532110091743,bellman,41,"def bellman(dist):  #負辺があるケースでの、スタートからゴールへの最短路を求めるアルゴ。
+    cost = [math.inf] * n
+    cost[0] = 0
+    for _ in range(n): #頂点の個数の分だけ回る
+        updated = False
+        for u,v,c in dist: #辺の個数の分だけ回る
+            if cost[u] + c < cost[v]:
+                cost[v] = cost[u] + c
+                updated = True                
+    #収束しない場合は負閉路があるため無限に小さくできる。
+    if updated==True:
+        return -1
+    else:
+        return max(0, cost[n-1]*-1)",s636625818,0,p02949,0,Human-written,0.1114,True
+16,14,288,1,1,0,1,0,25,3.24,5,41,0.4409722222222222,main,3,"def main():
+    n,x = map(int, input().split())
+    list_a = list(map(int, input().split()))
+    ans = 0
+    count = 1
+    i = 0
+
+    while(ans <= x):
+        ans += list_a[i]
+        if ans <= x:
+            count += 1
+            i += 1
+        else:
+            break
+
+    print(count)",s527086844,0,p03000,0,Human-written,0.5105,True
+4,4,57,1,0,0,1,0,10,1.2,3,10,0.3333333333333333,gcd,9,"def gcd(a, b):
+	while b != 0:
+		a, b = b, a % b
+	return a",s088991554,0,p02679,0,Human-written,0.4563,True
+34,32,946,1,2,1,1,0,65,4.876923076923077,14,95,0.4038054968287526,main,1,"def main():
+    import sys
+    from collections import deque
+    read=sys.stdin.read
+    readline=sys.stdin.readline
+    
+    n, d, a = map(int, readline().split())
+    m = map(int, read().split())
+    monsters = sorted(zip(m, m), key=lambda x:x[0])
+    
+    bomb_area = deque([])
+    bomb_power = deque([])
+    total_damage = 0
+    ans = 0
+    for pos, hp in monsters:
+        while bomb_area:
+            area = bomb_area[0]
+            if area < pos:
+                bomb_area.popleft()
+                power = bomb_power.popleft()
+                total_damage -= power
+            else:
+                break
+        if hp <= total_damage:
+            continue
+        else:
+            rest = hp - total_damage
+            count = rest // a + (rest % a != 0)
+            ans += count
+            power = a * count
+            total_damage += power
+            bomb_area.append(pos + 2 * d)
+            bomb_power.append(power)
+    print(ans)",s734046533,0,p02788,1,AI-generated,0.726,False
+2,2,61,1,0,0,0,0,9,2.333333333333333,3,13,0.1639344262295081,num,10,"def num(m):
+  return len(list(filter(lambda x: x >= m-1, e)))",s544880398,0,p03213,0,Human-written,0.1243,True
+9,8,187,1,1,0,0,0,21,3.4761904761904763,2,40,0.2834224598930481,main,1,"def main():
+    n, k = map(int, input().split())
+    inlis = list(map(int, input().split()))
+    inlis.sort()
+
+    if k >= n:
+        print(0)
+    total = sum(inlis[:-k])
+    print(total)",s403870197,0,p02785,0,Human-written,0.3437,True
+6,6,105,1,1,0,0,0,9,2.2222222222222223,5,20,0.3047619047619048,main,1,"def main():
+  n, r = map(int,input().split())
+  if n < 10:
+    return r
+  else:
+    return 100 * (10 - n)",s562938024,0,p02765,0,Human-written,0.2277,True
+1,1,32,1,0,0,0,0,2,3.5,2,8,0.09375,LS,9,def LS(): return input().split(),s794694099,0,p03353,0,Human-written,0.0457,True
+31,22,492,1,5,2,0,0,62,1.564516129032258,12,102,0.3150406504065041,main,12,"def main():
+  s=S()
+  k=I()
+
+  _s=sorted(s)
+
+  l=[]
+  l.append('zzzzzzzzzzzzzzzzzzzz')
+  l.append('zzzzzzzzzzzzzzzzzzzzz')
+
+  for i in range(3):
+    for j in range(len(s)):
+      if len(s)>i and _s[i]==s[j]:
+        l.append(s[j])
+
+        if len(s)-j>=2:
+          l.append(s[j:j+2])
+
+        if len(s)-j>=3:
+          l.append(s[j:j+3])
+
+        if len(s)-j>=4:
+          l.append(s[j:j+4])
+
+        if len(s)-j>=5:
+          l.append(s[j:j+5])
+
+  l=list(set(l))
+  l.sort()
+
+  return l[k-1]",s794694099,0,p03353,0,Human-written,0.2554,True
+11,11,251,1,0,2,0,0,38,2.026315789473684,6,63,0.2270916334661354,cumprod,8,"def cumprod(x, MOD = mod):
+	L = len(x)
+	Lsq = int(L**.5 + 1)
+	x = np.resize(x, Lsq ** 2).reshape(Lsq, Lsq)
+	for n in range(1, Lsq):
+		x[:,n] *= x[:,n-1]
+		x[:,n] %= MOD
+	for n in range(1,Lsq):
+		x[n] *= x[n-1, -1]
+		x[n] %= MOD
+	return x.flatten()[:L]",s720602972,0,p02685,0,Human-written,0.2198,True
+8,8,239,1,0,0,0,0,29,3.1724137931034484,2,52,0.1924686192468619,make_fact,20,"def make_fact(U, MOD = mod):
+	x = np.arange(U, dtype = np.int64)
+	x[0] = 1
+	fact = cumprod(x, MOD)
+	x = np.arange(U, 0, -1, dtype = np.int64)
+	x[0] = pow(int(fact[-1]), MOD - 2, MOD)
+	fact_inv = cumprod(x, MOD)[::-1]
+	return fact, fact_inv",s720602972,0,p02685,0,Human-written,0.2843,True
+1,1,35,1,0,0,0,0,3,5.333333333333333,2,7,0.0857142857142857,inputInt,45,def inputInt(): return int(input()),s288899115,0,p02701,0,Human-written,0.0756,True
+1,1,48,1,0,0,0,0,4,4.75,2,11,0.0833333333333333,inputMap,46,"def inputMap(): return map(int, input().split())",s288899115,0,p02701,0,Human-written,0.1374,True
+1,1,55,1,0,0,0,0,5,4.8,2,13,0.0727272727272727,inputList,47,"def inputList(): return list(map(int, input().split()))",s288899115,0,p02701,0,Human-written,0.0904,True
+17,14,233,1,1,1,0,0,26,3.3461538461538463,9,40,0.278969957081545,main,55,"def main():
+	N = inputInt()
+	S = [[] for i in range(10)]
+
+	ans = 0
+	for i in range(N):
+		tmp = input()
+		tmp = tmp[:-1]
+		tmptmp = len(tmp)
+
+		if tmp in S[tmptmp]:
+			continue
+		else:
+			S[tmptmp].append(tmp)
+			ans += 1
+
+	print(ans)",s288899115,0,p02701,0,Human-written,0.1757,True
+6,6,158,1,0,1,0,0,22,2.590909090909091,4,28,0.3291139240506329,combination,78,"def combination(n, r, mod=10**9+7):
+    r = min(r, n-r)
+    res = 1
+    for i in range(r):
+        res = res * (n - i) * modinv(i+1, mod) % mod
+    return res",s288899115,0,p02701,0,Human-written,0.5177,True
+6,6,134,1,1,0,0,0,18,1.3333333333333333,5,23,0.4552238805970149,egcd,89,"def egcd(a, b):
+    if a == 0:
+        return b, 0, 1
+    else:
+        g, y, x = egcd(b % a, a)
+        return g, x - (b // a) * y, y",s288899115,0,p02701,0,Human-written,0.5197,True
+4,4,122,1,0,0,0,2,9,2.555555555555556,2,14,0.180327868852459,H,98,"def H(n, r, mod=10**9+7):
+	# comb = Combination(n+r-1, mod)
+	# return comb(n+r-1, r)
+    return combination(n+r-1, r, mod)",s288899115,0,p02701,0,Human-written,0.2469,True
+5,5,101,1,1,1,0,0,7,2.4285714285714284,8,10,0.4059405940594059,allzero,1,"def allzero(h):
+    for i in range(N):
+        if h[i] != 0:
+            return False
+    return True",s154692671,0,p03147,0,Human-written,0.5198,True
+8,7,127,1,2,1,0,0,11,1.6363636363636365,8,13,0.4803149606299212,move,7,"def move(i):
+    if i == N:
+        return 0
+
+    for k in range(i, N):
+        if h[k] != 0:
+            return k
+    return 0",s154692671,0,p03147,0,Human-written,0.3789,True
+20,19,701,1,3,1,0,0,43,7.27906976744186,8,67,0.3808844507845934,func,8,"def func(red_points, blue_points, count):
+    
+    if len(red_points) == 0:
+        memo.append(count)
+    else:
+        a = red_points[0][0]
+        b = red_points[0][1]
+        x = 0
+        for i, p in enumerate(blue_points):
+            if a < p[0] and b < p[1]:
+                new_red_points = red_points[1:]
+                new_blue_points = blue_points.copy()
+                new_blue_points.pop(i)
+                new_count = count + 1
+                x += 1
+                func(new_red_points, new_blue_points, new_count)
+        if x == 0:
+            new_red_points = red_points[1:]
+            new_blue_points = blue_points.copy()
+            func(new_red_points, new_blue_points, count)",s838536147,0,p03409,1,AI-generated,0.907,False
+29,22,651,2,2,1,0,0,76,1.986842105263158,13,118,0.4316436251920122,main,6,"def main():
+    n, k = map(int, input().split())
+    a = list(map(int, input().split()))
+    f = list(map(int, input().split()))
+
+    a.sort()
+    f.sort(reverse=True)
+
+    t = [(ae, fe) for ae, fe in zip(a, f)]
+
+    def bs(l, m, r):
+        if l == m:
+            return m
+        cnt = 0
+        for ae, fe in t:
+            train = max(0, ceil((ae * fe - m) / fe))
+            cnt += train
+
+        if cnt <= k:
+            l, m, r = l, (m - l) // 2 + l, m
+            return bs(l, m, r)
+
+        else:
+            l, m, r = m + 1, (r - m - 1) // 2 + m + 1, r
+            return bs(l, m, r)
+
+    ans = bs(0, 10 ** 12 // 2, 10 ** 12)
+
+    print(ans)",s326591525,0,p02883,0,Human-written,0.3853,True
+32,29,752,1,3,0,0,2,53,3.0754716981132075,10,63,0.3656914893617021,search,4,"def search(min_,max_,A,B,arr):
+    print(min_,max_)
+    if min_==max_:
+        return min_
+    mid=(max_+min_)//2
+    
+    tmp=arr-mid*B
+    
+    if len(tmp)==0:
+        return search(min_,mid,A,B,arr)
+    
+    tmp=map(lambda x:math.ceil(x/(A-B)),tmp)
+    sum_=sum(list(tmp))
+    if sum_<=mid:
+        return search(min_,mid,A,B,arr)
+    else:
+        return search(mid+1,max_,A,B,arr)
+    """"""
+    while True:
+        if k<0:
+            if mid==min_:
+                return max_
+            else:
+                #failure
+                return search(mid,max_,A,B,arr[:L])
+        elif len(tmp)==0:
+            #success
+            return search(min_,mid,A,B,arr)
+        x=-tmp[0]
+        tmp=np.delete(tmp,0)
+        k-=x//(A-B)+(x%(A-B)>0)
+    """"""",s360766883,0,p03700,0,Human-written,0.1567,True
+10,10,172,1,2,1,0,0,19,2.9473684210526314,9,17,0.3546511627906977,is_ok,7,"def is_ok(t):
+  cost = 0
+  for aa,ff in zip(a,f):
+    temp = t // ff
+    if temp >= aa:
+      contninue
+    cost += aa - temp
+  if cost <= k:
+    return True
+  return False",s710598129,0,p02883,1,AI-generated,0.5381,False
+8,8,177,1,1,1,0,0,16,4.5,5,19,0.3446327683615819,seisan,6,"def seisan(list):
+    count=0
+    N=len(list)-1
+    for index,content in enumerate(list):
+        if content==""A"":
+            count+=(N-index)
+            N-=1
+    return count",s869961481,0,p03018,0,Human-written,0.5,True
+7,7,156,1,1,1,0,0,12,2.9166666666666665,5,23,0.3974358974358974,main,7,"def main():
+    n = int(input().strip())
+    for i in range(50000):
+        if int(i * 1.08) == n:
+            print(i)
+            return 0
+    print("":("")",s463287597,0,p02842,0,Human-written,0.2407,True
+6,6,163,1,3,1,0,0,11,2.5454545454545454,14,19,0.3190184049079754,is_prime,6,"def is_prime(n):
+    if n == 1: return False
+    if n == 2: return True
+    for i in range(2, ceil(sqrt(n))+1):
+        if n % i == 0: return False
+    return True",s590969586,0,p03253,1,AI-generated,0.554,False
+15,15,408,1,3,1,1,0,39,2.9743589743589745,11,50,0.446078431372549,prime_factorization,13,"def prime_factorization(n):
+    if is_prime(n):return [n]
+    factor = []
+    for i in range(2, ceil(sqrt(n))+1):
+        if not is_prime(i): continue
+        q,r = divmod(n, i)
+        if r == 0:
+            n = q
+            factor.append(i)
+            q,r = divmod(n, i)
+            while r == 0:
+                n = q
+                factor.append(i)
+                q,r = divmod(n, i)
+    return factor",s590969586,0,p03253,1,AI-generated,0.5921,False
+2,2,43,1,0,0,0,0,2,4.5,2,8,0.1627906976744186,sRaw,9,"def sRaw():
+    return input().rstrip(""\r"")",s070806666,0,p02571,0,Human-written,0.0859,True
+2,2,35,1,0,0,0,0,3,4.0,2,7,0.2,iRaw,13,"def iRaw():
+    return int(input())",s070806666,0,p02571,0,Human-written,0.0795,True
+2,2,39,1,0,0,0,0,2,5.0,2,8,0.1794871794871795,ssRaw,17,"def ssRaw():
+    return input().split()",s070806666,0,p02571,0,Human-written,0.1143,True
+2,2,47,1,0,0,0,0,5,4.0,2,10,0.1702127659574468,isRaw,21,"def isRaw():
+    return list(map(int, ssRaw()))",s070806666,0,p02571,0,Human-written,0.1646,True
+2,2,60,1,0,0,0,0,8,3.75,2,10,0.1666666666666666,mod_inv_prime,29,"def mod_inv_prime(a, mod=DIV):
+    return pow(a, mod-2, mod)",s070806666,0,p02571,0,Human-written,0.2443,True
+12,12,192,1,0,0,1,0,31,1.1935483870967742,3,27,0.5572916666666666,mod_inv,33,"def mod_inv(a, b):
+    r = a
+    w = b
+    u = 1
+    v = 0
+    while w != 0:
+        t = r//w
+        r -= t*w
+        r, w = w, r
+        u -= t*v
+        u, v = v, u
+    return (u % b+b) % b",s070806666,0,p02571,1,AI-generated,0.6393,False
+24,21,625,3,2,1,0,0,65,2.7846153846153845,14,105,0.416,CONV_TBL,47,"def CONV_TBL(max, mod=DIV):
+    fac, finv, inv = [0]*max, [0]*max, [0]*max
+    fac[0] = fac[1] = 1
+    finv[0] = finv[1] = 1
+    inv[1] = 1
+    for i in range(2, max):
+        fac[i] = fac[i-1]*i % mod
+        inv[i] = mod - inv[mod % i] * (mod//i) % mod
+        finv[i] = finv[i-1]*inv[i] % mod
+
+    class CONV:
+        def __init__(self):
+            self.fac = fac
+            self.finv = finv
+            pass
+
+        def ncr(self, n, k):
+            if(n < k):
+                return 0
+            if(n < 0 or k < 0):
+                return 0
+            return fac[n]*(finv[k]*finv[n-k] % DIV) % DIV
+
+    return CONV()",s070806666,0,p02571,0,Human-written,0.1632,True
+5,5,73,1,0,1,0,0,8,1.875,4,6,0.5068493150684932,cumsum,73,"def cumsum(As):
+    s = 0
+    for a in As:
+        s += a
+        yield s",s070806666,0,p02571,0,Human-written,0.4012,True
+15,15,358,1,2,1,1,0,38,3.026315789473684,9,51,0.4106145251396648,dijkstra,83,"def dijkstra(G,start=0):
+    heap = []
+    cost = [INF]*len(G)
+    heappush(heap,(0,start))
+    while len(heap)!=0:
+        c,n = heappop(heap)
+        if cost[n] !=INF:
+            continue
+        cost[n]=c
+        for e in G[n]:
+            ec,v = e
+            if cost[v]!=INF:
+                continue
+            heappush(heap,(ec+c,v))
+    return cost",s070806666,0,p02571,0,Human-written,0.4907,True
+8,8,212,1,0,1,0,0,29,3.034482758620689,6,42,0.2783018867924528,main,100,"def main():
+    S= sRaw()
+    T =sRaw()
+    ans = 10*10
+    for sidx in range(0,len(S)-len(T)+1):
+        score = sum([1 for idx in range(len(T)) if S[sidx+idx]!=T[idx]])
+        ans=min(score,ans)
+    print(ans)",s070806666,0,p02571,0,Human-written,0.3144,True
+21,17,494,1,5,0,0,1,51,3.823529411764706,11,84,0.3076923076923077,f,8,"def f(index, is_sub):
+    if(dp[index][is_sub] != -2):
+        return dp[index][is_sub]
+
+    v = h[index] - is_sub
+    if(index == 0):
+        dp[index][is_sub] = v
+        return dp[index][is_sub]
+
+    pre_v = f(index-1, 0)
+    if(pre_v != -1 and pre_v <= v):
+        dp[index][is_sub] = v
+    pre_v = f(index-1, 1)
+    if(pre_v != -1 and pre_v <= v):
+        dp[index][is_sub] = v
+ 
+    if(dp[index][is_sub]!=v):
+        dp[index][is_sub] = -1
+    
+    #print(dp)
+    return dp[index][is_sub]",s979729788,0,p02953,0,Human-written,0.3218,True
+16,16,394,1,4,2,1,0,38,3.473684210526316,23,51,0.2817258883248731,is_reachable,1,"def is_reachable(edges,start,end):
+  g = {}
+  for f,t,w in edges:
+    if f in g: g[f].append(t)
+    else: g[f] = [t]
+  visiting = [start]
+  visited = []
+  while visiting:
+    v = visiting.pop()
+    if v in visited: continue
+    if v == end: return True
+    visited[v] = True
+    for v2 in g.get(v, ()):
+      if v2 in visited or v2 in visiting: continue
+      visiting.append(v2)
+  return False",s436239840,0,p02949,1,AI-generated,0.5762,False
+7,7,126,1,1,0,0,0,10,2.8,4,19,0.3333333333333333,solve,11,"def solve():
+    f = math.ceil(m/1.08)
+    if math.floor(f*1.08)==n:
+        print(f)
+    else:
+        print(':(')
+    return",s006202896,0,p02842,0,Human-written,0.2511,True
+2,2,79,1,0,0,0,0,12,3.1666666666666665,2,17,0.189873417721519,nck,21,"def nck(n, k, kaijyo):
+    return (npk(n, k, kaijyo) * divide(kaijyo[k])) % MOD",s915227977,0,p03646,0,Human-written,0.2248,True
+4,4,121,1,1,0,0,0,16,2.625,5,20,0.3057851239669421,npk,24,"def npk(n, k, kaijyo):
+    if k == 0 or k == n:
+        return n % MOD
+    return (kaijyo[n] * divide(kaijyo[n-k])) % MOD",s915227977,0,p03646,0,Human-written,0.385,True
+13,12,422,1,0,1,0,0,40,3.05,4,65,0.3459715639810427,fact_and_inv,29,"def fact_and_inv(SIZE):
+    inv = [0] * SIZE  # inv[j] = j^{-1} mod MOD
+    fac = [0] * SIZE  # fac[j] = j! mod MOD
+    finv = [0] * SIZE  # finv[j] = (j!)^{-1} mod MOD
+    inv[1] = 1
+    fac[0] = fac[1] = 1
+    finv[0] = finv[1] = 1
+    for i in range(2, SIZE):
+        inv[i] = MOD - (MOD // i) * inv[MOD % i] % MOD
+        fac[i] = fac[i - 1] * i % MOD
+        finv[i] = finv[i - 1] * inv[i] % MOD
+
+    return fac, finv",s915227977,0,p03646,0,Human-written,0.258,True
+11,10,268,1,0,0,0,4,17,1.6470588235294117,2,35,0.3059701492537313,renritsu,43,"def renritsu(A, Y):
+    # example 2x + y = 3, x + 3y = 4
+    # A = [[2,1], [1,3]])
+    # Y = [[3],[4]] または [3,4]
+    A = np.matrix(A)
+    Y = np.matrix(Y)
+    Y = np.reshape(Y, (-1, 1))
+    X = np.linalg.solve(A, Y)
+
+    # [1.0, 1.0]
+    return X.flatten().tolist()[0]",s915227977,0,p03646,0,Human-written,0.3384,True
+10,9,184,1,1,0,0,0,17,2.588235294117647,7,26,0.4619565217391304,solve,107,"def solve():
+    k = getN()
+    if k < 50:
+        n = k + 1
+        print(n)
+        ans = [0 if i == 0 else i + 1 for i in range(n)]
+        print(*ans)
+
+    else:
+        print(1/0)",s915227977,0,p03646,0,Human-written,0.2781,True
+6,5,77,1,0,1,0,0,7,3.0,4,11,0.4025974025974026,main,117,"def main():
+    n = getN()
+    for _ in range(n):
+        solve()
+
+    return",s915227977,0,p03646,0,Human-written,0.2804,True
+5,5,92,1,0,1,0,0,16,2.5625,4,17,0.1956521739130435,isOver,6,"def isOver(a,n,x):
+	cnt = 0
+	for i in range(n):
+		cnt += n-bisect_left(a,x-a[i])
+	return cnt",s525196332,0,p02821,0,Human-written,0.4136,True
+9,9,156,1,1,0,1,1,21,1.380952380952381,5,24,0.2564102564102564,calX,12,"def calX(a,n,m,l,r):
+	while r-l>1:
+		# x: 握手で得たい最低パワー値
+		x = (l+r)//2
+		if isOver(a,n,x) >= m:
+			l = x
+		else: #握手する限界回数すら満たせないほど大きいxなら
+			r = x 
+	return l",s525196332,0,p02821,0,Human-written,0.0623,True
+11,10,224,1,1,0,0,1,14,2.9285714285714284,4,31,0.2946428571428571,main,4,"def main():
+    import sys
+    input = sys.stdin.readline
+    sys.setrecursionlimit(10**6)
+    # 再帰関数を使わない限りPypyで出すこと
+
+    n, r = map(int, input().split())
+    if n >= 10:
+        print(r)
+    else:
+        print(100*(10-n))",s913010890,0,p02765,0,Human-written,0.3838,True
+15,13,257,1,2,1,0,0,24,2.9166666666666665,6,39,0.4552529182879377,main,1,"def main():
+    N = int(input())
+    A = list(map(int, input().split()))
+
+    cnt = 1
+    ans = 0
+    for i in range(N):
+        if cnt == A[i]:
+            cnt += 1
+            ans += 1
+    
+    if ans == 0:
+        print(-1)
+    else:
+        print(N-ans)",s007200576,0,p02832,0,Human-written,0.2843,True
+3,3,44,1,0,0,1,0,10,1.2,3,9,0.2045454545454545,gcd,1,"def gcd(a,b):
+  while b:a,b=b,a%b
+  return a",s341085529,0,p02679,0,Human-written,0.1559,True
+6,6,83,1,0,0,0,0,19,1.368421052631579,2,22,0.2048192771084337,xy,4,"def xy(x,y):
+  x,y=abs(x),abs(y)
+  g=gcd(x,y)
+  x//=g
+  y//=g
+  return (10**20)*x+y",s341085529,0,p02679,0,Human-written,0.1836,True
+9,9,253,1,1,1,0,0,29,2.2413793103448274,8,49,0.300395256916996,main,48,"def main():
+    N, M, K = [int(x) for x in input().split()]
+    if M == 1:
+        return 1
+    c = mod_calc(998244353, N-1)
+    count = 0
+    for k in range(K+1):
+        count = c.sum(c.mul(c.comb(N-1,k), M, c.pow(M-1, N-k-1)), count)
+    return count",s622353105,0,p02685,0,Human-written,0.4389,True
+10,8,190,1,1,1,0,0,18,3.388888888888889,5,29,0.3894736842105263,main,65,"def main():
+    A = I()
+
+    for i in range(10, 10000+1):
+        print(i, base_10_to_n(A, i))
+        if str(i) == base_10_to_n(A, i):
+            print(i)
+            return
+
+    print(-1)",s309548665,0,p03569,0,Human-written,0.39,True
+15,15,286,1,1,1,0,0,15,4.333333333333333,5,14,0.4160839160839161,print_ans,3,"def print_ans(N, X, lr):
+    """"""Test Case
+    >>> print_ans(3, 6, [3, 4, 5])
+    2
+    >>> print_ans(4, 9, [3, 3, 3, 3])
+    4
+    """"""
+    counter = 0
+    ans_sum = 0
+    for l in lr:
+        if ans_sum > X:
+            break
+        counter += 1
+        ans_sum += l
+    print(counter)",s848372978,0,p03000,0,Human-written,0.1792,True
+6,6,133,1,1,1,0,0,15,2.066666666666667,5,19,0.4661654135338345,DFS_T,15,"def DFS_T( v, d ):
+    for nv in G[v]:
+        if DT[nv] != INF:
+            continue
+        DT[nv] = d + 1
+        DFS_T(nv, d + 1)",s307593516,0,p02834,0,Human-written,0.4553,True
+6,6,131,1,1,1,0,0,15,2.066666666666667,5,19,0.4580152671755725,DFS_A,22,"def DFS_A( v, d ):
+    for nv in G[v]:
+        if DA[nv] != INF:
+            continue
+        DA[nv] = d + 1
+        DFS_A(nv, d+1)",s307593516,0,p02834,0,Human-written,0.391,True
+7,7,162,1,1,0,0,0,13,3.5384615384615383,5,21,0.3580246913580246,replace,5,"def replace(s, count):
+    fi = s.find('ABC')
+    if fi >= 0:
+        newS = 'A' + s[fi+3:]
+        return replace(newS, count + 1)
+    else:
+        return count",s222764375,0,p03018,1,AI-generated,0.5849,False
+4,4,96,1,1,0,0,0,20,1.55,5,23,0.21875,cmb,1,"def cmb(n,r,mod):
+    if r<0 or r>n:return 0
+    r=min(r,n-r)
+    return g1[n]*g2[r]*g2[n-r]%mod",s468439368,0,p02685,0,Human-written,0.1545,True
+15,15,364,1,3,1,1,0,27,3.0,8,53,0.4532967032967033,factorization,1,"def factorization(n):
+    arr = []
+    temp = n
+    for i in range(2, int(-(-n**0.5//1))+1):
+        if temp % i == 0:
+            cnt = 0
+            while temp % i == 0:
+                cnt += 1
+                temp //= i
+            arr.append([i, cnt])
+    if temp != 1:
+        arr.append([temp, 1])
+    if arr == []:
+        arr.append([n, 1])
+    return arr",s435545530,0,p03253,0,Human-written,0.4628,True
+20,18,404,1,0,2,0,3,36,3.083333333333333,6,47,0.4183168316831683,prepare,18,"def prepare(n, MOD):
+
+    # 1! - n! の計算
+    f = 1
+    factorials = [1]  # 0!の分
+    for m in range(1, n + 1):
+        f *= m
+        f %= MOD
+        factorials.append(f)
+    # n!^-1 の計算
+    inv = pow(f, MOD - 2, MOD)
+    # n!^-1 - 1!^-1 の計算
+    invs = [1] * (n + 1)
+    invs[n] = inv
+    for m in range(n, 1, -1):
+        inv *= m
+        inv %= MOD
+        invs[m - 1] = inv
+
+    return factorials, invs",s435545530,0,p03253,1,AI-generated,0.6625,False
+53,50,1335,1,1,10,0,8,110,3.736363636363636,24,135,0.4262172284644194,solve,44,"def solve():
+    N, M = map(int, input().split())
+    factorials, invs = prepare(N, MOD)
+    #print(factorials, invs)
+    temp = factorization(M)
+    nums = []
+    for i, j in temp:
+        for k in range(j):
+            nums.append(i)
+    #print(nums)
+
+    divisors = set()
+    for i in range(1, len(nums)+1):
+        for temp in combinations(nums, i):
+            y = 1
+            for x in temp:
+                y = y * x
+            divisors.add(y)
+    #print(divisors)
+
+    pattern = set()
+    for x in divisors:
+        m = M // x
+        temp_m = factorization(m)
+        nums_m = []
+        for i, j in temp_m:
+            for k in range(j):
+                nums_m.append(i)
+        nums_m.append(x)
+        nums_m.sort()
+        pattern.add(tuple(nums_m))
+    #print(pattern)
+
+    ans = 0
+    fact_N = factorials[N]
+    for x in pattern:
+        if 1 in x:
+            ones = (N-len(x)) + 1
+            cnt = Counter(list(x))
+            #print(cnt)
+            perm = fact_N * invs[ones]
+            #print(perm)
+        else:
+            ones = (N-len(x))
+            cnt = Counter(list(x))
+            #print(cnt)
+            perm = fact_N
+            for value in cnt.values():
+                perm = perm * invs[value]
+            perm = perm * invs[ones]
+            #print(perm)
+        ans += perm
+    print(ans % MOD)",s435545530,0,p03253,1,AI-generated,0.8494,False
+10,10,236,1,1,1,1,0,20,3.7,6,29,0.3728813559322034,trial_division,9,"def trial_division(n):
+    factor = []
+    tmp = int(math.sqrt(n)) + 1
+    for num in range(2,tmp):
+        while n % num == 0:
+            n //= num
+            factor.append(num)
+    if n!=1:
+        factor.append(n)
+    return factor",s690557929,0,p03253,1,AI-generated,0.6024,False
+18,18,688,1,3,1,0,2,34,3.147058823529412,12,59,0.3299418604651162,judge,19,"def judge(m): 
+    INF = 10 ** 9
+    count = 0
+    memo = -1
+    for i in range(N): #redのリストを小さい順に探索
+        if blue[m][0] > red[i][0]: #x座標が条件を満たすか確認       
+            #条件を満たす中で最大のy座標を探す
+            if memo < red[i][1] and blue[m][1] > red[i][1]: 
+            #red[i][1]=赤のy座標が最も大きくかつ、blue[m][1]=青のy座標より小さい時    
+                count = 1 #1つでも条件を満たすものがあれば、count = 1にする
+                memo = max(memo, red[i][1]) #最も大きいy座標を記録
+                memo_i = i #最も大きくなるときのiをメモ
+    if count == 0: #iのループを回してもカウントが増えない=x座標が条件を満たすことが一度もない
+        return False
+    else: #少なくとも一回は条件を満たした。
+        red[memo_i][0] = INF #使ったものをINFで書き換え
+        red[memo_i][1] = INF #使ったものをINFで書き換え
+        return True",s475858054,0,p03409,0,Human-written,0.0015,True
+17,15,314,1,4,0,0,0,32,1.65625,12,44,0.5127388535031847,main,1,"def main():
+    x, y = map(int, input().split())
+    A = abs(abs(x) - abs(y))
+
+    if x < 0 and y < 0 and x < y:
+        B = 0
+    elif x < 0 and y < 0 and x > y:
+        B = 2
+    elif x >= 0 and y >= 0:
+        if x < y:
+            B = 0
+        else:
+            B = 2
+    else:
+        B = 1
+
+    print(A + B)",s430494951,0,p03838,0,Human-written,0.5073,True
+11,11,279,1,2,0,0,2,19,2.0,4,32,0.3405017921146953,calc,33,"def calc(L,R): # LとRの間に線を引いた場合の、残りの線の引き方
+  res = 1
+  if 1 < L:
+    # | | |-| Lが2のときはじめてスペースが1 (L - 1)できる
+    res *= P[L - 1]
+    res %= DIV
+  if (W - 1) - (R + 1) >= 1:
+    # |-| | | R + 2 = W - 1のときはじめてスペースが1(W - R)できる
+    res *= P[(W - 1) - (R + 1)]
+    res %= DIV
+  return res",s725707417,0,p03222,0,Human-written,0.3326,True
+2,2,59,1,0,0,0,0,12,2.333333333333333,2,15,0.1186440677966101,combi,13,"def combi(N,K):
+    return fac[N]*facr[N-K]%mod*facr[K]%mod",s055729604,0,p03253,0,Human-written,0.1074,True
+8,6,215,1,1,0,0,0,23,4.043478260869565,4,38,0.2837209302325581,rec,7,"def rec(i, reverse):
+    if i == N - 1:
+        return A[i] * reverse
+
+    num_normal = rec(i + 1, +1) + (A[i] * reverse)
+    num_reverse = rec(i + 1, -1) + (-A[i] * reverse)
+
+    return max(num_normal, num_reverse)",s827005609,0,p03062,1,AI-generated,0.6531,False
+10,10,229,1,2,0,0,0,45,1.3111111111111111,6,64,0.3362445414847161,dp,9,"def dp(l, r):
+    if l == r:
+        DP[l][r] = 0
+    if DP[l][r] != None:
+        return DP[l][r]
+    a, i = A[n-(r-l)]
+    x = dp(l+1, r)+a*abs(i-l)
+    y = dp(l, r-1)+a*abs(i-(r-1))
+    DP[l][r] = max(x, y)
+    return DP[l][r]",s966733845,0,p02709,0,Human-written,0.43,True
+7,7,149,1,2,1,0,0,20,2.0,6,25,0.4228187919463087,solve,5,"def solve(s, m):
+    if len(s) == n:
+        print(s)
+        return
+    for v in a:
+        if ord(v)-m <= 1:
+            solve(s+v, max(m, ord(v)))",s163905958,0,p02744,0,Human-written,0.4011,True
+8,8,217,1,1,0,1,0,20,1.75,5,32,0.4654377880184331,binary,1,"def binary(N, LIST, num):  # 二分探索 # N:探索要素数
+    l, r = -1, N
+    while r - l > 1:
+        if LIST[(l + r) // 2] > num:  # 条件式を代入
+            r = (l + r) // 2
+        else:
+            l = (l + r) // 2
+    return r + 1",s526661145,0,p02788,0,Human-written,0.2325,True
+5,5,131,1,1,1,0,0,15,2.8,5,22,0.3511450381679389,tdfs,11,"def tdfs(x, last = -1):
+    for to in edge[x]:
+        if(to == last):continue
+        distt[to] = distt[x] + 1
+        tdfs(to, x)",s143153630,0,p02834,0,Human-written,0.3482,True
+5,5,131,1,1,1,0,0,15,2.8,5,22,0.3511450381679389,adfs,17,"def adfs(x, last = -1):
+    for to in edge[x]:
+        if(to == last):continue
+        dista[to] = dista[x] + 1
+        adfs(to, x)",s143153630,0,p02834,0,Human-written,0.3607,True
+1,1,57,1,0,0,0,0,5,3.8,4,12,0.1228070175438596,inputlist,2,def inputlist(): return [int(k) for k in input().split()],s548832748,0,p02701,0,Human-written,0.0701,True
+7,7,178,1,1,0,0,0,23,2.739130434782609,4,30,0.3426966292134831,cmb,5,"def cmb(n, r):
+    r = min(n - r, r)
+    if r == 0:
+        return 1
+    over = reduce(mul, range(n, n - r, -1))
+    under = reduce(mul, range(1, r + 1))
+    return over // under",s679736791,0,p03665,0,Human-written,0.4187,True
+5,5,91,1,0,1,0,0,15,2.6,4,16,0.2087912087912088,isok,7,"def isok(border):
+  res=0
+  for i in range(N):
+    res+=N-BL(A,border-A[i])
+  return res>=M",s789876279,0,p02821,0,Human-written,0.1879,True
+28,24,526,1,3,3,2,0,51,1.6470588235294117,13,74,0.5456273764258555,fact_factors,4,"def fact_factors(n):
+    f = []
+
+    x = 2
+    c = 0
+    while x <= n:
+        c += n // x
+        x *= 2
+    if c > 0:
+        f.append((2, c))
+
+    sv = [1] * (n + 1)
+    lim = int(n**0.5) + 1
+    for i in range(3, lim + 1, 2):
+        if sv[i]:
+            for j in range(i + i, n + 1, i):
+                sv[j] = 0
+
+    for i in range(3, n + 1, 2):
+        if sv[i]:
+            x = i
+            c = 0
+            while x <= n:
+                c += n // x
+                x *= i
+            f.append((i, c))
+
+    return f",s037547332,0,p03213,1,AI-generated,0.7565,False
+2,2,55,1,0,0,0,0,7,2.4285714285714284,1,14,0.1636363636363636,D,35,"def D(*a, **kwa):
+    print(*a, file=sys.stderr, **kwa)",s037547332,0,p03213,0,Human-written,0.1149,True
+40,37,924,1,7,3,0,0,85,2.4,24,124,0.4978354978354978,main,16,"def main():
+    N = NI()
+    AB = defaultdict(int)
+    Y, Z = 0, 0
+    for i in range(N):
+        a, b = NMI()
+        if a == b == 0:
+            Z += 1
+            continue
+        if b == 0:
+            Y += 1
+            continue
+
+        if Fraction(a, b) in AB:
+            AB[Fraction(a, b)] += 1
+        else:
+            AB[Fraction(a, b)] = 1
+
+    C = defaultdict(lambda: ())
+    ans = 1
+    for ab, k in list(AB.items()):
+        a = ab.numerator
+        b = ab.denominator
+        if a > 0:
+            if Fraction(-b, a) in AB:
+                t = AB[Fraction(-b, a)]
+            else:
+                t = 0
+        elif a < 0:
+            if Fraction(b, -a) in AB:
+                continue
+            t = 0
+        else:
+            t = Y
+        C[(a, b)] = (k, t)
+
+    for k, t in list(C.values()):
+        tmp = pow(2, k, MOD) + pow(2, t, MOD) - 1
+        ans = ans * tmp % MOD
+    print((ans + Z - 1)%MOD)",s722988947,0,p02679,1,AI-generated,0.6114,False
+46,44,1021,1,8,2,0,0,97,2.134020618556701,23,147,0.5142017629774731,main,5,"def main():
+    import sys
+    from math import gcd
+    input = sys.stdin.buffer.readline
+
+    N = int(input())
+    cnt = {}
+    zz = 0
+    for _ in range(N):
+        a, b = map(int, input().split())
+        if a == b == 0:
+            zz += 1
+            continue
+        if a < 0:
+            a = -a
+            b = -b
+        elif a == 0:
+            if b < 0:
+                b = -b
+        g = gcd(abs(a), abs(b))
+        x = (a // g, b // g)
+        if x in cnt:
+            cnt[x] += 1
+        else:
+            cnt[x] = 1
+
+    ans = 1
+    num = 0
+    for x in cnt:
+        if cnt[x] == 0:
+            continue
+        a, b = x
+        if b > 0:
+            y = (b, -a)
+        else:
+            y = (-b, a)
+        if y in cnt:
+            nx = cnt[x]
+            ny = cnt[y]
+            cnt[y] = 0
+            ans = (ans * ((pow(2, nx, mod) - 1) + (pow(2, ny, mod) - 1) + 1)%mod)%mod
+        else:
+            num += cnt[x]
+    ans = (ans * pow(2, num, mod))%mod
+    ans = (ans - 1)%mod
+    print((ans + zz)%mod)",s889461015,0,p02679,1,AI-generated,0.6352,False
+22,18,392,1,3,1,0,0,33,3.272727272727273,8,48,0.4948979591836734,main,17,"def main():
+    N = NI()
+    A = NLI()
+    
+    cnt = 0
+    minimum_abs = 10**9
+    ans = 0
+    flag = 0
+    
+    for n in range(N):
+        ans += abs(A[n])
+        minimum_abs = abs(A[n])
+        if A[n] < 0:
+            cnt += 1
+        elif A[n] == 0:
+          flag = 1
+
+                
+    if cnt % 2 == 0 or flag == 1:
+        print(ans)
+    else:
+        print(ans - minimum_abs * 2)",s859306100,0,p03062,0,Human-written,0.2337,True
+11,7,147,1,0,0,1,0,15,2.6666666666666665,4,24,0.4081632653061224,main,3,"def main():
+
+    N,K = (int(x) for x in input().split())
+    count = 0
+
+    while(N > 0):
+        N = N // K
+ 
+        count += 1
+
+    print(count)",s583127206,0,p02765,0,Human-written,0.3187,True
+20,15,345,1,0,1,0,0,46,2.8260869565217392,3,58,0.3507246376811594,main,4,"def main():
+  MAX = 998244353
+  n, m, k = map(int, input().split())
+  
+  
+  ncp = m * pow(m-1, n-1, MAX)
+  divmm1 = pow(m-1, MAX-2, MAX)
+  cnt = ncp
+  cmb = 1
+  for ik in range(1, k+1):
+    ncp *= divmm1
+    ncp %= MAX
+    
+    cmb *= ((n-ik) * pow(ik, MAX-2, MAX))
+    cmb %= MAX
+    
+    cnt += ncp * cmb
+    cnt %= MAX
+    
+  print(cnt % MAX)",s441216107,0,p02685,0,Human-written,0.0626,True
+14,14,364,1,3,2,0,0,23,3.9565217391304346,15,33,0.4697802197802198,count,8,"def count(red, blue):
+    used_red = []
+    used_blue = []
+    for i in red:
+        if i in used_red:
+            continue
+        for j in blue:
+            if j in used_blue:
+                continue
+            if i[0] < j[0] and i[1] < j[1]:
+                used_red.append(i)
+                used_blue.append(j)
+                break
+    return len(used_red)",s906990167,0,p03409,1,AI-generated,0.7386,False
+12,12,273,1,2,1,0,0,31,1.6451612903225807,10,39,0.5018315018315018,rec,10,"def rec(l, r, k):
+    if l+1 < r:
+        mid = (l + r) // 2
+        s = 0
+        for i in range(n):
+            s += max(a[i] - mid // f[i], 0)
+        if s <= k:
+            return rec(l, mid, k)
+        else:
+            return rec(mid, r, k)
+    else:
+        return r",s844573122,0,p02883,1,AI-generated,0.6094,False
+8,8,251,1,0,0,0,0,25,2.96,3,62,0.2231075697211155,main,23,"def main():
+    global a, f, n
+    n, k = map(int, input().strip().split())
+    a = list(map(int, input().strip().split()))
+    f = list(map(int, input().strip().split()))
+    a = sorted(a)
+    f = sorted(f, reverse=True)
+    print(rec(-1, 10**12, k))",s844573122,0,p02883,0,Human-written,0.383,True
+29,24,579,1,0,3,0,0,71,2.943661971830986,8,110,0.3264248704663212,main,2,"def main():
+    N = int(input())
+    A = sorted(list(map(int, input().split())))
+    B = sorted(list(map(int, input().split())))
+    C = sorted(list(map(lambda x: int(x)-1, input().split())))
+
+    print(""A"",A)
+    print(""B"",B)
+    print(""C"",C)
+
+    BC = []
+    for i in range(N):
+        b = B[i]
+        BC.append(N - bisect_left(C, b))
+
+    Cum = []
+    S = sum(BC)
+    tmp = S
+    for i in range(N):
+        Cum.append(tmp)
+        tmp -= BC[i]
+    Cum.append(0)
+
+    count = 0
+    for i in range(N):
+        a = A[i]
+        count += Cum[bisect_right(B, a)]
+
+    print(count)",s125067937,0,p03559,1,AI-generated,0.6226,False
+10,10,234,1,1,0,0,0,29,2.862068965517241,8,36,0.3461538461538461,dft_divide,6,"def dft_divide(f, l):
+    if l == 1:
+        return
+    ll = l // 2
+    f0 = [f[2 * i] for i in range(ll)]
+    f1 = [f[2 * i + 1] for i in range(ll)]
+    dft_divide(f0, ll)
+    dft_divide(f1, ll)
+    dft_solve(f, f0, f1, l)
+    return",s077100403,0,p02821,1,AI-generated,0.6654,False
+6,6,166,1,0,1,0,0,24,2.125,4,30,0.3734939759036144,dft_solve,17,"def dft_solve(f, f0, f1, l):
+    ll = l // 2
+    for i in range(l):
+        z = cmath.exp(2j * i * cmath.pi / l)
+        f[i] = f0[i % ll] + z * f1[i % ll]
+    return",s077100403,0,p02821,1,AI-generated,0.6048,False
+10,10,238,1,1,0,0,0,29,3.0,8,36,0.3403361344537815,idft_divide,24,"def idft_divide(f, l):
+    if l == 1:
+        return
+    ll = l // 2
+    f0 = [f[2 * i] for i in range(ll)]
+    f1 = [f[2 * i + 1] for i in range(ll)]
+    idft_divide(f0, ll)
+    idft_divide(f1, ll)
+    idft_solve(f, f0, f1, l)
+    return",s077100403,0,p02821,1,AI-generated,0.6695,False
+6,6,168,1,0,1,0,0,24,2.1666666666666665,4,31,0.369047619047619,idft_solve,35,"def idft_solve(f, f0, f1, l):
+    ll = l // 2
+    for i in range(l):
+        z = cmath.exp(-2j * i * cmath.pi / l)
+        f[i] = f0[i % ll] + z * f1[i % ll]
+    return",s077100403,0,p02821,1,AI-generated,0.5971,False
+13,13,358,1,0,2,0,0,51,2.431372549019608,10,67,0.3156424581005586,multiply,42,"def multiply(f, g):
+    lf, lg = len(f), len(g)
+    m = 2 ** (int(math.log2(lf + lg)) + 1)
+    for i in range(m - lf):
+        f.append(0)
+    for i in range(m - lg):
+        g.append(0)
+    dft_divide(f, m)
+    dft_divide(g, m)
+    fg = [f[i] * g[i] for i in range(m)]
+    idft_divide(fg, m)
+    c = [round(fg[i].real / m) for i in range(m)]
+    return c, m",s077100403,0,p02821,1,AI-generated,0.6683,False
+26,23,569,1,1,2,0,1,58,3.0689655172413794,6,97,0.3391915641476274,run,23,"def run():
+    N = int(sysread())
+    A = list(map(int, sysread().split()))
+    B = list(map(int, sysread().split()))
+    C = list(map(int, sysread().split()))
+    A.sort()
+    B.sort()
+    C.sort()
+    ansBa = []
+    ansBc = []
+    for i in range(N):
+        b = B[i]
+        idx = bisect.bisect_left(A, b)
+        ansBa.append(idx)
+
+        idx2 = bisect.bisect_left(C, b)
+        ansBc.append(N-idx2)
+        if b == C[idx2]:
+            ansBc[-1] -= 1
+    #print(ansBc, ansBa)
+    ans = 0
+    for aa, cc in zip(ansBa, ansBc):
+        ans += aa * cc
+
+
+    print(ans)",s599094502,0,p03559,0,Human-written,0.5131,True
+1,1,50,1,0,0,0,0,5,3.8,2,13,0.08,inpl,3,"def inpl(): return list(map(int, input().split()))",s172183497,0,p03286,0,Human-written,0.0855,True
+15,15,355,1,1,1,1,1,25,4.04,7,31,0.4591549295774648,main,12,"def main():
+    N = inputInt()
+    a = inputIntList()
+    ans = 0
+    look = 0
+    current = 0
+    while current < len(a) - 1:
+        for i, j in enumerate(a[current:]):
+            if j == look + 1:
+                current += i
+                ans += current - i
+                break
+        look += 1
+        # print(look, current, ans)
+    return ans",s740356543,0,p02832,1,AI-generated,0.761,False
+19,17,463,1,1,1,0,0,55,2.9454545454545453,7,84,0.3520518358531317,resolve,91,"def resolve():
+    N, D, A = map(int, input().split())
+    AB = [list(map(int, input().split())) for _ in range(N)]
+    AB.sort()
+    X, _ = zip(*AB)
+    D = 2*D
+
+    seg = SegmentTree(N+10)
+    ans = 0
+    for i, (x, h) in enumerate(AB):
+        h = -(-h // A)
+        damage = seg.get(0, i+1)
+
+        if h < damage:
+            continue
+        ans += h - damage
+        seg.add(i, h-damage)
+        seg.add(bisect_right(X, x + D), - h + damage)
+    print(ans)",s554925231,0,p02788,0,Human-written,0.5036,True
+28,23,970,1,5,5,0,0,127,1.8661417322834648,18,251,0.3618556701030928,solve,6,"def solve():
+    
+    r,c,k = map(int,input().split())
+
+    value = np.zeros((r,c), dtype=np.int64)
+    for i in range(k):
+        r_t,c_t,v_t = map(int,input().split())
+        value[r_t-1][c_t-1] = v_t
+
+    dp = np.zeros((r,c,4), dtype=np.int64)
+    dp[0][0][0] = 0
+
+    for i in range(r):
+        for j in range(c):
+            for m in range(4):
+                if i + 1 < r:
+                    dp[i+1][j][0] = max(dp[i+1][j][0],dp[i][j][m])
+                if j + 1 < c:
+                    dp[i][j+1][m] = max(dp[i][j+1][m],dp[i][j][m])
+                if value[i][j] != 0 and m < 3:
+                    if i + 1 < r:
+                        dp[i+1][j][0] = max(dp[i+1][j][0],dp[i][j][m]+value[i][j])
+                    if j + 1 < c:
+                        dp[i][j+1][m+1] = max(dp[i][j+1][m+1],dp[i][j][m]+value[i][j])
+
+    for m in range(2,-1,-1):
+        dp[r-1][c-1][m+1] = max(dp[r-1][c-1][m+1],dp[r-1][c-1][m]+value[r-1][c-1])
+    return max(dp[r-1][c-1])",s991644798,0,p02586,0,Human-written,0.139,True
+1,1,47,1,0,0,0,0,4,4.75,2,11,0.0638297872340425,intinput,4,"def intinput(): return map(int,input().split())",s180744676,0,p03018,0,Human-written,0.1044,True
+22,21,445,1,2,0,3,0,59,1.728813559322034,13,100,0.3258426966292135,main,1,"def main():
+  N,D,A=map(int,input().split())
+  m=sorted([[int(j) for j in input().split()] for i in range(N)],reverse=True)
+
+  c=0
+  while len(m)>0:
+    rx,rh=m.pop()
+    e=list()
+    a=(rh+A-1)//A
+    c+=a
+    while len(m)>0:
+      x,h=m.pop()
+      if x<=rx+2*D:
+        if h>a*A:
+          e.append([x,h-a*A])
+      else:
+        m.append([x,h])
+        while len(e)>0:
+          x,h=e.pop()
+          m.append([x,h])
+        break
+  print(c)",s285124061,0,p02788,0,Human-written,0.1703,True
+19,16,314,1,6,0,0,0,35,2.057142857142857,9,52,0.4617834394904458,main,12,"def main():
+    x,y = map(int,ipt().split())
+    if x < y:
+        ans = y-x
+    else:
+        ans = x-y+2
+    if x*y < 0:
+        ans = min(ans,abs(abs(x)-abs(y))+1)
+    elif x == 0:
+        if y < 0:
+            ans = abs(y)+1
+    elif y == 0:
+        if x > 0:
+            ans = x+1
+    print(ans)
+
+
+
+    return",s252368456,0,p03838,0,Human-written,0.2825,True
+5,5,88,1,1,0,0,0,10,1.6,5,15,0.3636363636363636,div,2,"def div(x,y):
+    if x%y!=0:
+        return 0
+    else:
+        return 1+div(int(x/y),y)",s698726954,0,p03253,0,Human-written,0.1878,True
+12,12,227,1,2,1,0,0,24,1.7083333333333333,7,39,0.4669603524229075,fact,10,"def fact(s):
+    if len(p)!=0:
+        k=p[-1]
+    else:
+        k=2
+    for i in range(2,max(int(s**0.5) +2,2)):
+        a=div(s,i)
+        if a==0:
+            0
+        else:
+            p.append(a)
+            s=int(s/i**a)",s698726954,0,p03253,0,Human-written,0.3155,True
+9,9,181,1,0,2,0,1,23,2.260869565217391,6,26,0.3314917127071823,comb,24,"def comb(nn,rr):
+    rr=min(rr,nn-rr)
+    rt=1
+    for i in range(rr):
+        #rt=rt*(nn-i)/(rr-i)
+        rt*=(nn-i)
+    for i in range(rr):
+        rt//=(rr-i)
+    return int(rt)",s698726954,0,p03253,0,Human-written,0.2683,True
+73,63,1417,1,16,0,2,0,105,2.0761904761904764,41,278,0.452364149611856,main,15,"def main():
+  s=S()
+
+  if len(s)%2==0:
+    if list(s[len(s)//2:])==list(s[:len(s)//2])[::-1]:
+      return 0
+  else:
+    if list(s[len(s)//2+1:])==list(s[:len(s)//2])[::-1]:
+      return 0
+
+  _s=s.replace('x','')
+  if len(_s)%2==0:
+    if list(_s[len(_s)//2:])==list(_s[:len(_s)//2])[::-1]:
+
+      a=list(s[len(s)//2:])
+      b=list(s[:len(s)//2])[::-1]
+      ans=0
+
+      while True:
+  
+        if len(a)>0 and len(b)>0:
+          if a[-1]==b[-1]:
+            a.pop()
+            b.pop()
+          else:
+            ans+=1
+            if a[-1]!='x':
+              b.pop()
+            else:
+              a.pop()
+        else:
+          if len(a)>0:
+            a.pop()
+            ans+=1
+          elif len(b)>0:
+            b.pop()
+            ans+=1
+          else:
+            return ans
+
+    else:
+      return -1
+  else:
+    if list(_s[len(_s)//2+1:])==list(_s[:len(_s)//2])[::-1]:
+
+      a=list(s[len(s)//2+1:])
+      b=list(s[:len(s)//2])[::-1]
+      ans=0
+
+      while True:
+  
+        if len(a)>0 and len(b)>0:
+          if a[-1]==b[-1]:
+            a.pop()
+            b.pop()
+          else:
+            ans+=1
+            if a[-1]!='x':
+              b.pop()
+            else:
+              a.pop()
+        else:
+          if len(a)>0:
+            a.pop()
+            ans+=1
+          elif len(b)>0:
+            b.pop()
+            ans+=1
+          else:
+            return ans
+
+    else:
+      return -1",s011283994,0,p03569,0,Human-written,0.04,True
+2,2,30,1,0,0,0,0,3,3.333333333333333,2,7,0.1333333333333333,i1,1,"def i1():
+ return int(input())",s714728400,0,p03149,0,Human-written,0.0464,True
+2,2,51,1,0,0,0,0,5,2.4,4,12,0.1568627450980392,i2,3,"def i2():
+ return [int(i) for i in input().split()]",s714728400,0,p03149,0,Human-written,0.0564,True
+3,3,43,1,0,0,0,0,6,3.0,1,11,0.2093023255813953,main,20,"def main():
+  r = int(read())
+  print(r**2)",s638740630,0,p02859,0,Human-written,0.1376,True
+3,3,107,1,0,0,0,0,10,3.7,9,11,0.2429906542056074,get_unique_list,28,"def get_unique_list(seq):
+    seen = []
+    return [x for x in seq if x not in seen and not seen.append(x)]",s979055176,0,p02744,0,Human-written,0.4134,True
+7,7,153,1,2,0,0,0,19,1.7894736842105263,7,26,0.3398692810457516,modpow,4,"def modpow(a, n, p):
+  if n == 1:
+    return a % p 
+  elif n % 2 == 1:
+    return a * modpow(a, n-1, p) % p
+  else:
+    return modpow(a, n//2, p) **2 % p",s362695630,0,p02685,0,Human-written,0.3674,True
+10,10,335,1,2,0,0,1,40,2.3,7,56,0.2537313432835821,memo_rec,3,"def memo_rec(a,b,i,j, memo):
+    if a == H or b == H:
+        return 0
+    if memo[a][b] > -1:
+        return memo[a][b]
+    ret = 0
+    tmp = 0
+    memo[a][b] = min(memo_rec(a+1,b,i,j, memo= memo), memo_rec(a,b+1,i,j,memo=memo)) + cache[a][b]
+#    print(""(i,j) = (%d,%d) memo[%d][%d] = %d""% (i,j,a,b,memo[a][b]))
+    return memo[a][b]",s046161952,0,p03957,0,Human-written,0.453,True
+12,11,243,1,2,0,0,0,27,2.592592592592593,7,26,0.4567901234567901,func,3,"def func(pos, t, x):
+
+    if pos + t == x:
+        return t
+    elif pos + t < x:
+        new_pos = pos + t
+        t += 1
+        return func(new_pos, t, x)
+    else:
+        new_pos = pos - t
+        t -= 1
+        return func(new_pos, t, x)",s989718514,0,p03779,1,AI-generated,0.6551,False
+3,3,50,1,0,0,0,0,6,2.833333333333333,2,8,0.28,slove,16,"def slove(x):
+    ans = func(0,0,x)
+    return ans",s989718514,0,p03779,0,Human-written,0.2395,True
+1,1,33,1,0,0,0,0,3,4.666666666666667,2,7,0.0909090909090909,getInt,14,def getInt(): return int(input()),s794594365,0,p03353,0,Human-written,0.0642,True
+1,1,58,1,0,0,0,0,5,4.0,4,12,0.1206896551724138,getIntList,16,def getIntList(): return [int(x) for x in input().split()],s794594365,0,p03353,0,Human-written,0.0801,True
+1,1,26,1,0,0,0,0,3,2.333333333333333,2,6,0.1153846153846153,zeros,19,def zeros(n): return [0]*n,s794594365,0,p03353,0,Human-written,0.0978,True
+1,1,59,1,0,0,0,0,7,3.857142857142857,4,11,0.1186440677966101,getIntLines,22,def getIntLines(n): return [int(input()) for i in range(n)],s794594365,0,p03353,0,Human-written,0.0802,True
+1,1,37,1,0,0,0,0,6,2.5,2,9,0.1081081081081081,zeros2,31,"def zeros2(n, m): return [zeros(m)]*n",s794594365,0,p03353,0,Human-written,0.1128,True
+6,6,155,1,0,1,0,1,14,3.2857142857142856,4,16,0.2967741935483871,getIntMat,33,"def getIntMat(n, m):  # n行に渡って、1行にm個の整数
+    #mat = zeros((n, m))
+    mat = zeros2(n, m)
+    for i in range(n):
+        mat[i] = getIntList()
+    return mat",s794594365,0,p03353,0,Human-written,0.3021,True
+16,16,366,1,3,1,0,3,21,2.571428571428572,12,34,0.4726775956284153,register,60,"def register(db, word):
+    global K
+    #d = Debug()
+    #d.dmp((db, word),'db, word')
+    if word >= db[-1]:
+        return -1
+    else:
+        for i in range(K):
+            if word == db[i]:
+                return 0
+            elif word < db[i]:
+                db[i+1:] = db[i:-1]
+                db[i] = word
+                break
+    #d.dmp(db)
+    return 0",s794594365,0,p03353,1,AI-generated,0.5903,False
+14,14,298,1,1,2,0,0,31,2.3548387096774195,11,48,0.3892617449664429,prob,78,"def prob():
+    global K
+    d = Debug()
+    d.off()
+    S = input()
+    d.dmp(S)
+    K = getInt()
+    d.dmp(K)
+    db = ['~' for i in range(K)]  # 'z'より大きい
+    for i in range(len(S)):
+        for j in range(i, len(S)):
+            if register(db, S[i:j+1]):
+                break
+    return db[-1]",s794594365,0,p03353,0,Human-written,0.3864,True
+3,3,69,1,0,0,0,0,10,2.0,2,20,0.2028985507246377,summ,14,"def summ(n, nn=0):
+  nn = max(nn, 0)
+  return n*(n+1)/2 - nn*(nn+1)/2",s661849177,0,p02708,0,Human-written,0.1873,True
+26,26,739,1,4,4,0,0,64,2.828125,26,86,0.4979702300405954,bf,3,"def bf(links, n, st=1):
+    inf = float('inf')
+    dj = [inf] * (n + 1)
+    dj[st] = 0
+    for i in range(N):
+        updated = False
+        for link in links:
+            fn, tn, lc = link
+            lc *= -1
+            if dj[fn] + lc < dj[tn]:
+                dj[tn] = dj[fn] + lc
+                updated = True
+        if not updated: break
+    else:
+        pn = dj[-1]
+        for i in range(N):
+            updated = False
+            for link in links:
+                fn, tn, lc = link
+                lc *= -1
+                if dj[fn] + lc < dj[tn]:
+                    dj[tn] = dj[fn] + lc
+                    updated = True
+            if not updated: break
+        return inf if pn != dj[-1] else -dj[-1]
+    return -dj[-1]",s632703947,0,p03700,1,AI-generated,0.5833,False
+22,20,328,1,1,0,3,0,29,1.5862068965517242,8,28,0.5945121951219512,gen,31,"def gen(n):
+    x = n
+    d = 2
+    cnt = 0
+    while x % d == 0:
+        x //= d
+        cnt += 1
+    yield cnt
+
+    d = 3
+    ma = d * d
+    while ma <= n:
+        cnt = 0
+        while x % d == 0:
+            x //= d
+            cnt += 1
+        yield cnt
+        ma += d * 4 + 4
+        d += 2
+
+    if x > 1:
+        yield 1",s242343005,0,p03253,1,AI-generated,0.6465,False
+11,8,227,1,0,1,0,0,24,2.833333333333333,3,40,0.3259911894273127,main,55,"def main():
+    MOD = 10 ** 9 + 7
+
+    N, M = map(int, input().split())
+
+    cal = Calc(max_value=N + 30, mod=MOD)
+
+    ans = 1
+    for cnt in gen(M):
+        ans = (ans * cal.combination(N + cnt - 1, cnt)) % MOD
+    print(ans)",s242343005,0,p03253,0,Human-written,0.4731,True
+9,7,123,1,0,1,0,0,12,2.25,4,12,0.5040650406504065,main,4,"def main(s, c):
+    ret = 0
+
+    for i in range(s):
+        ret += 1
+        c   -= 2
+    ret += c // 4
+    
+    return ret",s025277260,0,p03797,0,Human-written,0.3873,True
+9,9,153,1,2,0,0,0,14,2.642857142857143,8,25,0.3006535947712418,powmod,8,"def powmod(a,p):
+  if p==0:
+    return 1
+  else:
+    pow2=powmod(a,p//2)
+    if p%2==0:
+      return (pow2**2)%MOD
+    else:
+      return (a*pow2**2)%MOD",s073557795,0,p02685,0,Human-written,0.291,True
+2,2,39,1,0,0,0,0,5,3.4,2,7,0.1282051282051282,invmod,17,"def invmod(a):
+  return powmod(a,MOD-2)",s073557795,0,p02685,0,Human-written,0.1022,True
+41,36,1077,3,8,4,0,3,84,3.1904761904761907,41,118,0.44661095636026,omit,4,"def omit(n, links, parents):
+    def remove_child(v):
+        for u in parents[v]:
+            if u == v:
+                continue
+            links[u].remove(v)
+            ps = links[u]
+            if not ps or (len(ps) == 1 and list(ps)[0] == u):
+                drop[u] = True
+                remove_child(u)
+
+    def remove_parent(v):
+        for u in links[v]:
+            if u == v:
+                continue
+            parents[u].remove(v)
+            ps = parents[u]
+            if not ps or (len(ps) == 1 and list(ps)[0] == u):
+                drop[u] = True
+                remove_parent(u)
+
+    drop = [False] * n
+    for v, s in enumerate(links):
+        if v == n - 1:
+            continue
+        if not s or (len(s) == 1 and list(s)[0] == v):
+            drop[v] = True
+            remove_child(v)
+
+    for v, s in enumerate(parents):
+        if v == 0:
+            continue
+        if not s or (len(s) == 1 and list(s)[0] == v):
+            drop[v] = True
+            remove_parent(v)
+
+    # print(drop)
+    # print(links)
+    # print(parents)
+
+    return drop",s009221704,0,p02949,0,Human-written,0.3378,True
+6,6,163,1,1,1,0,0,23,2.1739130434782608,5,34,0.3680981595092024,dfs,3,"def dfs(s, mx, N):
+    if len(s) == N:
+        print(s)
+    else:
+        for i in range(97, ord(mx) + 1):
+            dfs(s + chr(i), chr(max(i + 1, ord(mx))), N)",s142588648,0,p02744,0,Human-written,0.4738,True
+1,1,28,1,0,0,0,0,3,3.333333333333333,2,7,0.0714285714285714,ii,1,def ii():return int(input()),s138405686,0,p03665,0,Human-written,0.0344,True
+1,1,41,1,0,0,0,0,4,3.5,2,11,0.048780487804878,iim,2,"def iim():return map(int,input().split())",s138405686,0,p03665,0,Human-written,0.063,True
+1,1,47,1,0,0,0,0,5,3.6,2,13,0.0425531914893617,iil,3,"def iil():return list(map(int,input().split()))",s138405686,0,p03665,0,Human-written,0.0469,True
+5,5,78,1,1,0,0,0,7,2.571428571428572,3,15,0.282051282051282,main,1,"def main(a,b):
+  if (a*b) % 2 == 0:
+    print('Even')
+  else:
+    print('Odd')",s088498795,0,p03455,0,Human-written,0.2835,True
+13,12,242,1,2,0,1,0,20,1.75,5,41,0.4876033057851239,basen,2,"def basen(n):
+    a = []
+    while n!= 0:
+        r = n % 2
+        if (r < 0):
+            r += 2
+
+        n = (n - r)//(-2)
+        a.append(r)
+        if(a == "" ""):
+            a.append(0)
+        reversed(a)
+    return """".join(map(str,a))",s955580839,0,p03286,1,AI-generated,0.5636,False
+8,8,108,1,1,0,0,0,15,1.1333333333333333,4,17,0.4537037037037037,cul,3,"def cul(s,c):
+  if s >= c // 2:
+    x = s
+    c = c - s * 2, 0
+    x += c//4
+  else:
+    x = c//2
+  return x",s422337894,0,p03797,0,Human-written,0.4738,True
+40,36,867,1,7,4,1,0,84,3.369047619047619,30,154,0.3125720876585928,main,3,"def main():
+  n, m, p = map(int, input().split())
+  edges = []
+  for _ in range(m):
+    a, b, c = map(int, input().split())
+    edges.append((a-1, b-1, p-c))  # 辺の重みの正負反転（最長路→最短路にしたいので）
+
+  dist = [INF for _ in range(n)]
+  frome = [-1 for _ in range(n)]
+  dist[0] = 0
+  for _ in range(n):
+    for edge in edges:
+      if dist[edge[0]] == INF:
+        continue
+      if dist[edge[1]] > dist[edge[0]] + edge[2]:
+        dist[edge[1]] = dist[edge[0]] + edge[2]
+        frome[edge[1]] = edge[0]
+
+  fromd = {}
+  f = n-1
+  while frome[f] != -1:
+    if f in fromd:
+      break
+    fromd[f] = frome[f]
+    f = frome[f]
+
+  is_loop = False
+  for edge in edges:
+    if dist[edge[1]] > dist[edge[0]] + edge[2]:
+      if edge[0] in fromd:
+        is_loop = True
+        break
+
+  if is_loop:
+    print(-1)
+  else:
+    if dist[-1] > 0:
+      print(0)
+    else:
+      print(-dist[-1])",s966173643,0,p02949,0,Human-written,0.2181,True
+2,2,68,1,0,0,0,0,11,1.9090909090909087,3,15,0.2205882352941176,is_ok,8,"def is_ok(t):
+    return all(map(lambda x: max(0, x - B*t) <= t, l))",s056775820,0,p03700,0,Human-written,0.228,True
+23,20,554,1,1,0,1,0,65,2.507692307692308,4,107,0.3231046931407942,main,5,"def main():
+    N,M = map(int,input().split())
+    a = np.array(input().split(),np.int64)
+    a = np.sort(a)
+    cum = np.zeros(N+1,dtype=int)
+    cum[1:] = np.cumsum(a)
+    
+    l,r = -1,10**5+5
+    while r-l > 1:
+        mid = (l+r)//2
+        ab_mid = np.sum(N-np.searchsorted(a,mid-a))
+        if ab_mid >= M:
+            l = mid
+        else:
+            r = mid
+
+    pos_rev = np.searchsorted(a,r-a)
+    count = np.sum(N-pos_rev)
+    ans = np.sum(cum[-1]-cum[pos_rev])
+    ans += np.sum(a*(N-pos_rev))
+    ans += (M-count)*l
+        
+    print(ans)",s745727053,0,p02821,0,Human-written,0.126,True
+2,2,63,1,0,0,0,0,9,3.555555555555556,2,11,0.1746031746031746,nPr,12,"def nPr(n, r):
+  return  modfact_t[n] * modfactinv_t[n-r] % MOD",s054380469,0,p02685,0,Human-written,0.267,True
+2,2,81,1,0,0,0,0,11,4.090909090909091,2,14,0.1604938271604938,nCr,15,"def nCr(n, r):
+  return  modfact_t[n] * modfactinv_t[n-r] * modfactinv_t[r] % MOD",s054380469,0,p02685,0,Human-written,0.3302,True
+2,2,37,1,0,0,0,0,7,1.5714285714285714,2,9,0.1891891891891892,nHr,18,"def nHr(n, r):
+  return  nCr(n+r-1,r)",s054380469,0,p02685,0,Human-written,0.1204,True
+9,9,172,1,0,0,0,0,18,1.5555555555555556,2,29,0.3837209302325581,C,10,"def C(X):
+    """"""
+    x回爆発して、全部消滅させれるとTrue
+    """"""
+    HP = np.copy(H)
+    HP -= B * X
+    HP[HP <= 0] = 0
+    cnt = ((HP + A - B - 1) // (A - B)).sum()
+    return cnt <= X",s126996711,0,p03700,0,Human-written,0.095,True
+11,10,174,1,1,0,1,0,20,1.7,5,26,0.4942528735632184,Binary_Search,1,"def Binary_Search(A,x):
+    L=0
+    R=len(A)
+    while R-L>1:
+        C=(R+L-1)//2
+        
+        if A[C]<=x:
+            L=C+1
+        else:
+            R=C+1
+    return L",s399128605,0,p03559,0,Human-written,0.2672,True
+13,13,290,1,1,0,1,0,18,4.111111111111111,5,39,0.4068965517241379,get_ans,3,"def get_ans():
+    n = int(input().rstrip())
+    dv = 1
+    bit_list = []
+    while n != 0:
+        tmp = n % (dv*2)
+        if tmp == 0:
+            bit_list.append(""0"")
+        else:
+            bit_list.append(""1"")
+        n -= tmp
+        dv *= -2
+    return """".join(reversed(bit_list))",s968850653,0,p03286,0,Human-written,0.4877,True
+6,6,116,1,1,1,0,0,15,2.4,5,18,0.3793103448275862,dfs_a,14,"def dfs_a(i, c):
+    if amemo[i] != inf:
+        return
+    amemo[i] = c
+    for j in tree[i]:
+        dfs_a(j, c+1)",s911924021,0,p02834,1,AI-generated,0.5223,False
+6,6,116,1,1,1,0,0,15,2.4,5,18,0.3793103448275862,dfs_t,20,"def dfs_t(i, c):
+    if tmemo[i] != inf:
+        return
+    tmemo[i] = c
+    for j in tree[i]:
+        dfs_t(j, c+1)",s911924021,0,p02834,1,AI-generated,0.5216,False
+2,2,104,1,0,0,0,0,10,3.5,2,18,0.1346153846153846,combination_count,12,"def combination_count(n, r):
+    return math.factorial(n) // (math.factorial(n - r) * math.factorial(r))",s132061837,0,p03409,1,AI-generated,0.5743,False
+2,2,83,1,0,0,0,0,8,3.875,2,12,0.144578313253012,permutations_count,15,"def permutations_count(n, r):
+    return math.factorial(n) // math.factorial(n - r)",s132061837,0,p03409,1,AI-generated,0.5258,False
+25,24,593,1,2,1,1,0,57,3.280701754385965,15,84,0.327150084317032,main,1,"def main():  
+  import sys
+  input = sys.stdin.readline
+  n, d, a = [int(i) for i in input().split()]
+  chk = []
+  for i in range(n):
+    x, h = [int(i) for i in input().split()]
+    chk.append((x, 0, h))
+
+  from heapq import heapify, heappop, heappush
+  heapify(chk)
+  atk_cnt = 0; ans = 0
+  while chk:
+    x, t, h = heappop(chk)
+    if t == 0:
+      if atk_cnt * a >= h:
+          continue
+      remain = h - atk_cnt * a
+      new_atk = (remain - 1) // a + 1
+      heappush(chk, (x + 2 * d, 1, new_atk))
+      ans += new_atk
+      atk_cnt += new_atk
+    else:
+      atk_cnt -= h
+  print(ans)",s356071387,0,p02788,0,Human-written,0.4413,True
+25,24,576,1,4,2,0,3,52,2.4423076923076925,16,67,0.4618055555555556,dfs,7,"def dfs(s, time, table):
+    tab = copy.deepcopy(table)
+    l = len(tab)
+    mi = ord(s[0])
+    for i in range(time):
+        if mi < ord(s[i]):
+            mi = ord(s[i])
+            if s[i] in tab:
+                 pass
+            else:
+                tab.append(s[i])
+    mi += 1
+    
+    if time == n:
+        #print(tab)
+        if s in res:
+            pass
+        else:
+            #res.append(s)
+            print(s)
+    else:
+        #dfs(s+chr(mi), time+1, tab)
+        for i in range(l):
+            dfs(s+tab[i], time+1, tab)
+        dfs(s+chr(mi), time+1, tab)",s695827089,0,p02744,0,Human-written,0.4173,True
+7,7,123,1,0,0,1,0,10,2.2,3,18,0.4634146341463415,solve,2,"def solve(N):
+    ans = ''
+    while N != 0:
+        ans += str(N & 1)
+        N >>= 1
+        N *= -1
+    return ans[::-1]",s879057156,0,p03286,0,Human-written,0.373,True
+5,5,60,1,0,0,0,0,3,3.6666666666666665,2,7,0.3666666666666666,inp,13,"def inp():
+    '''
+    一つの整数
+    '''
+    return int(input())",s294229494,0,p02685,0,Human-written,0.0216,True
+5,5,83,1,0,0,0,0,5,3.8,2,13,0.2771084337349397,inpl,20,"def inpl():
+    '''
+    一行に複数の整数
+    '''
+    return list(map(int, input().split()))",s294229494,0,p02685,0,Human-written,0.0285,True
+12,10,205,1,1,0,0,0,28,2.607142857142857,2,35,0.4439024390243902,I_dont_know_what_to_do,2,"def I_dont_know_what_to_do():
+    a = long(input())
+    b = long(input())
+    c = int(input())
+
+    if a < b:
+        n = a
+        a = b
+        b = n
+
+    s = (a - b + 2 - a % c - b % c) / c
+    print(s)",s113151542,0,p03861,1,AI-generated,0.5223,False
+26,22,618,1,4,4,0,0,65,1.7846153846153847,16,123,0.4207119741100323,main,1,"def main():
+    n, *a = map(int, open(0).read().split())
+    p, q = min(a), max(a)
+
+    if p == q:
+        print(0)
+        exit()
+
+    x = []
+    f, g = a.index(p) + 1, a.index(q) + 1
+    if abs(p) > abs(q):
+        for i in range(n):
+            if a[i] > 0:
+                x.append((f, i + 1))
+        for i in range(n - 1):
+            x.append((n - i, n - i - 1))
+
+    else:
+        for i in range(n):
+            if a[i] < 0:
+                x.append((g, i + 1))
+        for i in range(n - 1):
+            x.append((i + 1, i + 2))
+
+    print(len(x))
+    print('\n'.join(['{} {}'.format(i[0], i[1]) for i in x]))",s272591344,0,p03496,0,Human-written,0.3501,True
+12,12,286,1,3,1,0,0,21,4.428571428571429,9,28,0.4160839160839161,solve,1,"def solve():
+    s = input()
+    C_index, F_index = 0, 0
+    for i, c in enumerate(s):
+        if c == ""C"" and C_index == 0:
+            C_index = i
+        if c == ""F"":
+            F_index = i
+    if C_index < F_index and C_index > 0:
+        print(""Yes"")
+    else:
+        print(""No"")",s266804425,0,p03957,0,Human-written,0.5052,True
+26,23,689,1,3,2,0,1,63,3.4285714285714284,15,87,0.4238026124818577,solve,3,"def solve():
+    input = sys.stdin.readline
+    N = int(input())
+    A = [int(a) for a in input().split()]
+    used = [False] * N
+
+    first = 0
+    back = N - 1
+    ans = 0
+    for _ in range(N):
+        maxValue = -1
+        toMove = -1
+        for i in range(N):
+            if not used[i]:
+                if maxValue < A[i] * max(abs(i - first), abs(i - back)):
+                    maxValue = A[i] * max(abs(i - first), abs(i - back))
+                    toMove = i
+        ans += maxValue
+        used[toMove] = True            
+        if abs(toMove - first) >= abs(toMove - back): first += 1
+        else: back -= 1
+        
+        #print(toMove, ans)
+    print(ans)
+
+    return 0",s928455776,0,p02709,0,Human-written,0.4283,True

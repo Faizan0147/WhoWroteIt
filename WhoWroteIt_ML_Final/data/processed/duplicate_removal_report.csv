@@ -1,0 +1,530 @@
+function_code,occurrences,labels,problem_ids
+def DD(arg): return defaultdict(arg),5,0,5
+def E(): exit(),5,0,5
+"def F():
+    return",2,0,2
+def FR(n): return [IF() for _ in range(n)],3,0,3
+def I(): return int(_S()),2,0,2
+def I(): return int(input().strip()),5,0,5
+def IF(): return float(stdin.readline()),2,0,2
+def II(): return int(stdin.readline()),2,0,2
+"def IL(): return list(map(int,input().split()))",6,0,6
+"def ILL(n): return [list(map(int, input().split())) for _ in range(n)]",5,0,5
+def ILs(n): return list(int(input()) for _ in range(n)),5,0,5
+"def IR(n):
+    l = [None for i in range(n)]
+    for i in range(n):l[i] = I()
+    return l",3,0,3
+def IR(n): return [II() for _ in range(n)],3,0,3
+"def In(x,a): #aがリスト(sorted)
+    k = bs.bisect_left(a,x)
+    if k != len(a) and a[k] ==  x:
+        return True
+    else:
+        return False",2,0,2
+"def LF(): return list(map(float, stdin.readline().split()))",2,0,2
+def LFR(n): return [LI() for _ in range(n)],3,0,3
+"def LI(): return list(map(int, stdin.readline().split()))",2,0,2
+"def LI(): return list(map(int,LS()))",2,0,2
+def LI2(): return [int(input()) for i in range(n)],2,0,2
+"def LIR(n):
+    l = [None for i in range(n)]
+    for i in range(n):l[i] = LI()
+    return l",3,0,3
+"def LIR(n):
+    return [LI() for i in range(n)]",3,0,3
+def LIR(n): return [LI() for _ in range(n)],4,0,4
+def LIR_(n): return [LI_() for _ in range(n)],3,0,3
+"def LI_(): return list(map(lambda x: int(x)-1, stdin.readline().split()))",2,0,2
+def LS(): return input().split(),2,0,2
+def LS(): return list(_S().split()),2,0,2
+"def LS(): return list(map(list, stdin.readline().split()))",2,0,2
+def LS():return [list(x) for x in sys.stdin.readline().split()],3,0,3
+"def LS():return list(map(list, sys.stdin.readline().split()))",3,0,3
+"def LSR(n):
+    l = [None for i in range(n)]
+    for i in range(n):l[i] = SR()
+    return l",3,0,3
+"def LSR(n):
+    return [LS() for i in range(n)]",3,0,3
+def LSR(n): return [LS() for _ in range(n)],4,0,4
+"def Line(N,num):
+    if N<=0:
+        return [[]]*num
+    elif num==1:
+        return [I() for _ in range(N)]
+    else:
+        read_all = [tuple(II()) for _ in range(N)]
+        return map(list, zip(*read_all))",3,0,3
+def MXI(): return [[LI()]for i in range(n)],2,0,2
+"def N(): print(""No""); return",5,0,5
+"def NE(): print(""No""); exit()",5,0,5
+def P(arg): print(arg); return,5,0,5
+def PE(arg): print(arg); exit(),5,0,5
+def S(): return input().strip(),5,0,5
+def S(): return list(stdin.readline().rstrip()),2,0,2
+def S(): return list(sys.stdin.readline())[:-1],4,0,4
+"def SL(): return list(map(str,input().split()))",5,0,5
+"def SLL(n): return [list(map(str, input().split())) for _ in range(n)]",5,0,5
+def SLs(n): return list(input().strip() for _ in range(n)),5,0,5
+"def SR(n):
+    l = [None for i in range(n)]
+    for i in range(n):l[i] = S()
+    return l",3,0,3
+"def SR(n):
+    return [S() for i in range(n)]",3,0,3
+def SR(n): return [S() for _ in range(n)],4,0,4
+"def TI(): return tuple(map(int, input().split()))",2,0,2
+"def Y(): print(""Yes""); return",5,0,5
+"def YE(): print(""Yes""); exit()",5,0,5
+def ZIP(n): return zip(*(MAP() for _ in range(n))),4,0,4
+def _S(): return sys.stdin.readline().rstrip(),2,0,2
+"def base_10_to_n(X, n):
+  if X//n:
+    return base_10_to_n(X//n, n)+[X%n]
+  return [X%n]",3,0,3
+"def base_10_to_n(X, n):
+  if X//n: return base_10_to_n(X//n, n)+[X%n]
+  return [X%n]",2,0,2
+"def base_10_to_n_without_0(X, n):
+  X -= 1
+  if X//n: return base_10_to_n_without_0(X//n, n)+[X%n]
+  return [X%n]",2,0,2
+"def base_n_to_10(X, n):
+  return sum(int(str(X)[-i-1])*n**i for i in range(len(str(X))))",5,0,5
+"def cmb(n, r, mod):
+    if ( r<0 or r>n ):
+        return 0
+    r = min(r, n-r)
+    return g1[n] * g2[r] * g2[n-r] % mod",2,0,2
+"def conbination(n, r, mod, test=False):
+    if n <= 0:
+        return 0
+    if r == 0:
+        return 1
+    if r < 0:
+        return 0
+    if r == 1:
+        return n
+    ret = 1
+    for i in range(n - r + 1, n + 1):
+        ret *= i
+        ret = ret % mod
+
+    bunbo = 1
+    for i in range(1, r + 1):
+        bunbo *= i
+        bunbo = bunbo % mod
+
+    ret = (ret * inv(bunbo, mod)) % mod
+    if test:
+        # print(f""{n}C{r} = {ret}"")
+        pass
+    return ret",2,0,2
+"def count_bit(n):
+  count = 0
+  while n:
+    n &= n -1
+    count += 1
+  return count",3,0,3
+"def count_bit(n):
+  count = 0
+  while n:
+    n &= n-1
+    count += 1
+  return count",2,0,2
+"def debug(*args):
+    if debugmode:
+        print(*args)",2,0,2
+"def debug(x, table):
+    for name, val in table.items():
+        if x is val:
+            print('DEBUG:{} -> {}'.format(name, val), file=sys.stderr)
+            return None",2,0,2
+"def error_print(*args):
+    print(*args, file=sys.stderr)",3,0,3
+"def factorial(i):
+    if i == 1:
+        return 1
+    else:
+        return i*factorial(i-1)",2,0,2
+"def factorization(n):
+  arr = []
+  temp = n
+  for i in range(2, int(-(-n**0.5//1))+1):
+    if temp%i==0:
+      cnt=0
+      while temp%i==0: 
+        cnt+=1 
+        temp //= i
+      arr.append([i, cnt])
+  if temp!=1:
+    arr.append([temp, 1])
+  if arr==[]:
+    arr.append([n, 1])
+  return arr",3,0,3
+"def factorization(n):
+  arr = []
+  temp = n
+  for i in range(2, int(-(-n**0.5//1))+1):
+    if temp%i==0:
+      cnt=0
+      while temp%i==0: 
+        cnt+=1 
+        temp //= i
+      arr.append([i, cnt])
+  if temp!=1: arr.append([temp, 1])
+  if arr==[]: arr.append([n, 1])
+  return arr",2,0,2
+"def gcd(a, b):
+    while b: a, b = b, a % b
+    return a",2,0,2
+"def gcd_list(numbers):
+    return reduce(fractions.gcd, numbers)",2,0,2
+"def getArray(intn):
+    return [int(input()) for i in range(intn)]",2,0,2
+"def getList():
+    return list(map(int, input().split()))",2,0,2
+"def getN():
+    return int(input())",2,0,2
+"def getNM():
+    return map(int, input().split())",2,0,2
+"def get_nums_l():
+    return [ int(s) for s in input().split("" "")]",2,0,2
+"def get_nums_n(n):
+    return [ int(input()) for _ in range(n)]",2,0,2
+"def getlist():
+	return list(map(int, input().split()))",3,0,3
+"def gyaku_kaijo(n):
+  if(len(gyaku_kaijo_memo) > n):
+    return gyaku_kaijo_memo[n]
+  if(len(gyaku_kaijo_memo) == 0):
+    gyaku_kaijo_memo.append(1)
+  while(len(gyaku_kaijo_memo) <= n):
+    gyaku_kaijo_memo.append(gyaku_kaijo_memo[-1] * pow(len(gyaku_kaijo_memo),MOD-2,MOD) % MOD)
+  return gyaku_kaijo_memo[n]",3,0,3
+"def gyaku_kaijo(n):
+  if(len(gyaku_kaijo_memo) > n): return gyaku_kaijo_memo[n]
+  if(len(gyaku_kaijo_memo) == 0): gyaku_kaijo_memo.append(1)
+  while(len(gyaku_kaijo_memo) <= n): gyaku_kaijo_memo.append(gyaku_kaijo_memo[-1] * pow(len(gyaku_kaijo_memo),MOD-2,MOD) % MOD)
+  return gyaku_kaijo_memo[n]",2,0,2
+"def iip(listed):
+    ret = [int(i) for i in input().split()]
+    if len(ret) == 1 and not listed:
+        return ret[0]
+    return ret",2,0,2
+"def inl():
+    return list(map(int, input().split()))",2,0,2
+"def inlf():
+    return list(map(float, input().split()))",2,0,2
+"def inls():
+    return input().split()",2,0,2
+"def inp():
+    return int(input())",3,0,3
+def inp(): return int(sys.stdin.readline()),2,0,2
+"def inpf():
+    return float(input())",2,0,2
+"def inpl(): return list(map(int, input().split()))",3,0,3
+"def inpl(): return list(map(int, sys.stdin.readline().split()))",3,0,3
+"def inps():
+    return input()",2,0,2
+"def input_clipboard():
+	import clipboard
+	input_text=clipboard.get()
+	input_l=input_text.splitlines()
+	for l in input_l:
+		yield l",2,0,2
+"def int_log(n, a):
+  count = 0
+  while n>=a:
+    n //= a
+    count += 1
+  return count",5,0,5
+"def inv(n): return pow(n, MOD-2, MOD)",5,0,5
+"def inv(n, mod):
+    return power(n, mod - 2)",2,0,2
+"def isPrime(num):
+    if num < 2:
+        return False
+    else:
+        rootNum = math.floor(math.sqrt(num))
+        for i in range(2,rootNum+1):
+            if num % i == 0:
+                return False
+    return True",2,1,1
+"def kaijo(n):
+  if(len(kaijo_memo) > n):
+    return kaijo_memo[n]
+  if(len(kaijo_memo) == 0):
+    kaijo_memo.append(1)
+  while(len(kaijo_memo) <= n):
+    kaijo_memo.append(kaijo_memo[-1] * len(kaijo_memo) % MOD)
+  return kaijo_memo[n]",3,0,3
+"def kaijo(n):
+  if(len(kaijo_memo) > n): return kaijo_memo[n]
+  if(len(kaijo_memo) == 0): kaijo_memo.append(1)
+  while(len(kaijo_memo) <= n): kaijo_memo.append(kaijo_memo[-1] * len(kaijo_memo) % MOD)
+  return kaijo_memo[n]",2,0,2
+"def koenai_saidai_x_index(sorted_list, n):
+    l = 0
+    r = len(sorted_list)
+    if len(sorted_list) == 0:
+        return False
+    if sorted_list[0] > n:
+        return False
+
+    while r - l > 1:
+        x = (l + r) // 2
+        if sorted_list[x] == n:
+            return x
+        elif sorted_list[x] > n:
+            r = x
+        else:
+            l = x
+    return l",2,0,2
+"def lcm(a, b):
+    # 最小公倍数
+    g = gcd(a, b)
+    return a * b // g",2,0,2
+"def lcm(a, b):
+    return a * b // gcd (a, b)",5,0,5
+"def lcm_base(x, y):
+    return (x * y) // gcd(x, y)",2,0,2
+"def main():
+    input = sys.stdin.buffer.readline
+    N, M = map(int, input().split())
+    skip = None
+    if N % 2 == 0 and N % 4 != 0:
+        center = (N // 2) // 2 + 1
+        if M >= center:
+            skip = center
+    right = N + 1
+    left = 0
+    count = 0
+    while count < M:
+        left += 1
+        right -= 1
+        if skip == left:
+            continue
+        print(left, right)
+        count += 1",2,0,1
+"def main():
+    r = solve()
+    print(r)",2,0,2
+"def main():
+  t1, t2 = map(int, input().split())
+  a1, a2 = map(int, input().split())
+  b1, b2 = map(int, input().split())
+
+  sumA = t1 * a1 + t2 * a2
+  sumB = t1 * b1 + t2 * b2
+
+  if sumA == sumB:
+    return 'infinity'
+  if sumA < sumB:
+    sumA, sumB = sumB, sumA
+    a1, b1 = b1, a1
+    a2, b2 = b2, a2
+  # A の方が sum が大きいとする
+
+  halfA = t1 * a1
+  halfB = t1 * b1
+  if halfA > halfB:
+    return 0
+  div, mod = divmod((halfB - halfA) // (sumA - sumB))
+  if mod == 0:
+    return div * 2
+  return div * 2 + 1",2,1,1
+"def make_divisors(n):
+    divisors = []
+    for i in range(1, int(n**0.5)+1):
+        if n % i == 0:
+            divisors.append(i)
+            if i != n // i:
+                divisors.append(n//i)
+
+    divisors.sort()
+    return divisors",3,0,2
+"def make_divisors(n):
+  divisors = []
+  for i in range(1, int(n**0.5)+1):
+    if n % i == 0:
+      divisors.append(i)
+      if i != n // i: 
+        divisors.append(n//i)
+  return divisors",4,0,4
+"def make_primes(N):
+  max = int(math.sqrt(N))
+  seachList = [i for i in range(2,N+1)]
+  primeNum = []
+  while seachList[0] <= max:
+    primeNum.append(seachList[0])
+    tmp = seachList[0]
+    seachList = [i for i in seachList if i % tmp != 0]
+  primeNum.extend(seachList)
+  return primeNum",4,0,4
+"def meg(f, ok, ng):
+    while abs(ok-ng)>1:
+        mid = (ok+ng)//2
+        if f(mid):
+            ok=mid
+        else:
+            ng=mid
+    return ok",2,0,2
+def mi(n): return [wi() for _ in range(n)],2,0,2
+def mip(n): return [wip() for _ in range(n)],2,0,2
+def ms(n): return [ws() for _ in range(n)],2,0,2
+"def mt(f):
+    import time
+
+    def wrap(*args, **kwargs):
+        s = time.time()
+        ret = f(*args, **kwargs)
+        e = time.time()
+
+        error_print(e - s, 'sec')
+        return ret
+
+    return wrap",3,0,3
+"def nCr(n,r):
+  if n == r: return 1
+  if n < r or r < 0: return 0
+  ret = 1
+  ret = ret * kaijo(n) % MOD
+  ret = ret * gyaku_kaijo(r) % MOD
+  ret = ret * gyaku_kaijo(n-r) % MOD
+  return ret",2,0,2
+"def nCr(n,r):
+  if(n == r):
+    return 1
+  if(n < r or r < 0):
+    return 0
+  ret = 1
+  ret = ret * kaijo(n) % MOD
+  ret = ret * gyaku_kaijo(r) % MOD
+  ret = ret * gyaku_kaijo(n-r) % MOD
+  return ret",3,0,3
+"def pf(s): return print(s, flush=True)",2,0,2
+"def pin(type=int):
+    return map(type,input().split())",2,0,2
+"def readInts():
+  return list(map(int,input().split()))",2,0,2
+"def read_a_int():
+    return int(read())",2,0,2
+"def read_float():
+    return float(input())",2,0,2
+"def read_float_n():
+    return list(map(float, input().split()))",2,0,2
+"def read_int():
+    return int(input())",2,0,2
+"def read_int():
+    return int(input().strip())",2,0,2
+"def read_int_n():
+    return list(map(int, input().split()))",2,0,2
+"def read_ints():
+    return list(map(int, input().strip().split(' ')))",2,0,2
+"def read_ints():
+    return list(map(int, read().split()))",3,0,3
+"def read_matrix(H):
+    '''
+    H is number of rows
+    '''
+    ret = []
+    for _ in range(H):
+        ret.append(list(map(int, read().split())))
+    return ret",2,0,2
+"def read_str():
+    return input().strip()",2,0,2
+"def read_str_n():
+    return list(map(str, input().split()))",2,0,2
+"def read_tuple(H):
+    '''
+    H is number of rows
+    '''
+    ret = []
+    for _ in range(H):
+        ret.append(tuple(map(int, read().split())))
+    return ret",2,0,2
+"def s(x): #圧縮
+    a = []
+    aa = x[0]
+    su = 1
+    for i in range(len(x)-1):
+        if aa != x[i+1]:
+            a.append([aa,su])
+            aa = x[i+1]
+            su = 1
+        else:
+            su += 1
+    a.append([aa,su])
+    return a",3,0,3
+"def searchsorted(sorted_list, n, side):
+    if side not in [""right"", ""left""]:
+        raise Exception(""sideはrightかleftで指定してください"")
+
+    l = 0
+    r = len(sorted_list)
+
+    if n > sorted_list[-1]:
+        # print(sorted_list)
+        return len(sorted_list)
+    if n < sorted_list[0]:
+        return 0
+
+    while r - l > 1:
+        x = (l + r) // 2
+        if sorted_list[x] > n:
+            r = x
+        elif sorted_list[x] < n:
+            l = x
+        else:
+            if side == ""left"":
+                r = x
+            elif side == ""right"":
+                l = x
+
+    if side == ""left"":
+        if sorted_list[l] == n:
+            return r - 1
+        else:
+            return r
+
+    if side == ""right"":
+        if sorted_list[l] == n:
+            return l + 1
+        else:
+            return l",2,0,2
+"def sieve_of_eratosthenes(n):
+    if not isinstance(n,int):
+        raise TypeError(""n is not int"")
+    if n<2:
+        raise ValueError(""n is not effective"")
+    prime = [1]*(n+1)
+    for i in range(2,int(math.sqrt(n))+1):
+        if prime[i] == 1:
+            for j in range(2*i,n+1):
+                if j%i == 0:
+                    prime[j] = 0
+    res = []
+    for i in range(2,n+1):
+        if prime[i] == 1:
+            res.append(i)
+    return res",2,0,2
+"def soinsuu_bunkai(n):
+    ret = []
+    for i in range(2, int(n ** 0.5) + 1):
+        while n % i == 0:
+            n //= i
+            ret.append(i)
+        if i > n:
+            break
+    if n != 1:
+        ret.append(n)
+    return ret",2,0,2
+"def split_print_enter(s):
+    print(""\n"".join([str(i) for i in s]))",2,0,2
+"def split_print_space(s):
+    print("" "".join([str(i) for i in s]))",2,0,2
+"def wi(): return list(map(int, sys.stdin.readline().split()))",2,0,2
+def wip(): return [int(x) - 1 for x in sys.stdin.readline().split()],2,0,2
+def ws(): return sys.stdin.readline().split(),2,0,2
