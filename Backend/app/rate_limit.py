@@ -6,6 +6,10 @@ from threading import Lock
 
 from fastapi import HTTPException, Request
 
+from app.config import settings
+from app.core.errors import AppError
+from app.core.security import decode_access_token
+
 MAX_REQUESTS = 50
 WINDOW_SECONDS = 60
 
@@ -35,10 +39,16 @@ class RateLimiter:
 
 
 def client_key(request: Request) -> str:
-    """Identify the caller: the login token if present, otherwise the IP address.
-    Once auth (#24) is merged, replace the token hash with the user id."""
+    """Identify the caller: the user id from a valid login token, so logging in again does not reset the
+    limit. A token that does not verify falls back to its hash; no token at all falls back to the IP."""
     auth = request.headers.get("authorization")
     if auth:
+        scheme, _, token = auth.partition(" ")
+        if scheme.lower() == "bearer" and token:
+            try:
+                return f"user:{decode_access_token(token, settings.jwt_secret)}"
+            except AppError:
+                pass
         return "tok:" + hashlib.sha256(auth.encode()).hexdigest()[:16]
     host = request.client.host if request.client else "unknown"
     return "ip:" + host

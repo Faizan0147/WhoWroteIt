@@ -1,30 +1,12 @@
 """Register, login and /me through the real API against PostgreSQL. SR-01, SR-02, SR-04."""
-from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import Connection, text
-from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
-from app.database import get_db
-from app.main import app
-from app.rate_limit import rate_limit
 
 STUDENT = {"username": "CS-086", "email": "cs086@cloud.neduet.edu.pk", "password": "longenough1"}
-
-
-@pytest.fixture
-def client(conn: Connection) -> Iterator[TestClient]:
-    """API client whose database work happens inside the test's rolled-back transaction."""
-    def test_db() -> Iterator[Session]:
-        with Session(bind=conn, join_transaction_mode="create_savepoint") as session:
-            yield session
-
-    app.dependency_overrides[get_db] = test_db
-    app.dependency_overrides[rate_limit] = lambda: None  # the suite makes more than 50 calls a minute
-    yield TestClient(app)
-    app.dependency_overrides.clear()
 
 
 def make_user(conn: Connection, username: str, role: str, password: str = "longenough1",

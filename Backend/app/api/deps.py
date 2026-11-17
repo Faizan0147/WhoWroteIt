@@ -1,4 +1,4 @@
-"""Shared route dependencies: database session and the logged-in user."""
+"""Shared route dependencies: database session, the logged-in user and role checks (SR-04)."""
 from typing import Annotated
 
 from fastapi import Depends
@@ -10,6 +10,8 @@ from app.core.errors import AppError
 from app.core.security import decode_access_token, invalid_token
 from app.database import get_db
 from app.models import User
+from app.schemas.common import Role
+from app.services.access import forbidden
 
 # Token sent as `Authorization: Bearer <jwt>`
 bearer_scheme = HTTPBearer(auto_error=False, description="JWT from POST /api/v1/auth/login")
@@ -34,3 +36,18 @@ def get_current_user(
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
 requires_login = [Depends(get_current_user)]
+
+
+def require_role(*roles: Role):
+    """Dependency that lets only the given roles through; anyone else gets 403 `FORBIDDEN`."""
+    def check(user: CurrentUser) -> User:
+        if user.role not in roles:
+            raise forbidden()
+        return user
+    return check
+
+
+StudentUser = Annotated[User, Depends(require_role("Student"))]
+InstructorUser = Annotated[User, Depends(require_role("Instructor"))]
+# Instructors and admins: may read analysis results (SR-30); admins never act on them
+StaffUser = Annotated[User, Depends(require_role("Instructor", "Admin"))]

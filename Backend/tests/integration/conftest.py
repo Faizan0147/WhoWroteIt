@@ -8,7 +8,9 @@ from pathlib import Path
 
 import pytest
 from alembic.config import Config
+from fastapi.testclient import TestClient
 from sqlalchemy import Connection, Engine, create_engine, make_url, text
+from sqlalchemy.orm import Session
 
 from alembic import command
 
@@ -62,3 +64,20 @@ def conn(engine: Engine) -> Iterator[Connection]:
         trans = connection.begin()
         yield connection
         trans.rollback()
+
+
+@pytest.fixture
+def client(conn: Connection) -> Iterator[TestClient]:
+    """API client whose database work happens inside the test's rolled-back transaction."""
+    from app.database import get_db
+    from app.main import app
+    from app.rate_limit import rate_limit
+
+    def test_db() -> Iterator[Session]:
+        with Session(bind=conn, join_transaction_mode="create_savepoint") as session:
+            yield session
+
+    app.dependency_overrides[get_db] = test_db
+    app.dependency_overrides[rate_limit] = lambda: None  # suites make more than 50 calls a minute
+    yield TestClient(app)
+    app.dependency_overrides.clear()

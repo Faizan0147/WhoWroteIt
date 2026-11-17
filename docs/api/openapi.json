@@ -222,7 +222,7 @@
           "assignments"
         ],
         "summary": "Create Assignment",
-        "description": "Instructors only (SR-25). The caller becomes the owner.",
+        "description": "Instructors only (SR-25); 403 `FORBIDDEN` for other roles. The caller becomes the owner.",
         "operationId": "create_assignment_api_v1_assignments_post",
         "requestBody": {
           "content": {
@@ -289,6 +289,7 @@
           "assignments"
         ],
         "summary": "Get Assignment",
+        "description": "404 for an instructor asking for another instructor's assignment (SR-04).",
         "operationId": "get_assignment_api_v1_assignments__assignment_id__get",
         "security": [
           {
@@ -354,7 +355,7 @@
           "assignments"
         ],
         "summary": "Update Assignment",
-        "description": "Owner instructor only; 403 `NOT_YOUR_ASSIGNMENT` otherwise (SR-04).",
+        "description": "Owner instructor only (SR-25). 403 `FORBIDDEN` for other roles; 404 if it is not yours (SR-04).",
         "operationId": "update_assignment_api_v1_assignments__assignment_id__patch",
         "security": [
           {
@@ -442,7 +443,7 @@
           "submissions"
         ],
         "summary": "Upload Submission",
-        "description": "Students only; one `.py` file per upload (SR-06). Rejected, never analysed (SR-07), with codes\n`FILE_TOO_LARGE` (413), `NOT_PYTHON_FILE`, `EMPTY_FILE`, `NOT_UTF8`, `SYNTAX_ERROR` (400, message names\nthe line). Same file again for the same assignment: 409 `DUPLICATE_SUBMISSION` (SR-08).",
+        "description": "Students only (403 `FORBIDDEN` otherwise); one `.py` file per upload (SR-06). Rejected, never analysed\n(SR-07), with codes `FILE_TOO_LARGE` (413), `NOT_PYTHON_FILE`, `EMPTY_FILE`, `NOT_UTF8`, `SYNTAX_ERROR`\n(400, message names the line). Same file again for the same assignment: 409 `DUPLICATE_SUBMISSION` (SR-08).",
         "operationId": "upload_submission_api_v1_assignments__assignment_id__submissions_post",
         "security": [
           {
@@ -558,7 +559,7 @@
           "submissions"
         ],
         "summary": "Submission Queue",
-        "description": "Review queue sorted by risk (SR-20). Owner instructor or admin.",
+        "description": "Review queue sorted by risk (SR-20). Owner instructor or admin; 403 for students, 404 if not yours.",
         "operationId": "submission_queue_api_v1_assignments__assignment_id__submissions_get",
         "security": [
           {
@@ -702,7 +703,7 @@
           "submissions"
         ],
         "summary": "My Submissions",
-        "description": "Students: their own uploads with processing state only, never verdicts.",
+        "description": "Students only: their own uploads with processing state only, never verdicts.",
         "operationId": "my_submissions_api_v1_me_submissions_get",
         "responses": {
           "200": {
@@ -763,7 +764,7 @@
           "submissions"
         ],
         "summary": "Submission Status",
-        "description": "Poll after upload (NFR-01). The owner student, the assignment's instructor, or an admin.",
+        "description": "Poll after upload (NFR-01). The owner student, the assignment's instructor, or an admin;\n404 for anyone else (SR-04).",
         "operationId": "submission_status_api_v1_submissions__submission_id__status_get",
         "security": [
           {
@@ -801,16 +802,6 @@
               }
             },
             "description": "Unauthorized"
-          },
-          "403": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            },
-            "description": "Forbidden"
           },
           "404": {
             "content": {
@@ -919,7 +910,7 @@
           "results"
         ],
         "summary": "Function Detail",
-        "description": "Source snippet, the 12 feature values, verdict and plagiarism matches (SR-22).\nTop contributing features (explainability) are added by the ML owner.",
+        "description": "Source snippet, the 12 feature values, verdict and plagiarism matches (SR-22). Owner instructor or admin.\nTop contributing features (explainability) are added by the ML owner.",
         "operationId": "function_detail_api_v1_functions__function_id__get",
         "security": [
           {
@@ -997,7 +988,7 @@
           "review"
         ],
         "summary": "Override Verdict",
-        "description": "Owner instructor only (SR-23). 409 `NOT_PROCESSED` while still Pending.",
+        "description": "Owner instructor only (SR-23); admins get 403. 409 `NOT_PROCESSED` while still Pending.",
         "operationId": "override_verdict_api_v1_submissions__submission_id__override_post",
         "security": [
           {
@@ -1095,7 +1086,7 @@
           "review"
         ],
         "summary": "Escalate Submission",
-        "description": "Owner instructor only (SR-24). Sets `is_escalated`.",
+        "description": "Owner instructor only (SR-24); admins get 403. Sets `is_escalated`.",
         "operationId": "escalate_submission_api_v1_submissions__submission_id__escalate_post",
         "security": [
           {
@@ -1193,7 +1184,7 @@
           "review"
         ],
         "summary": "Review Actions",
-        "description": "Audit trail of overrides and escalations, oldest first (NFR-18).",
+        "description": "Audit trail of overrides and escalations, oldest first (NFR-18). Owner instructor or admin.",
         "operationId": "review_actions_api_v1_submissions__submission_id__review_actions_get",
         "security": [
           {
