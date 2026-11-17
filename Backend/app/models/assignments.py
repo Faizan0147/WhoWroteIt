@@ -1,0 +1,19 @@
+from datetime import datetime
+
+from sqlalchemy import CheckConstraint, ForeignKey, Identity, String, Text
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.database import Base
+
+
+class Assignment(Base):
+    __tablename__ = "assignments"
+
+    assignment_id: Mapped[int] = mapped_column(Identity(), primary_key=True)
+    # RESTRICT: an instructor with assignments cannot be deleted
+    instructor_id: Mapped[int] = mapped_column(ForeignKey("users.user_id", ondelete="RESTRICT"), index=True)
+    title: Mapped[str] = mapped_column(String(150))
+    description: Mapped[str | None] = mapped_column(Text)
+    due_date: Mapped[datetime | None]
+
+    __table_args__ = (CheckConstraint("btrim(title) <> ''", name="title_not_blank"),)

@@ -21,14 +21,19 @@ FastAPI + PostgreSQL (Neon) backend for the AI-vs-Human Code Authorship Detector
    pip install -r requirements.txt
 ```
 
-4.Never commit `.env`.
+4. Copy `.env.example` to `.env` and set your database URLs. Never commit `.env`.
 
-5. Run the server:
+5. Create the tables (run again whenever new migrations arrive):
+```
+   alembic upgrade head
+```
+
+6. Run the server:
 ```
    python -m uvicorn app.main:app --reload
 ```
 
-6. Check it works:
+7. Check it works:
    - http://127.0.0.1:8000/docs
    - http://127.0.0.1:8000/health should return `{"status":"ok","database":"connected"}`
 
@@ -37,6 +42,13 @@ FastAPI + PostgreSQL (Neon) backend for the AI-vs-Human Code Authorship Detector
 - Use Python 3.11 to 3.13 if possible.
 - Run all commands from the `Backend/` folder.
 - ML packages live in the root `ml-requirements.txt` and are only needed for the classifier tasks.
+
+## Database and tests
+
+- The schema is defined only by Alembic migrations in `alembic/versions/` (design: `docs/design/erd.dbml`).
+  Never edit a merged migration; add a new one. Keep one linear history (`alembic heads` shows one head).
+- `pytest` runs unit tests always. Integration tests run the migrations against `TEST_DATABASE_URL`
+  and are skipped when it is not set. That database is wiped on each run.
 
 ## API contract
 
@@ -56,9 +68,11 @@ Backend/
 │   ├── database.py   # database connection
 │   ├── api/v1/       # routers (thin: validate, call a service, return a schema)
 │   ├── core/         # error handling and shared helpers
+│   ├── models/       # SQLAlchemy models
 │   └── schemas/      # Pydantic request/response models
+├── alembic/          # database migrations
 ├── scripts/          # export_openapi.py
-├── tests/
+├── tests/            # unit tests; tests/integration/ needs PostgreSQL
 ├── requirements.txt
 ├── .env.example
 └── README.md
