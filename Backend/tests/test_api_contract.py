@@ -3,7 +3,7 @@ from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
 
 from app.api.deps import get_current_user
-from app.core.errors import AppError, register_error_handlers
+from app.core.errors import AppError, not_implemented, register_error_handlers
 from app.main import app
 from app.models import User
 from app.rate_limit import RateLimiter, make_rate_limit
@@ -60,12 +60,7 @@ def test_sr04_protected_route_without_token_returns_401():
 
 
 def test_unbuilt_endpoint_returns_501_in_standard_format():
-    app.dependency_overrides[get_current_user] = lambda: User(user_id=2, username="stu", role="Student",
-                                                               email="stu@neduet.edu.pk", is_active=True)
-    try:
-        r = TestClient(app).get("/api/v1/me/submissions")
-    finally:
-        app.dependency_overrides.pop(get_current_user, None)
+    r = TestClient(_mini_app()).get("/unbuilt")
     assert r.status_code == 501
     assert r.json() == {"error": {"code": "NOT_IMPLEMENTED", "message": "This endpoint is not implemented yet."}}
 
@@ -106,6 +101,10 @@ def _mini_app() -> FastAPI:
     @mini.get("/boom")
     def boom():
         raise RuntimeError("secret student code here")
+
+    @mini.get("/unbuilt")
+    def unbuilt():
+        not_implemented()
 
     @mini.get("/conflict")
     def conflict():

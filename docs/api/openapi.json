@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "WhoWroteIt API",
-    "description": "\nDecision support for detecting AI-generated Python code. The system never makes the final decision.\n\n* **Auth:** `POST /api/v1/auth/login` returns a JWT. Send it as `Authorization: Bearer <token>`.\n* **Errors:** every error body is `{\"error\": {\"code\": \"<MACHINE_CODE>\", \"message\": \"<text>\"}}`.\n* **Roles:** Students only upload and see processing state. Instructors see results of their own\n  assignments only (403 otherwise). Admins manage users, the classifier and thresholds.\n* **Rate limit:** 50 requests/min per user (429 `TOO_MANY_REQUESTS` with `Retry-After`).\n  Poll `/submissions/{id}/status` at most every 2 seconds.\n* Admin, analytics and classifier/config endpoints are added by their owners in the same format.\n",
+    "description": "\nDecision support for detecting AI-generated Python code. The system never makes the final decision.\n\n* **Auth:** `POST /api/v1/auth/login` returns a JWT. Send it as `Authorization: Bearer <token>`.\n* **Errors:** every error body is `{\"error\": {\"code\": \"<MACHINE_CODE>\", \"message\": \"<text>\"}}`.\n* **Roles:** Students only upload and see processing state. Instructors see results of their own\n  assignments only (404 for anyone else's). Admins read everything but never act on verdicts.\n  Admins also manage users, the classifier and thresholds.\n* **Rate limit:** 50 requests/min per user (429 `TOO_MANY_REQUESTS` with `Retry-After`).\n  Poll `/submissions/{id}/status` at most every 2 seconds.\n* Admin, analytics and classifier/config endpoints are added by their owners in the same format.\n",
     "version": "0.1.0"
   },
   "paths": {
@@ -542,7 +542,7 @@
           "submissions"
         ],
         "summary": "Upload Submission",
-        "description": "Students only (403 `FORBIDDEN` otherwise); one `.py` file per upload (SR-06). Rejected, never analysed\n(SR-07), with codes `FILE_TOO_LARGE` (413), `NOT_PYTHON_FILE`, `EMPTY_FILE`, `NOT_UTF8`, `SYNTAX_ERROR`\n(400, message names the line). Same file again for the same assignment: 409 `DUPLICATE_SUBMISSION` (SR-08).",
+        "description": "Students only (403 `FORBIDDEN` otherwise); one `.py` file per upload (SR-06). Rejected, never stored or\nanalysed (SR-07), with codes `FILE_TOO_LARGE` (413; limit set by an admin, at most 5 MB), `NOT_PYTHON_FILE`,\n`EMPTY_FILE`, `NOT_UTF8`, `SYNTAX_ERROR` (400, message names the line). The same file again for the same\nassignment: 409 `DUPLICATE_SUBMISSION` (SR-08). Accepted immediately (SR-09); analysis runs afterwards.\nUploads after the due date are accepted; the upload time is recorded.",
         "operationId": "upload_submission_api_v1_assignments__assignment_id__submissions_post",
         "security": [
           {
@@ -802,7 +802,7 @@
           "submissions"
         ],
         "summary": "My Submissions",
-        "description": "Students only: their own uploads with processing state only, never verdicts.",
+        "description": "Students only: their own uploads, newest first, with processing state only, never verdicts.",
         "operationId": "my_submissions_api_v1_me_submissions_get",
         "responses": {
           "200": {
@@ -863,7 +863,7 @@
           "submissions"
         ],
         "summary": "Submission Status",
-        "description": "Poll after upload (NFR-01). The owner student, the assignment's instructor, or an admin;\n404 for anyone else (SR-04).",
+        "description": "Poll after upload (NFR-01). The owner student, the assignment's instructor, or an admin;\n404 for anyone else (SR-04). Students see only `state`; `status` is null for them.",
         "operationId": "submission_status_api_v1_submissions__submission_id__status_get",
         "security": [
           {

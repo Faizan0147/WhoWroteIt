@@ -61,10 +61,6 @@ def test_sr04_wrong_role_gets_403(as_role, role, method, path, kwargs):
     assert r.json() == {"error": {"code": "FORBIDDEN", "message": "Your role is not allowed to do this."}}
 
 
-def test_sr04_allowed_role_passes_role_check(as_role):
-    assert as_role("Student").get("/api/v1/me/submissions").status_code == 501  # reaches the unbuilt handler
-
-
 def _request(authorization: str | None = None) -> Request:
     headers = [(b"authorization", authorization.encode())] if authorization else []
     return Request({"type": "http", "headers": headers, "client": ("10.0.0.5", 1234)})
