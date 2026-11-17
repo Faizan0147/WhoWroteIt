@@ -1,6 +1,6 @@
 """Ownership rules (SR-04) through the real API against PostgreSQL. Handlers that are not built yet
 answer 501, which here means "allowed through"; 403 is the wrong role and 404 is not yours (or missing).
-Assignment routes are built and answer 200."""
+Built routes (assignments, submission status) answer 200."""
 import pytest
 from sqlalchemy import Connection, text
 
@@ -56,7 +56,7 @@ CASES = [
     ("get", "/api/v1/assignments/{a1}/submissions", {}, {"inst1": PASSED, "inst2": 404, "admin": PASSED}),
     # a submission: its student, the assignment's instructor, admins
     ("get", "/api/v1/submissions/{s1}/status", {},
-     {"stu1": PASSED, "stu2": 404, "inst1": PASSED, "inst2": 404, "admin": PASSED}),
+     {"stu1": OK, "stu2": 404, "inst1": OK, "inst2": 404, "admin": OK}),
     ("get", "/api/v1/submissions/{s1}", {}, {"inst1": PASSED, "inst2": 404, "admin": PASSED, "stu1": 403}),
     ("get", "/api/v1/functions/{f1}", {}, {"inst1": PASSED, "inst2": 404, "admin": PASSED, "stu1": 403}),
     ("get", "/api/v1/submissions/{s1}/review-actions", {}, {"inst1": PASSED, "inst2": 404, "admin": PASSED}),

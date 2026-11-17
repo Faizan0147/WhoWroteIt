@@ -14,12 +14,13 @@ EXPECTED_PASSES = 16  # 14 rejected statements + cascade check + seed config che
 def test_design_smoke_test_passes_on_migrated_schema(engine: Engine):
     notices: list[str] = []
     raw = engine.raw_connection()
+    pg = raw.driver_connection
     try:
-        pg = raw.driver_connection
         pg.autocommit = True  # the script runs its own BEGIN ... ROLLBACK
         pg.add_notice_handler(lambda d: notices.append(d.message_primary or ""))
         pg.execute(SMOKE_SQL.read_text(encoding="utf-8"))
     finally:
+        pg.autocommit = False  # the connection goes back to the pool; later tests need transactions
         raw.close()
 
     passes = [n for n in notices if n.startswith("PASS")]
