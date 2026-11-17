@@ -173,7 +173,7 @@
           "assignments"
         ],
         "summary": "List Assignments",
-        "description": "Students: every assignment (to choose one for upload). Instructors: only their own. Admins: all.",
+        "description": "Students: every assignment (to choose one for upload). Instructors: only their own. Admins: all.\nSoonest due date first; assignments without one last.",
         "operationId": "list_assignments_api_v1_assignments_get",
         "responses": {
           "200": {
@@ -222,7 +222,7 @@
           "assignments"
         ],
         "summary": "Create Assignment",
-        "description": "Instructors only (SR-25); 403 `FORBIDDEN` for other roles. The caller becomes the owner.",
+        "description": "Instructors only (SR-25); 403 `FORBIDDEN` for other roles. The caller becomes the owner.\n409 `TITLE_TAKEN` if you already have one with this title (any case); 422 `DUE_DATE_IN_PAST`.\nUploads after the due date are still accepted; results show the upload time.",
         "operationId": "create_assignment_api_v1_assignments_post",
         "requestBody": {
           "content": {
@@ -257,6 +257,16 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
             "content": {
               "application/json": {
                 "schema": {
@@ -355,7 +365,7 @@
           "assignments"
         ],
         "summary": "Update Assignment",
-        "description": "Owner instructor only (SR-25). 403 `FORBIDDEN` for other roles; 404 if it is not yours (SR-04).",
+        "description": "Owner instructor only (SR-25). 403 `FORBIDDEN` for other roles; 404 if it is not yours (SR-04);\n409 `TITLE_TAKEN`. Any due date may be set here, including a past one.",
         "operationId": "update_assignment_api_v1_assignments__assignment_id__patch",
         "security": [
           {
@@ -423,6 +433,95 @@
               }
             },
             "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "assignments"
+        ],
+        "summary": "Delete Assignment",
+        "description": "Owner instructor only, and only while it has no submissions: 409 `HAS_SUBMISSIONS` otherwise (SR-29).",
+        "operationId": "delete_assignment_api_v1_assignments__assignment_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assignment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Assignment Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
           },
           "422": {
             "content": {
@@ -1422,7 +1521,7 @@
         },
         "type": "object",
         "title": "AssignmentUpdate",
-        "description": "Only the fields that are sent are changed."
+        "description": "Only the fields that are sent are changed. Send `null` to clear the description or due date.\nAny due date is allowed here, including a past one (to close an assignment)."
       },
       "Body_upload_submission_api_v1_assignments__assignment_id__submissions_post": {
         "properties": {

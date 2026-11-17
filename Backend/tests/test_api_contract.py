@@ -34,6 +34,7 @@ def test_contract_lists_every_endpoint():
         ("post", "/api/v1/auth/register"), ("post", "/api/v1/auth/login"), ("get", "/api/v1/auth/me"),
         ("get", "/api/v1/assignments"), ("post", "/api/v1/assignments"),
         ("get", "/api/v1/assignments/{assignment_id}"), ("patch", "/api/v1/assignments/{assignment_id}"),
+        ("delete", "/api/v1/assignments/{assignment_id}"),
         ("post", "/api/v1/assignments/{assignment_id}/submissions"),
         ("get", "/api/v1/assignments/{assignment_id}/submissions"),
         ("get", "/api/v1/me/submissions"), ("get", "/api/v1/submissions/{submission_id}/status"),
@@ -58,8 +59,13 @@ def test_sr04_protected_route_without_token_returns_401():
     assert r.headers["WWW-Authenticate"] == "Bearer"
 
 
-def test_unbuilt_endpoint_returns_501_in_standard_format(authed):
-    r = authed.get("/api/v1/assignments")
+def test_unbuilt_endpoint_returns_501_in_standard_format():
+    app.dependency_overrides[get_current_user] = lambda: User(user_id=2, username="stu", role="Student",
+                                                               email="stu@neduet.edu.pk", is_active=True)
+    try:
+        r = TestClient(app).get("/api/v1/me/submissions")
+    finally:
+        app.dependency_overrides.pop(get_current_user, None)
     assert r.status_code == 501
     assert r.json() == {"error": {"code": "NOT_IMPLEMENTED", "message": "This endpoint is not implemented yet."}}
 
