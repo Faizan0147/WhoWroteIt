@@ -2,13 +2,24 @@ import pytest
 from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
 
+from app.api.deps import get_current_user
 from app.core.errors import AppError, register_error_handlers
 from app.main import app
+from app.models import User
 from app.rate_limit import RateLimiter, make_rate_limit
 from app.schemas.submissions import StudentSubmissionOut, SubmissionStatusOut
 from scripts.export_openapi import CONTRACT_PATH, render
 
 client = TestClient(app)
+
+
+@pytest.fixture
+def authed():
+    """Client whose requests count as a logged-in instructor, without touching the database."""
+    app.dependency_overrides[get_current_user] = lambda: User(user_id=1, username="inst1",
+                                                               email="inst1@neduet.edu.pk", role="Instructor")
+    yield TestClient(app)
+    app.dependency_overrides.pop(get_current_user, None)
 
 
 def test_committed_contract_matches_code():
@@ -40,8 +51,15 @@ def test_protected_routes_declare_bearer_auth():
     assert op["security"] == [{"HTTPBearer": []}]
 
 
-def test_unbuilt_endpoint_returns_501_in_standard_format():
+def test_sr04_protected_route_without_token_returns_401():
     r = client.get("/api/v1/assignments")
+    assert r.status_code == 401
+    assert r.json()["error"]["code"] == "UNAUTHENTICATED"
+    assert r.headers["WWW-Authenticate"] == "Bearer"
+
+
+def test_unbuilt_endpoint_returns_501_in_standard_format(authed):
+    r = authed.get("/api/v1/assignments")
     assert r.status_code == 501
     assert r.json() == {"error": {"code": "NOT_IMPLEMENTED", "message": "This endpoint is not implemented yet."}}
 
@@ -66,8 +84,8 @@ def test_sr02_malformed_email_rejected():
     assert r.status_code == 422
 
 
-def test_sr23_blank_remark_rejected():
-    r = client.post("/api/v1/submissions/1/override", json={"new_verdict": "Human", "remark": "   "})
+def test_sr23_blank_remark_rejected(authed):
+    r = authed.post("/api/v1/submissions/1/override", json={"new_verdict": "Human", "remark": "   "})
     assert r.status_code == 422 and "remark" in r.json()["error"]["message"]
 
 

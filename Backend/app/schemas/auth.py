@@ -9,7 +9,8 @@ EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 class RegisterRequest(BaseModel):
     """Self-registration always creates a Student. Instructors and admins are created by an admin (SR-05)."""
 
-    username: str = Field(min_length=3, max_length=50, description="Student ID for students, e.g. CS-086")
+    username: str = Field(min_length=3, max_length=50, pattern=r"^[A-Za-z0-9._-]+$",
+                          description="Student ID for students, e.g. CS-086. Letters, digits, . _ - only")
     email: str = Field(max_length=120, pattern=EMAIL_PATTERN, description="Institutional e-mail")
     password: str = Field(min_length=8, max_length=128)
 
