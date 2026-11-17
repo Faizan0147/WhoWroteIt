@@ -38,6 +38,12 @@ FastAPI + PostgreSQL (Neon) backend for the AI-vs-Human Code Authorship Detector
 - Run all commands from the `Backend/` folder.
 - ML packages live in the root `ml-requirements.txt` and are only needed for the classifier tasks.
 
+## API contract
+
+- Endpoints, request/response schemas and error codes: `docs/api/openapi.json` (or `/docs` while the server runs).
+- After changing any endpoint, regenerate it with `python -m scripts.export_openapi` and commit the file;
+  `tests/test_api_contract.py` fails if it is out of date.
+
 
 ## Project structure
 
@@ -47,7 +53,11 @@ Backend/
 │   ├── __init__.py
 │   ├── main.py       # FastAPI app and /health endpoint
 │   ├── config.py     # reads settings from .env
-│   └── database.py   # database connection
+│   ├── database.py   # database connection
+│   ├── api/v1/       # routers (thin: validate, call a service, return a schema)
+│   ├── core/         # error handling and shared helpers
+│   └── schemas/      # Pydantic request/response models
+├── scripts/          # export_openapi.py
 ├── tests/
 ├── requirements.txt
 ├── .env.example

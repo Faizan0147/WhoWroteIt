@@ -1,0 +1,117 @@
+import pytest
+from fastapi import Depends, FastAPI
+from fastapi.testclient import TestClient
+
+from app.core.errors import AppError, register_error_handlers
+from app.main import app
+from app.rate_limit import RateLimiter, make_rate_limit
+from app.schemas.submissions import StudentSubmissionOut, SubmissionStatusOut
+from scripts.export_openapi import CONTRACT_PATH, render
+
+client = TestClient(app)
+
+
+def test_committed_contract_matches_code():
+    """Fails when an endpoint changed but docs/api/openapi.json was not regenerated."""
+    assert CONTRACT_PATH.read_text(encoding="utf-8") == render(), \
+        "Run `python -m scripts.export_openapi` from Backend/ and commit docs/api/openapi.json"
+
+
+def test_contract_lists_every_endpoint():
+    paths = app.openapi()["paths"]
+    expected = {
+        ("post", "/api/v1/auth/register"), ("post", "/api/v1/auth/login"), ("get", "/api/v1/auth/me"),
+        ("get", "/api/v1/assignments"), ("post", "/api/v1/assignments"),
+        ("get", "/api/v1/assignments/{assignment_id}"), ("patch", "/api/v1/assignments/{assignment_id}"),
+        ("post", "/api/v1/assignments/{assignment_id}/submissions"),
+        ("get", "/api/v1/assignments/{assignment_id}/submissions"),
+        ("get", "/api/v1/me/submissions"), ("get", "/api/v1/submissions/{submission_id}/status"),
+        ("get", "/api/v1/submissions/{submission_id}"), ("get", "/api/v1/functions/{function_id}"),
+        ("post", "/api/v1/submissions/{submission_id}/override"),
+        ("post", "/api/v1/submissions/{submission_id}/escalate"),
+        ("get", "/api/v1/submissions/{submission_id}/review-actions"),
+    }
+    actual = {(m, p) for p, ops in paths.items() for m in ops}
+    assert expected <= actual
+
+
+def test_protected_routes_declare_bearer_auth():
+    op = app.openapi()["paths"]["/api/v1/assignments"]["get"]
+    assert op["security"] == [{"HTTPBearer": []}]
+
+
+def test_unbuilt_endpoint_returns_501_in_standard_format():
+    r = client.get("/api/v1/assignments")
+    assert r.status_code == 501
+    assert r.json() == {"error": {"code": "NOT_IMPLEMENTED", "message": "This endpoint is not implemented yet."}}
+
+
+def test_unknown_route_uses_standard_format():
+    r = client.get("/api/v1/nope")
+    assert r.status_code == 404 and r.json()["error"]["code"] == "NOT_FOUND"
+
+
+def test_sr02_short_password_rejected_without_echoing_it():
+    r = client.post("/api/v1/auth/register",
+                    json={"username": "CS-086", "email": "a@neduet.edu.pk", "password": "short7!"})
+    assert r.status_code == 422
+    body = r.json()["error"]
+    assert body["code"] == "VALIDATION_ERROR" and "password" in body["message"]
+    assert "short7!" not in r.text
+
+
+def test_sr02_malformed_email_rejected():
+    r = client.post("/api/v1/auth/register",
+                    json={"username": "CS-086", "email": "not-an-email", "password": "longenough"})
+    assert r.status_code == 422
+
+
+def test_sr23_blank_remark_rejected():
+    r = client.post("/api/v1/submissions/1/override", json={"new_verdict": "Human", "remark": "   "})
+    assert r.status_code == 422 and "remark" in r.json()["error"]["message"]
+
+
+def _mini_app() -> FastAPI:
+    mini = FastAPI(dependencies=[Depends(make_rate_limit(RateLimiter(max_requests=1)))])
+    register_error_handlers(mini)
+
+    @mini.get("/ok")
+    def ok():
+        return {}
+
+    @mini.get("/boom")
+    def boom():
+        raise RuntimeError("secret student code here")
+
+    @mini.get("/conflict")
+    def conflict():
+        raise AppError(409, "DUPLICATE_SUBMISSION", "This file was already submitted.")
+
+    return mini
+
+
+def test_nfr04_rate_limit_uses_standard_format_and_keeps_retry_after():
+    c = TestClient(_mini_app())
+    c.get("/ok")
+    r = c.get("/ok")
+    assert r.status_code == 429
+    assert r.json()["error"]["code"] == "TOO_MANY_REQUESTS"
+    assert "Retry-After" in r.headers
+
+
+def test_app_error_maps_to_status_and_code():
+    r = TestClient(_mini_app()).get("/conflict", headers={"Authorization": "Bearer x"})
+    assert r.status_code == 409 and r.json()["error"]["code"] == "DUPLICATE_SUBMISSION"
+
+
+def test_nfr16_internal_error_is_generic():
+    r = TestClient(_mini_app(), raise_server_exceptions=False).get("/boom", headers={"Authorization": "Bearer y"})
+    assert r.status_code == 500
+    assert r.json()["error"]["code"] == "INTERNAL_ERROR"
+    assert "secret" not in r.text
+
+
+@pytest.mark.parametrize("model", [StudentSubmissionOut, SubmissionStatusOut])
+def test_student_views_have_no_analysis_fields(model):
+    leaked = {"aggregate_verdict", "aggregate_confidence", "plagiarism_score", "functions"}
+    assert leaked.isdisjoint(model.model_fields)
