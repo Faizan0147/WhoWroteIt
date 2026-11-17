@@ -1,5 +1,6 @@
 """Ownership rules (SR-04) through the real API against PostgreSQL. Handlers that are not built yet
-answer 501, which here means "allowed through"; 403 is the wrong role and 404 is not yours (or missing)."""
+answer 501, which here means "allowed through"; 403 is the wrong role and 404 is not yours (or missing).
+Assignment routes are built and answer 200."""
 import pytest
 from sqlalchemy import Connection, text
 
@@ -7,6 +8,7 @@ from app.config import settings
 from app.core.security import create_access_token
 
 PASSED = 501
+OK = 200
 
 
 def _user(conn: Connection, username: str, role: str) -> int:
@@ -47,9 +49,10 @@ def call(client, world):
 OVERRIDE = {"json": {"new_verdict": "Human", "remark": "Checked in viva."}}
 CASES = [
     # assignments: students may open any (to upload), instructors only their own, admins all
-    ("get", "/api/v1/assignments/{a1}", {}, {"inst1": PASSED, "inst2": 404, "stu2": PASSED, "admin": PASSED}),
+    ("get", "/api/v1/assignments/{a1}", {}, {"inst1": OK, "inst2": 404, "stu2": OK, "admin": OK}),
     ("patch", "/api/v1/assignments/{a1}", {"json": {"title": "New"}},
-     {"inst1": PASSED, "inst2": 404, "admin": 403, "stu1": 403}),
+     {"inst1": OK, "inst2": 404, "admin": 403, "stu1": 403}),
+    ("delete", "/api/v1/assignments/{a1}", {}, {"inst2": 404, "admin": 403, "stu1": 403}),
     ("get", "/api/v1/assignments/{a1}/submissions", {}, {"inst1": PASSED, "inst2": 404, "admin": PASSED}),
     # a submission: its student, the assignment's instructor, admins
     ("get", "/api/v1/submissions/{s1}/status", {},
@@ -82,6 +85,6 @@ def test_sr04_student_cannot_upload_to_missing_assignment(call):
 
 
 def test_sr04_role_change_applies_to_existing_token(call, conn, world):
-    assert call("inst1", "patch", "/api/v1/assignments/{a1}", json={"title": "New"}).status_code == PASSED
+    assert call("inst1", "patch", "/api/v1/assignments/{a1}", json={"title": "New"}).status_code == OK
     conn.execute(text("UPDATE users SET role = 'Student' WHERE user_id = :i"), {"i": world["inst1"]})
     assert call("inst1", "patch", "/api/v1/assignments/{a1}", json={"title": "New"}).status_code == 403

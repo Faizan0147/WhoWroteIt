@@ -33,6 +33,7 @@ FORBIDDEN = [
     # Students submit only
     ("Student", "post", "/api/v1/assignments", {"json": {"title": "A1"}}),
     ("Student", "patch", "/api/v1/assignments/1", {"json": {"title": "A1"}}),
+    ("Student", "delete", "/api/v1/assignments/1", {}),
     ("Student", "get", "/api/v1/assignments/1/submissions", {}),
     ("Student", "get", "/api/v1/submissions/1", {}),
     ("Student", "get", "/api/v1/functions/1", {}),
@@ -45,6 +46,7 @@ FORBIDDEN = [
     # Admins read but never create, edit, upload or review
     ("Admin", "post", "/api/v1/assignments", {"json": {"title": "A1"}}),
     ("Admin", "patch", "/api/v1/assignments/1", {"json": {"title": "A1"}}),
+    ("Admin", "delete", "/api/v1/assignments/1", {}),
     ("Admin", "post", "/api/v1/assignments/1/submissions", {"files": PY_FILE}),
     ("Admin", "get", "/api/v1/me/submissions", {}),
     ("Admin", "post", "/api/v1/submissions/1/override", {"json": OVERRIDE}),
@@ -59,12 +61,8 @@ def test_sr04_wrong_role_gets_403(as_role, role, method, path, kwargs):
     assert r.json() == {"error": {"code": "FORBIDDEN", "message": "Your role is not allowed to do this."}}
 
 
-@pytest.mark.parametrize("role, path", [
-    ("Student", "/api/v1/assignments"), ("Instructor", "/api/v1/assignments"), ("Admin", "/api/v1/assignments"),
-    ("Student", "/api/v1/me/submissions"),
-])
-def test_sr04_allowed_role_passes_role_check(as_role, role, path):
-    assert as_role(role).get(path).status_code == 501  # reaches the (not yet built) handler
+def test_sr04_allowed_role_passes_role_check(as_role):
+    assert as_role("Student").get("/api/v1/me/submissions").status_code == 501  # reaches the unbuilt handler
 
 
 def _request(authorization: str | None = None) -> Request:
