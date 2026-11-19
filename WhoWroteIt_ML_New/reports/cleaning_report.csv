@@ -1,0 +1,28 @@
+step,source,result,count
+cleaning,all,raw lines,285249
+cleaning,all,usable records,285249
+cleaning,chatgpt,removed: invalid_python_syntax,2511
+cleaning,chatgpt,kept,282738
+cleaning,deepseek_coder,removed: empty_string,19612
+cleaning,deepseek_coder,removed: invalid_python_syntax,1167
+cleaning,deepseek_coder,kept,264470
+cleaning,human,removed: invalid_python_syntax,3709
+cleaning,human,kept,281540
+cleaning,qwen,removed: invalid_python_syntax,7186
+cleaning,qwen,kept,278063
+cleaning,all,kept,1106811
+deduplication,chatgpt,kept,282099
+deduplication,chatgpt,removed: conflicting label (same code as Human and AI),2
+deduplication,chatgpt,removed: duplicate in another problem,637
+deduplication,deepseek_coder,kept,259334
+deduplication,deepseek_coder,removed: conflicting label (same code as Human and AI),21
+deduplication,deepseek_coder,removed: duplicate in another problem,5098
+deduplication,deepseek_coder,removed: duplicate in the same problem,17
+deduplication,human,kept,281483
+deduplication,human,removed: conflicting label (same code as Human and AI),57
+deduplication,qwen,kept,270468
+deduplication,qwen,removed: conflicting label (same code as Human and AI),41
+deduplication,qwen,removed: duplicate in another problem,7300
+deduplication,qwen,removed: duplicate in the same problem,254
+deduplication,all,exact-duplicate groups found,8694
+deduplication,all,kept,1093384

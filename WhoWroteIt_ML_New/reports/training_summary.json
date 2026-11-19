@@ -1,0 +1,25 @@
+{
+  "training_rows": 57532,
+  "training_human": 14782,
+  "training_ai": 42750,
+  "training_problems": 15000,
+  "threshold": 0.33,
+  "ai_f1_at_threshold_training_folds": 0.9595,
+  "tfidf": {
+    "analyzer": "char",
+    "ngram_range": [
+      2,
+      5
+    ],
+    "max_features": 60000,
+    "sublinear_tf": true
+  },
+  "logistic_regression": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 5000,
+    "solver": "liblinear",
+    "random_state": 42
+  },
+  "minutes": 9.1
+}

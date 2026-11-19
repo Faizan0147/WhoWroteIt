@@ -1,0 +1,37 @@
+check,split,value
+samples,train,765355.0
+human (label 0),train,197038.0
+AI (label 1),train,568317.0
+AI share,train,0.7426
+chatgpt,train,197494.0
+deepseek_coder,train,181516.0
+qwen,train,189307.0
+problems,train,199702.0
+samples,validation,164022.0
+human (label 0),validation,42222.0
+AI (label 1),validation,121800.0
+AI share,validation,0.7426
+chatgpt,validation,42326.0
+deepseek_coder,validation,38868.0
+qwen,validation,40606.0
+problems,validation,42754.0
+samples,test,164007.0
+human (label 0),test,42223.0
+AI (label 1),test,121784.0
+AI share,test,0.7426
+chatgpt,test,42279.0
+deepseek_coder,test,38950.0
+qwen,test,40555.0
+problems,test,42786.0
+overlap: same problem,train vs validation,0.0
+overlap: same docstring,train vs validation,0.0
+overlap: identical code,train vs validation,0.0
+overlap: near-identical code,train vs validation,11.0
+overlap: same problem,train vs test,0.0
+overlap: same docstring,train vs test,0.0
+overlap: identical code,train vs test,0.0
+overlap: near-identical code,train vs test,10.0
+overlap: same problem,validation vs test,0.0
+overlap: same docstring,validation vs test,0.0
+overlap: identical code,validation vs test,0.0
+overlap: near-identical code,validation vs test,3.0

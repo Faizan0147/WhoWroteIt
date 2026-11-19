@@ -1,0 +1,6 @@
+model,test_set,threshold,actual Human -> predicted Human (TN),actual Human -> predicted AI (FP),actual AI -> predicted Human (FN),actual AI -> predicted AI (TP)
+new,new test,0.33,36754,5469,4082,117702
+new,new validation,0.33,36606,5616,4207,117593
+old,old test,0.52,302,69,41,73
+old,new test,0.52,8315,33908,56701,65083
+new,old test,0.33,98,273,33,81

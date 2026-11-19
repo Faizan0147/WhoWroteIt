@@ -1,0 +1,8 @@
+group,cases,passed,pass_rate
+1. Input handling,16,16,1.0
+2. Model settings,6,6,1.0
+3. Held-out test samples,1000,947,0.947
+4. Unseen human code (Python stdlib),70,21,0.3
+5. Unseen AI code (written by Claude),12,12,1.0
+6. Robustness (decision kept after a harmless edit),4,2,0.5
+7. Consistency and speed,2,2,1.0

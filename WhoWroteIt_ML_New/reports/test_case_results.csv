@@ -1,0 +1,1111 @@
+group,case,model,expected,prediction,ai_probability,threshold,passed,note
+1. Input handling,None,new,Invalid input,Invalid input,,0.33,True,No code provided (None).
+1. Input handling,empty string,new,Invalid input,Invalid input,,0.33,True,Please provide non-empty Python code.
+1. Input handling,only spaces,new,Invalid input,Invalid input,,0.33,True,Please provide non-empty Python code.
+1. Input handling,only newlines and tabs,new,Invalid input,Invalid input,,0.33,True,Please provide non-empty Python code.
+1. Input handling,"a number, not text",new,Invalid input,Invalid input,,0.33,True,"Code must be a string, got int."
+1. Input handling,"a list, not text",new,Invalid input,Invalid input,,0.33,True,"Code must be a string, got list."
+1. Input handling,broken syntax,new,Invalid input,Invalid input,,0.33,True,Input is not valid Python code.
+1. Input handling,Python 2 print,new,Invalid input,Invalid input,,0.33,True,Input is not valid Python code.
+1. Input handling,unclosed bracket,new,Invalid input,Invalid input,,0.33,True,Input is not valid Python code.
+1. Input handling,bad indentation,new,Invalid input,Invalid input,,0.33,True,Input is not valid Python code.
+1. Input handling,plain English text,new,Invalid input,Invalid input,,0.33,True,Input is not valid Python code.
+1. Input handling,one line,new,any valid prediction,Human-written,0.1007,0.33,True,
+1. Input handling,unicode identifiers,new,any valid prediction,AI-generated,0.9623,0.33,True,
+1. Input handling,"very long function (2,000 lines)",new,any valid prediction,AI-generated,1.0,0.33,True,
+1. Input handling,Windows line endings,new,any valid prediction,Human-written,0.2493,0.33,True,
+1. Input handling,tabs for indentation,new,any valid prediction,AI-generated,0.5424,0.33,True,
+2. Model settings,default model is 'new',new,true,True,,,True,
+2. Model settings,new model file is models/new_model.joblib,new,true,True,,,True,
+2. Model settings,new model threshold is 0.33,new,true,True,,,True,
+2. Model settings,old model threshold is 0.52,new,true,True,,,True,
+2. Model settings,label follows the threshold (prob >= 0.33 -> AI),new,true,True,,,True,
+2. Model settings,probabilities add up to 1,new,true,True,,,True,
+3. Held-out test samples,gp288317::chatgpt,new,AI-generated,AI-generated,0.9886,0.33,True,chatgpt
+3. Held-out test samples,gp062659::chatgpt,new,AI-generated,AI-generated,0.8401,0.33,True,chatgpt
+3. Held-out test samples,gp205532::chatgpt,new,AI-generated,AI-generated,0.9933,0.33,True,chatgpt
+3. Held-out test samples,gp200422::chatgpt,new,AI-generated,AI-generated,0.9956,0.33,True,chatgpt
+3. Held-out test samples,gp173013::chatgpt,new,AI-generated,AI-generated,0.9998,0.33,True,chatgpt
+3. Held-out test samples,gp079249::chatgpt,new,AI-generated,AI-generated,0.9997,0.33,True,chatgpt
+3. Held-out test samples,gp245058::chatgpt,new,AI-generated,AI-generated,0.9941,0.33,True,chatgpt
+3. Held-out test samples,gp137959::chatgpt,new,AI-generated,AI-generated,1.0,0.33,True,chatgpt
+3. Held-out test samples,gp054615::chatgpt,new,AI-generated,AI-generated,0.9983,0.33,True,chatgpt
+3. Held-out test samples,gp090892::chatgpt,new,AI-generated,AI-generated,0.9136,0.33,True,chatgpt
+3. Held-out test samples,gp119140::chatgpt,new,AI-generated,AI-generated,0.9842,0.33,True,chatgpt
+3. Held-out test samples,gp081122::chatgpt,new,AI-generated,AI-generated,0.9918,0.33,True,chatgpt
+3. Held-out test samples,gp275776::chatgpt,new,AI-generated,AI-generated,0.988,0.33,True,chatgpt
+3. Held-out test samples,gp319870::chatgpt,new,AI-generated,AI-generated,1.0,0.33,True,chatgpt
+3. Held-out test samples,gp049095::chatgpt,new,AI-generated,AI-generated,0.9776,0.33,True,chatgpt
+3. Held-out test samples,gp232927::chatgpt,new,AI-generated,AI-generated,0.6909,0.33,True,chatgpt
+3. Held-out test samples,gp177462::chatgpt,new,AI-generated,AI-generated,0.7942,0.33,True,chatgpt
+3. Held-out test samples,gp017649::chatgpt,new,AI-generated,Human-written,0.2413,0.33,False,chatgpt
+3. Held-out test samples,gp098905::chatgpt,new,AI-generated,AI-generated,0.9103,0.33,True,chatgpt
+3. Held-out test samples,gp129974::chatgpt,new,AI-generated,AI-generated,1.0,0.33,True,chatgpt
+3. Held-out test samples,gp117570::chatgpt,new,AI-generated,AI-generated,0.5787,0.33,True,chatgpt
+3. Held-out test samples,gp226346::chatgpt,new,AI-generated,AI-generated,0.4331,0.33,True,chatgpt
+3. Held-out test samples,gp138463::chatgpt,new,AI-generated,AI-generated,0.9682,0.33,True,chatgpt
+3. Held-out test samples,gp021490::chatgpt,new,AI-generated,AI-generated,0.9988,0.33,True,chatgpt
+3. Held-out test samples,gp105001::chatgpt,new,AI-generated,AI-generated,0.9997,0.33,True,chatgpt
+3. Held-out test samples,gp199019::chatgpt,new,AI-generated,Human-written,0.264,0.33,False,chatgpt
+3. Held-out test samples,gp149287::chatgpt,new,AI-generated,AI-generated,0.9981,0.33,True,chatgpt
+3. Held-out test samples,gp024823::chatgpt,new,AI-generated,AI-generated,0.6097,0.33,True,chatgpt
+3. Held-out test samples,gp286408::chatgpt,new,AI-generated,AI-generated,0.5903,0.33,True,chatgpt
+3. Held-out test samples,gp228963::chatgpt,new,AI-generated,AI-generated,0.9584,0.33,True,chatgpt
+3. Held-out test samples,gp335077::chatgpt,new,AI-generated,AI-generated,0.9962,0.33,True,chatgpt
+3. Held-out test samples,gp186844::chatgpt,new,AI-generated,AI-generated,0.6863,0.33,True,chatgpt
+3. Held-out test samples,gp255947::chatgpt,new,AI-generated,Human-written,0.3209,0.33,False,chatgpt
+3. Held-out test samples,gp000909::chatgpt,new,AI-generated,AI-generated,0.9672,0.33,True,chatgpt
+3. Held-out test samples,gp066349::chatgpt,new,AI-generated,AI-generated,0.6086,0.33,True,chatgpt
+3. Held-out test samples,gp047646::chatgpt,new,AI-generated,AI-generated,0.3879,0.33,True,chatgpt
+3. Held-out test samples,gp082121::chatgpt,new,AI-generated,AI-generated,0.7761,0.33,True,chatgpt
+3. Held-out test samples,gp324120::chatgpt,new,AI-generated,AI-generated,0.9914,0.33,True,chatgpt
+3. Held-out test samples,gp212171::chatgpt,new,AI-generated,AI-generated,0.9614,0.33,True,chatgpt
+3. Held-out test samples,gp210667::chatgpt,new,AI-generated,AI-generated,0.61,0.33,True,chatgpt
+3. Held-out test samples,gp204610::chatgpt,new,AI-generated,AI-generated,0.9466,0.33,True,chatgpt
+3. Held-out test samples,gp197661::chatgpt,new,AI-generated,AI-generated,0.7804,0.33,True,chatgpt
+3. Held-out test samples,gp310651::chatgpt,new,AI-generated,AI-generated,0.8421,0.33,True,chatgpt
+3. Held-out test samples,gp148944::chatgpt,new,AI-generated,AI-generated,0.9844,0.33,True,chatgpt
+3. Held-out test samples,gp130680::chatgpt,new,AI-generated,AI-generated,0.6698,0.33,True,chatgpt
+3. Held-out test samples,gp295025::chatgpt,new,AI-generated,AI-generated,0.9693,0.33,True,chatgpt
+3. Held-out test samples,gp302863::chatgpt,new,AI-generated,AI-generated,0.888,0.33,True,chatgpt
+3. Held-out test samples,gp069970::chatgpt,new,AI-generated,AI-generated,0.9939,0.33,True,chatgpt
+3. Held-out test samples,gp093338::chatgpt,new,AI-generated,AI-generated,0.9967,0.33,True,chatgpt
+3. Held-out test samples,gp232019::chatgpt,new,AI-generated,AI-generated,0.9443,0.33,True,chatgpt
+3. Held-out test samples,gp030586::chatgpt,new,AI-generated,Human-written,0.2344,0.33,False,chatgpt
+3. Held-out test samples,gp244247::chatgpt,new,AI-generated,AI-generated,0.9485,0.33,True,chatgpt
+3. Held-out test samples,gp315539::chatgpt,new,AI-generated,AI-generated,0.9666,0.33,True,chatgpt
+3. Held-out test samples,gp132626::chatgpt,new,AI-generated,AI-generated,0.9842,0.33,True,chatgpt
+3. Held-out test samples,gp285268::chatgpt,new,AI-generated,AI-generated,0.9996,0.33,True,chatgpt
+3. Held-out test samples,gp115737::chatgpt,new,AI-generated,AI-generated,0.9378,0.33,True,chatgpt
+3. Held-out test samples,gp138497::chatgpt,new,AI-generated,AI-generated,0.9397,0.33,True,chatgpt
+3. Held-out test samples,gp300214::chatgpt,new,AI-generated,AI-generated,0.4514,0.33,True,chatgpt
+3. Held-out test samples,gp226352::chatgpt,new,AI-generated,Human-written,0.3128,0.33,False,chatgpt
+3. Held-out test samples,gp220655::chatgpt,new,AI-generated,AI-generated,0.9999,0.33,True,chatgpt
+3. Held-out test samples,gp151110::chatgpt,new,AI-generated,AI-generated,0.8051,0.33,True,chatgpt
+3. Held-out test samples,gp121003::chatgpt,new,AI-generated,AI-generated,1.0,0.33,True,chatgpt
+3. Held-out test samples,gp017610::chatgpt,new,AI-generated,AI-generated,0.9986,0.33,True,chatgpt
+3. Held-out test samples,gp059068::chatgpt,new,AI-generated,AI-generated,0.9995,0.33,True,chatgpt
+3. Held-out test samples,gp182284::chatgpt,new,AI-generated,AI-generated,0.9965,0.33,True,chatgpt
+3. Held-out test samples,gp041476::chatgpt,new,AI-generated,AI-generated,0.9765,0.33,True,chatgpt
+3. Held-out test samples,gp132555::chatgpt,new,AI-generated,AI-generated,0.9931,0.33,True,chatgpt
+3. Held-out test samples,gp324009::chatgpt,new,AI-generated,AI-generated,0.9517,0.33,True,chatgpt
+3. Held-out test samples,gp156955::chatgpt,new,AI-generated,AI-generated,0.9799,0.33,True,chatgpt
+3. Held-out test samples,gp296515::chatgpt,new,AI-generated,AI-generated,0.6901,0.33,True,chatgpt
+3. Held-out test samples,gp237446::chatgpt,new,AI-generated,AI-generated,0.9858,0.33,True,chatgpt
+3. Held-out test samples,gp311703::chatgpt,new,AI-generated,AI-generated,0.8839,0.33,True,chatgpt
+3. Held-out test samples,gp207240::chatgpt,new,AI-generated,AI-generated,0.8802,0.33,True,chatgpt
+3. Held-out test samples,gp172061::chatgpt,new,AI-generated,AI-generated,0.9978,0.33,True,chatgpt
+3. Held-out test samples,gp018996::chatgpt,new,AI-generated,AI-generated,1.0,0.33,True,chatgpt
+3. Held-out test samples,gp328556::chatgpt,new,AI-generated,AI-generated,0.9988,0.33,True,chatgpt
+3. Held-out test samples,gp063474::chatgpt,new,AI-generated,AI-generated,0.863,0.33,True,chatgpt
+3. Held-out test samples,gp251726::chatgpt,new,AI-generated,AI-generated,0.997,0.33,True,chatgpt
+3. Held-out test samples,gp071224::chatgpt,new,AI-generated,AI-generated,0.9943,0.33,True,chatgpt
+3. Held-out test samples,gp186048::chatgpt,new,AI-generated,AI-generated,0.9788,0.33,True,chatgpt
+3. Held-out test samples,gp010218::chatgpt,new,AI-generated,AI-generated,0.7545,0.33,True,chatgpt
+3. Held-out test samples,gp131746::chatgpt,new,AI-generated,AI-generated,0.9889,0.33,True,chatgpt
+3. Held-out test samples,gp105472::chatgpt,new,AI-generated,AI-generated,0.8385,0.33,True,chatgpt
+3. Held-out test samples,gp018700::chatgpt,new,AI-generated,AI-generated,0.9936,0.33,True,chatgpt
+3. Held-out test samples,gp253962::chatgpt,new,AI-generated,AI-generated,0.8063,0.33,True,chatgpt
+3. Held-out test samples,gp043680::chatgpt,new,AI-generated,AI-generated,0.9335,0.33,True,chatgpt
+3. Held-out test samples,gp099849::chatgpt,new,AI-generated,AI-generated,0.9831,0.33,True,chatgpt
+3. Held-out test samples,gp263652::chatgpt,new,AI-generated,AI-generated,0.7526,0.33,True,chatgpt
+3. Held-out test samples,gp020268::chatgpt,new,AI-generated,AI-generated,1.0,0.33,True,chatgpt
+3. Held-out test samples,gp209191::chatgpt,new,AI-generated,AI-generated,0.5957,0.33,True,chatgpt
+3. Held-out test samples,gp281251::chatgpt,new,AI-generated,AI-generated,0.947,0.33,True,chatgpt
+3. Held-out test samples,gp185820::chatgpt,new,AI-generated,AI-generated,0.9999,0.33,True,chatgpt
+3. Held-out test samples,gp336438::chatgpt,new,AI-generated,AI-generated,1.0,0.33,True,chatgpt
+3. Held-out test samples,gp154200::chatgpt,new,AI-generated,AI-generated,0.6551,0.33,True,chatgpt
+3. Held-out test samples,gp277700::chatgpt,new,AI-generated,AI-generated,0.6573,0.33,True,chatgpt
+3. Held-out test samples,gp274139::chatgpt,new,AI-generated,AI-generated,0.9999,0.33,True,chatgpt
+3. Held-out test samples,gp219062::chatgpt,new,AI-generated,AI-generated,0.9707,0.33,True,chatgpt
+3. Held-out test samples,gp059805::chatgpt,new,AI-generated,AI-generated,0.9858,0.33,True,chatgpt
+3. Held-out test samples,gp070418::chatgpt,new,AI-generated,AI-generated,0.984,0.33,True,chatgpt
+3. Held-out test samples,gp027860::chatgpt,new,AI-generated,AI-generated,0.4603,0.33,True,chatgpt
+3. Held-out test samples,gp113560::chatgpt,new,AI-generated,AI-generated,0.9599,0.33,True,chatgpt
+3. Held-out test samples,gp061640::chatgpt,new,AI-generated,AI-generated,0.998,0.33,True,chatgpt
+3. Held-out test samples,gp025797::chatgpt,new,AI-generated,AI-generated,0.9157,0.33,True,chatgpt
+3. Held-out test samples,gp079630::chatgpt,new,AI-generated,AI-generated,0.8865,0.33,True,chatgpt
+3. Held-out test samples,gp326817::chatgpt,new,AI-generated,AI-generated,0.9981,0.33,True,chatgpt
+3. Held-out test samples,gp176539::chatgpt,new,AI-generated,AI-generated,0.9987,0.33,True,chatgpt
+3. Held-out test samples,gp040703::chatgpt,new,AI-generated,AI-generated,0.9997,0.33,True,chatgpt
+3. Held-out test samples,gp230601::chatgpt,new,AI-generated,AI-generated,0.673,0.33,True,chatgpt
+3. Held-out test samples,gp220160::chatgpt,new,AI-generated,AI-generated,0.8172,0.33,True,chatgpt
+3. Held-out test samples,gp004598::chatgpt,new,AI-generated,AI-generated,0.8891,0.33,True,chatgpt
+3. Held-out test samples,gp060550::chatgpt,new,AI-generated,AI-generated,0.8321,0.33,True,chatgpt
+3. Held-out test samples,gp152289::chatgpt,new,AI-generated,AI-generated,0.935,0.33,True,chatgpt
+3. Held-out test samples,gp233827::chatgpt,new,AI-generated,AI-generated,0.755,0.33,True,chatgpt
+3. Held-out test samples,gp174453::chatgpt,new,AI-generated,AI-generated,0.9725,0.33,True,chatgpt
+3. Held-out test samples,gp260129::chatgpt,new,AI-generated,AI-generated,0.9995,0.33,True,chatgpt
+3. Held-out test samples,gp134584::chatgpt,new,AI-generated,AI-generated,0.8653,0.33,True,chatgpt
+3. Held-out test samples,gp131319::chatgpt,new,AI-generated,AI-generated,0.9997,0.33,True,chatgpt
+3. Held-out test samples,gp297563::chatgpt,new,AI-generated,AI-generated,0.8851,0.33,True,chatgpt
+3. Held-out test samples,gp089329::chatgpt,new,AI-generated,AI-generated,0.6501,0.33,True,chatgpt
+3. Held-out test samples,gp332541::chatgpt,new,AI-generated,AI-generated,0.9981,0.33,True,chatgpt
+3. Held-out test samples,gp330776::chatgpt,new,AI-generated,AI-generated,0.654,0.33,True,chatgpt
+3. Held-out test samples,gp284778::chatgpt,new,AI-generated,AI-generated,0.967,0.33,True,chatgpt
+3. Held-out test samples,gp163585::chatgpt,new,AI-generated,AI-generated,0.5865,0.33,True,chatgpt
+3. Held-out test samples,gp184616::chatgpt,new,AI-generated,AI-generated,0.9944,0.33,True,chatgpt
+3. Held-out test samples,gp052009::chatgpt,new,AI-generated,AI-generated,0.9996,0.33,True,chatgpt
+3. Held-out test samples,gp292935::chatgpt,new,AI-generated,AI-generated,0.9779,0.33,True,chatgpt
+3. Held-out test samples,gp219117::chatgpt,new,AI-generated,AI-generated,0.5462,0.33,True,chatgpt
+3. Held-out test samples,gp176496::chatgpt,new,AI-generated,AI-generated,0.9798,0.33,True,chatgpt
+3. Held-out test samples,gp047382::chatgpt,new,AI-generated,AI-generated,0.9996,0.33,True,chatgpt
+3. Held-out test samples,gp232099::chatgpt,new,AI-generated,AI-generated,0.894,0.33,True,chatgpt
+3. Held-out test samples,gp162069::chatgpt,new,AI-generated,AI-generated,0.9928,0.33,True,chatgpt
+3. Held-out test samples,gp314103::chatgpt,new,AI-generated,AI-generated,0.963,0.33,True,chatgpt
+3. Held-out test samples,gp161765::chatgpt,new,AI-generated,AI-generated,0.6348,0.33,True,chatgpt
+3. Held-out test samples,gp265302::chatgpt,new,AI-generated,AI-generated,0.4255,0.33,True,chatgpt
+3. Held-out test samples,gp147732::chatgpt,new,AI-generated,AI-generated,0.6749,0.33,True,chatgpt
+3. Held-out test samples,gp072098::chatgpt,new,AI-generated,AI-generated,0.8161,0.33,True,chatgpt
+3. Held-out test samples,gp060506::chatgpt,new,AI-generated,Human-written,0.1146,0.33,False,chatgpt
+3. Held-out test samples,gp127376::chatgpt,new,AI-generated,AI-generated,0.4477,0.33,True,chatgpt
+3. Held-out test samples,gp020080::chatgpt,new,AI-generated,AI-generated,0.9979,0.33,True,chatgpt
+3. Held-out test samples,gp306628::chatgpt,new,AI-generated,AI-generated,0.7494,0.33,True,chatgpt
+3. Held-out test samples,gp156468::chatgpt,new,AI-generated,AI-generated,0.9969,0.33,True,chatgpt
+3. Held-out test samples,gp076041::chatgpt,new,AI-generated,AI-generated,0.9988,0.33,True,chatgpt
+3. Held-out test samples,gp243551::chatgpt,new,AI-generated,AI-generated,0.9988,0.33,True,chatgpt
+3. Held-out test samples,gp134832::chatgpt,new,AI-generated,AI-generated,0.7862,0.33,True,chatgpt
+3. Held-out test samples,gp260132::chatgpt,new,AI-generated,AI-generated,0.999,0.33,True,chatgpt
+3. Held-out test samples,gp276173::chatgpt,new,AI-generated,AI-generated,0.818,0.33,True,chatgpt
+3. Held-out test samples,gp160428::chatgpt,new,AI-generated,AI-generated,0.9921,0.33,True,chatgpt
+3. Held-out test samples,gp028954::chatgpt,new,AI-generated,AI-generated,0.6281,0.33,True,chatgpt
+3. Held-out test samples,gp101344::chatgpt,new,AI-generated,AI-generated,0.8018,0.33,True,chatgpt
+3. Held-out test samples,gp259207::chatgpt,new,AI-generated,AI-generated,0.9991,0.33,True,chatgpt
+3. Held-out test samples,gp033048::chatgpt,new,AI-generated,AI-generated,0.9999,0.33,True,chatgpt
+3. Held-out test samples,gp212608::chatgpt,new,AI-generated,AI-generated,0.3489,0.33,True,chatgpt
+3. Held-out test samples,gp024147::chatgpt,new,AI-generated,AI-generated,0.7741,0.33,True,chatgpt
+3. Held-out test samples,gp190708::chatgpt,new,AI-generated,AI-generated,0.9812,0.33,True,chatgpt
+3. Held-out test samples,gp280569::chatgpt,new,AI-generated,AI-generated,0.9877,0.33,True,chatgpt
+3. Held-out test samples,gp212451::chatgpt,new,AI-generated,AI-generated,0.9991,0.33,True,chatgpt
+3. Held-out test samples,gp144840::chatgpt,new,AI-generated,AI-generated,0.9986,0.33,True,chatgpt
+3. Held-out test samples,gp154369::chatgpt,new,AI-generated,AI-generated,0.9768,0.33,True,chatgpt
+3. Held-out test samples,gp322487::chatgpt,new,AI-generated,AI-generated,0.9994,0.33,True,chatgpt
+3. Held-out test samples,gp114595::chatgpt,new,AI-generated,AI-generated,0.9991,0.33,True,chatgpt
+3. Held-out test samples,gp311976::chatgpt,new,AI-generated,AI-generated,0.9979,0.33,True,chatgpt
+3. Held-out test samples,gp107693::chatgpt,new,AI-generated,AI-generated,0.9997,0.33,True,chatgpt
+3. Held-out test samples,gp126994::chatgpt,new,AI-generated,Human-written,0.2302,0.33,False,chatgpt
+3. Held-out test samples,gp244717::chatgpt,new,AI-generated,AI-generated,0.6239,0.33,True,chatgpt
+3. Held-out test samples,gp265595::chatgpt,new,AI-generated,AI-generated,0.9343,0.33,True,chatgpt
+3. Held-out test samples,gp067527::chatgpt,new,AI-generated,AI-generated,0.8573,0.33,True,chatgpt
+3. Held-out test samples,gp233004::chatgpt,new,AI-generated,AI-generated,0.7182,0.33,True,chatgpt
+3. Held-out test samples,gp051848::chatgpt,new,AI-generated,AI-generated,0.4899,0.33,True,chatgpt
+3. Held-out test samples,gp138280::chatgpt,new,AI-generated,AI-generated,0.8161,0.33,True,chatgpt
+3. Held-out test samples,gp203467::chatgpt,new,AI-generated,AI-generated,0.9982,0.33,True,chatgpt
+3. Held-out test samples,gp054168::chatgpt,new,AI-generated,Human-written,0.1253,0.33,False,chatgpt
+3. Held-out test samples,gp200643::chatgpt,new,AI-generated,AI-generated,0.9661,0.33,True,chatgpt
+3. Held-out test samples,gp195579::chatgpt,new,AI-generated,AI-generated,0.9735,0.33,True,chatgpt
+3. Held-out test samples,gp072211::chatgpt,new,AI-generated,AI-generated,0.6272,0.33,True,chatgpt
+3. Held-out test samples,gp275891::chatgpt,new,AI-generated,AI-generated,0.825,0.33,True,chatgpt
+3. Held-out test samples,gp122360::chatgpt,new,AI-generated,AI-generated,0.995,0.33,True,chatgpt
+3. Held-out test samples,gp276675::chatgpt,new,AI-generated,AI-generated,0.9988,0.33,True,chatgpt
+3. Held-out test samples,gp201375::chatgpt,new,AI-generated,AI-generated,0.9998,0.33,True,chatgpt
+3. Held-out test samples,gp228427::chatgpt,new,AI-generated,AI-generated,0.9915,0.33,True,chatgpt
+3. Held-out test samples,gp117887::chatgpt,new,AI-generated,AI-generated,0.8866,0.33,True,chatgpt
+3. Held-out test samples,gp322535::chatgpt,new,AI-generated,AI-generated,0.9739,0.33,True,chatgpt
+3. Held-out test samples,gp266644::chatgpt,new,AI-generated,AI-generated,0.9608,0.33,True,chatgpt
+3. Held-out test samples,gp098206::chatgpt,new,AI-generated,AI-generated,0.9979,0.33,True,chatgpt
+3. Held-out test samples,gp288590::chatgpt,new,AI-generated,Human-written,0.3132,0.33,False,chatgpt
+3. Held-out test samples,gp059538::chatgpt,new,AI-generated,AI-generated,0.9961,0.33,True,chatgpt
+3. Held-out test samples,gp122719::chatgpt,new,AI-generated,AI-generated,0.9859,0.33,True,chatgpt
+3. Held-out test samples,gp185563::chatgpt,new,AI-generated,AI-generated,0.9289,0.33,True,chatgpt
+3. Held-out test samples,gp134331::chatgpt,new,AI-generated,AI-generated,0.9781,0.33,True,chatgpt
+3. Held-out test samples,gp250962::chatgpt,new,AI-generated,AI-generated,0.9991,0.33,True,chatgpt
+3. Held-out test samples,gp184314::chatgpt,new,AI-generated,AI-generated,0.9956,0.33,True,chatgpt
+3. Held-out test samples,gp049062::chatgpt,new,AI-generated,AI-generated,0.9922,0.33,True,chatgpt
+3. Held-out test samples,gp063206::chatgpt,new,AI-generated,AI-generated,0.912,0.33,True,chatgpt
+3. Held-out test samples,gp050191::chatgpt,new,AI-generated,AI-generated,0.9999,0.33,True,chatgpt
+3. Held-out test samples,gp005715::chatgpt,new,AI-generated,AI-generated,0.8272,0.33,True,chatgpt
+3. Held-out test samples,gp114554::chatgpt,new,AI-generated,AI-generated,0.6771,0.33,True,chatgpt
+3. Held-out test samples,gp168545::chatgpt,new,AI-generated,AI-generated,0.9996,0.33,True,chatgpt
+3. Held-out test samples,gp168377::chatgpt,new,AI-generated,AI-generated,0.9907,0.33,True,chatgpt
+3. Held-out test samples,gp275890::chatgpt,new,AI-generated,AI-generated,0.9996,0.33,True,chatgpt
+3. Held-out test samples,gp111187::chatgpt,new,AI-generated,AI-generated,0.9975,0.33,True,chatgpt
+3. Held-out test samples,gp282258::chatgpt,new,AI-generated,AI-generated,0.8631,0.33,True,chatgpt
+3. Held-out test samples,gp106993::chatgpt,new,AI-generated,AI-generated,0.9996,0.33,True,chatgpt
+3. Held-out test samples,gp254958::chatgpt,new,AI-generated,AI-generated,0.3633,0.33,True,chatgpt
+3. Held-out test samples,gp176150::chatgpt,new,AI-generated,AI-generated,0.9991,0.33,True,chatgpt
+3. Held-out test samples,gp292078::chatgpt,new,AI-generated,AI-generated,0.7234,0.33,True,chatgpt
+3. Held-out test samples,gp135911::chatgpt,new,AI-generated,AI-generated,0.9953,0.33,True,chatgpt
+3. Held-out test samples,gp238471::chatgpt,new,AI-generated,AI-generated,0.9922,0.33,True,chatgpt
+3. Held-out test samples,gp250489::chatgpt,new,AI-generated,AI-generated,0.9994,0.33,True,chatgpt
+3. Held-out test samples,gp137848::chatgpt,new,AI-generated,AI-generated,0.9897,0.33,True,chatgpt
+3. Held-out test samples,gp019321::chatgpt,new,AI-generated,AI-generated,0.5003,0.33,True,chatgpt
+3. Held-out test samples,gp256224::chatgpt,new,AI-generated,AI-generated,0.9064,0.33,True,chatgpt
+3. Held-out test samples,gp319628::chatgpt,new,AI-generated,AI-generated,0.8438,0.33,True,chatgpt
+3. Held-out test samples,gp119377::chatgpt,new,AI-generated,AI-generated,0.9126,0.33,True,chatgpt
+3. Held-out test samples,gp022094::chatgpt,new,AI-generated,Human-written,0.0211,0.33,False,chatgpt
+3. Held-out test samples,gp101017::chatgpt,new,AI-generated,AI-generated,0.9988,0.33,True,chatgpt
+3. Held-out test samples,gp021251::chatgpt,new,AI-generated,AI-generated,0.9981,0.33,True,chatgpt
+3. Held-out test samples,gp079943::chatgpt,new,AI-generated,AI-generated,0.9424,0.33,True,chatgpt
+3. Held-out test samples,gp310264::chatgpt,new,AI-generated,AI-generated,0.9999,0.33,True,chatgpt
+3. Held-out test samples,gp045806::chatgpt,new,AI-generated,AI-generated,0.9945,0.33,True,chatgpt
+3. Held-out test samples,gp093288::chatgpt,new,AI-generated,AI-generated,0.822,0.33,True,chatgpt
+3. Held-out test samples,gp212179::chatgpt,new,AI-generated,AI-generated,0.9937,0.33,True,chatgpt
+3. Held-out test samples,gp188513::chatgpt,new,AI-generated,AI-generated,0.7434,0.33,True,chatgpt
+3. Held-out test samples,gp309567::chatgpt,new,AI-generated,AI-generated,0.9895,0.33,True,chatgpt
+3. Held-out test samples,gp096439::chatgpt,new,AI-generated,AI-generated,0.9996,0.33,True,chatgpt
+3. Held-out test samples,gp322741::chatgpt,new,AI-generated,AI-generated,0.9994,0.33,True,chatgpt
+3. Held-out test samples,gp081282::chatgpt,new,AI-generated,AI-generated,0.848,0.33,True,chatgpt
+3. Held-out test samples,gp033420::chatgpt,new,AI-generated,AI-generated,0.9982,0.33,True,chatgpt
+3. Held-out test samples,gp216124::chatgpt,new,AI-generated,AI-generated,0.9497,0.33,True,chatgpt
+3. Held-out test samples,gp055220::chatgpt,new,AI-generated,AI-generated,0.9933,0.33,True,chatgpt
+3. Held-out test samples,gp211985::chatgpt,new,AI-generated,AI-generated,0.9242,0.33,True,chatgpt
+3. Held-out test samples,gp126025::chatgpt,new,AI-generated,AI-generated,0.9988,0.33,True,chatgpt
+3. Held-out test samples,gp327486::chatgpt,new,AI-generated,AI-generated,0.8574,0.33,True,chatgpt
+3. Held-out test samples,gp133673::chatgpt,new,AI-generated,AI-generated,0.9783,0.33,True,chatgpt
+3. Held-out test samples,gp232544::chatgpt,new,AI-generated,AI-generated,0.9998,0.33,True,chatgpt
+3. Held-out test samples,gp324483::chatgpt,new,AI-generated,AI-generated,0.8293,0.33,True,chatgpt
+3. Held-out test samples,gp039467::chatgpt,new,AI-generated,AI-generated,0.8766,0.33,True,chatgpt
+3. Held-out test samples,gp305958::chatgpt,new,AI-generated,AI-generated,0.9183,0.33,True,chatgpt
+3. Held-out test samples,gp049965::chatgpt,new,AI-generated,AI-generated,0.9959,0.33,True,chatgpt
+3. Held-out test samples,gp005495::chatgpt,new,AI-generated,AI-generated,0.9859,0.33,True,chatgpt
+3. Held-out test samples,gp294562::chatgpt,new,AI-generated,AI-generated,0.6078,0.33,True,chatgpt
+3. Held-out test samples,gp263040::chatgpt,new,AI-generated,AI-generated,0.9596,0.33,True,chatgpt
+3. Held-out test samples,gp166982::chatgpt,new,AI-generated,AI-generated,0.9967,0.33,True,chatgpt
+3. Held-out test samples,gp168921::chatgpt,new,AI-generated,AI-generated,0.5449,0.33,True,chatgpt
+3. Held-out test samples,gp001941::chatgpt,new,AI-generated,Human-written,0.0577,0.33,False,chatgpt
+3. Held-out test samples,gp293125::chatgpt,new,AI-generated,AI-generated,0.3702,0.33,True,chatgpt
+3. Held-out test samples,gp163826::chatgpt,new,AI-generated,AI-generated,0.7044,0.33,True,chatgpt
+3. Held-out test samples,gp289408::chatgpt,new,AI-generated,AI-generated,0.7314,0.33,True,chatgpt
+3. Held-out test samples,gp126037::chatgpt,new,AI-generated,AI-generated,0.9825,0.33,True,chatgpt
+3. Held-out test samples,gp042483::chatgpt,new,AI-generated,AI-generated,0.7418,0.33,True,chatgpt
+3. Held-out test samples,gp291609::chatgpt,new,AI-generated,AI-generated,0.9956,0.33,True,chatgpt
+3. Held-out test samples,gp195772::chatgpt,new,AI-generated,AI-generated,0.9122,0.33,True,chatgpt
+3. Held-out test samples,gp250410::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp228797::deepseek_coder,new,AI-generated,AI-generated,0.9984,0.33,True,deepseek_coder
+3. Held-out test samples,gp167475::deepseek_coder,new,AI-generated,AI-generated,0.9716,0.33,True,deepseek_coder
+3. Held-out test samples,gp297133::deepseek_coder,new,AI-generated,AI-generated,0.9987,0.33,True,deepseek_coder
+3. Held-out test samples,gp017470::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp103151::deepseek_coder,new,AI-generated,AI-generated,0.9872,0.33,True,deepseek_coder
+3. Held-out test samples,gp202427::deepseek_coder,new,AI-generated,AI-generated,0.9823,0.33,True,deepseek_coder
+3. Held-out test samples,gp200643::deepseek_coder,new,AI-generated,AI-generated,0.9993,0.33,True,deepseek_coder
+3. Held-out test samples,gp200571::deepseek_coder,new,AI-generated,AI-generated,0.9516,0.33,True,deepseek_coder
+3. Held-out test samples,gp258329::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp007637::deepseek_coder,new,AI-generated,AI-generated,0.9994,0.33,True,deepseek_coder
+3. Held-out test samples,gp003737::deepseek_coder,new,AI-generated,AI-generated,0.9937,0.33,True,deepseek_coder
+3. Held-out test samples,gp298343::deepseek_coder,new,AI-generated,AI-generated,0.9745,0.33,True,deepseek_coder
+3. Held-out test samples,gp047658::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp079308::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp296015::deepseek_coder,new,AI-generated,AI-generated,0.9906,0.33,True,deepseek_coder
+3. Held-out test samples,gp182620::deepseek_coder,new,AI-generated,AI-generated,0.9917,0.33,True,deepseek_coder
+3. Held-out test samples,gp242987::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp030122::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp333627::deepseek_coder,new,AI-generated,AI-generated,0.999,0.33,True,deepseek_coder
+3. Held-out test samples,gp151163::deepseek_coder,new,AI-generated,AI-generated,0.9991,0.33,True,deepseek_coder
+3. Held-out test samples,gp263603::deepseek_coder,new,AI-generated,AI-generated,0.9639,0.33,True,deepseek_coder
+3. Held-out test samples,gp274246::deepseek_coder,new,AI-generated,AI-generated,0.733,0.33,True,deepseek_coder
+3. Held-out test samples,gp025257::deepseek_coder,new,AI-generated,AI-generated,0.9984,0.33,True,deepseek_coder
+3. Held-out test samples,gp128674::deepseek_coder,new,AI-generated,AI-generated,0.9997,0.33,True,deepseek_coder
+3. Held-out test samples,gp001426::deepseek_coder,new,AI-generated,AI-generated,0.9991,0.33,True,deepseek_coder
+3. Held-out test samples,gp232949::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp291958::deepseek_coder,new,AI-generated,AI-generated,0.9986,0.33,True,deepseek_coder
+3. Held-out test samples,gp265263::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp006970::deepseek_coder,new,AI-generated,AI-generated,0.9221,0.33,True,deepseek_coder
+3. Held-out test samples,gp329932::deepseek_coder,new,AI-generated,AI-generated,0.9993,0.33,True,deepseek_coder
+3. Held-out test samples,gp283436::deepseek_coder,new,AI-generated,AI-generated,0.9989,0.33,True,deepseek_coder
+3. Held-out test samples,gp224735::deepseek_coder,new,AI-generated,AI-generated,0.9985,0.33,True,deepseek_coder
+3. Held-out test samples,gp043182::deepseek_coder,new,AI-generated,AI-generated,0.5135,0.33,True,deepseek_coder
+3. Held-out test samples,gp170590::deepseek_coder,new,AI-generated,AI-generated,0.7373,0.33,True,deepseek_coder
+3. Held-out test samples,gp112140::deepseek_coder,new,AI-generated,AI-generated,0.9973,0.33,True,deepseek_coder
+3. Held-out test samples,gp056634::deepseek_coder,new,AI-generated,AI-generated,0.9224,0.33,True,deepseek_coder
+3. Held-out test samples,gp320556::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp334425::deepseek_coder,new,AI-generated,AI-generated,0.9997,0.33,True,deepseek_coder
+3. Held-out test samples,gp103419::deepseek_coder,new,AI-generated,AI-generated,0.9972,0.33,True,deepseek_coder
+3. Held-out test samples,gp069297::deepseek_coder,new,AI-generated,AI-generated,0.9997,0.33,True,deepseek_coder
+3. Held-out test samples,gp106947::deepseek_coder,new,AI-generated,AI-generated,0.9994,0.33,True,deepseek_coder
+3. Held-out test samples,gp047589::deepseek_coder,new,AI-generated,AI-generated,0.9341,0.33,True,deepseek_coder
+3. Held-out test samples,gp028470::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp213741::deepseek_coder,new,AI-generated,AI-generated,0.8231,0.33,True,deepseek_coder
+3. Held-out test samples,gp186721::deepseek_coder,new,AI-generated,AI-generated,0.9957,0.33,True,deepseek_coder
+3. Held-out test samples,gp323760::deepseek_coder,new,AI-generated,AI-generated,0.999,0.33,True,deepseek_coder
+3. Held-out test samples,gp153984::deepseek_coder,new,AI-generated,AI-generated,0.9993,0.33,True,deepseek_coder
+3. Held-out test samples,gp149172::deepseek_coder,new,AI-generated,AI-generated,0.9962,0.33,True,deepseek_coder
+3. Held-out test samples,gp235157::deepseek_coder,new,AI-generated,AI-generated,0.999,0.33,True,deepseek_coder
+3. Held-out test samples,gp248906::deepseek_coder,new,AI-generated,AI-generated,0.9483,0.33,True,deepseek_coder
+3. Held-out test samples,gp048995::deepseek_coder,new,AI-generated,AI-generated,0.8487,0.33,True,deepseek_coder
+3. Held-out test samples,gp070346::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp256846::deepseek_coder,new,AI-generated,AI-generated,0.9407,0.33,True,deepseek_coder
+3. Held-out test samples,gp014019::deepseek_coder,new,AI-generated,AI-generated,0.9961,0.33,True,deepseek_coder
+3. Held-out test samples,gp171948::deepseek_coder,new,AI-generated,AI-generated,0.999,0.33,True,deepseek_coder
+3. Held-out test samples,gp030434::deepseek_coder,new,AI-generated,AI-generated,0.9726,0.33,True,deepseek_coder
+3. Held-out test samples,gp060642::deepseek_coder,new,AI-generated,AI-generated,0.998,0.33,True,deepseek_coder
+3. Held-out test samples,gp200066::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp177809::deepseek_coder,new,AI-generated,AI-generated,0.9971,0.33,True,deepseek_coder
+3. Held-out test samples,gp109908::deepseek_coder,new,AI-generated,AI-generated,0.9995,0.33,True,deepseek_coder
+3. Held-out test samples,gp328123::deepseek_coder,new,AI-generated,AI-generated,0.9818,0.33,True,deepseek_coder
+3. Held-out test samples,gp197006::deepseek_coder,new,AI-generated,AI-generated,0.6217,0.33,True,deepseek_coder
+3. Held-out test samples,gp267041::deepseek_coder,new,AI-generated,AI-generated,0.9705,0.33,True,deepseek_coder
+3. Held-out test samples,gp335557::deepseek_coder,new,AI-generated,AI-generated,0.9643,0.33,True,deepseek_coder
+3. Held-out test samples,gp090918::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp155375::deepseek_coder,new,AI-generated,AI-generated,0.7308,0.33,True,deepseek_coder
+3. Held-out test samples,gp253063::deepseek_coder,new,AI-generated,AI-generated,0.9989,0.33,True,deepseek_coder
+3. Held-out test samples,gp002411::deepseek_coder,new,AI-generated,AI-generated,0.9984,0.33,True,deepseek_coder
+3. Held-out test samples,gp143920::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp102539::deepseek_coder,new,AI-generated,AI-generated,0.9994,0.33,True,deepseek_coder
+3. Held-out test samples,gp262448::deepseek_coder,new,AI-generated,AI-generated,0.9953,0.33,True,deepseek_coder
+3. Held-out test samples,gp301223::deepseek_coder,new,AI-generated,AI-generated,0.9981,0.33,True,deepseek_coder
+3. Held-out test samples,gp299299::deepseek_coder,new,AI-generated,AI-generated,0.999,0.33,True,deepseek_coder
+3. Held-out test samples,gp095210::deepseek_coder,new,AI-generated,AI-generated,0.9986,0.33,True,deepseek_coder
+3. Held-out test samples,gp165536::deepseek_coder,new,AI-generated,AI-generated,0.6073,0.33,True,deepseek_coder
+3. Held-out test samples,gp176204::deepseek_coder,new,AI-generated,AI-generated,0.9689,0.33,True,deepseek_coder
+3. Held-out test samples,gp144466::deepseek_coder,new,AI-generated,AI-generated,0.9996,0.33,True,deepseek_coder
+3. Held-out test samples,gp325948::deepseek_coder,new,AI-generated,AI-generated,0.964,0.33,True,deepseek_coder
+3. Held-out test samples,gp195827::deepseek_coder,new,AI-generated,AI-generated,0.996,0.33,True,deepseek_coder
+3. Held-out test samples,gp118818::deepseek_coder,new,AI-generated,AI-generated,0.9941,0.33,True,deepseek_coder
+3. Held-out test samples,gp298573::deepseek_coder,new,AI-generated,AI-generated,0.9836,0.33,True,deepseek_coder
+3. Held-out test samples,gp218589::deepseek_coder,new,AI-generated,AI-generated,0.9969,0.33,True,deepseek_coder
+3. Held-out test samples,gp334320::deepseek_coder,new,AI-generated,AI-generated,0.9975,0.33,True,deepseek_coder
+3. Held-out test samples,gp033793::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp129326::deepseek_coder,new,AI-generated,AI-generated,0.4923,0.33,True,deepseek_coder
+3. Held-out test samples,gp037044::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp070087::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp092770::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp014351::deepseek_coder,new,AI-generated,AI-generated,0.9995,0.33,True,deepseek_coder
+3. Held-out test samples,gp235278::deepseek_coder,new,AI-generated,AI-generated,0.9996,0.33,True,deepseek_coder
+3. Held-out test samples,gp035206::deepseek_coder,new,AI-generated,AI-generated,0.9473,0.33,True,deepseek_coder
+3. Held-out test samples,gp048954::deepseek_coder,new,AI-generated,AI-generated,0.999,0.33,True,deepseek_coder
+3. Held-out test samples,gp166297::deepseek_coder,new,AI-generated,AI-generated,0.9995,0.33,True,deepseek_coder
+3. Held-out test samples,gp306916::deepseek_coder,new,AI-generated,AI-generated,0.9504,0.33,True,deepseek_coder
+3. Held-out test samples,gp182529::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp099531::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp316675::deepseek_coder,new,AI-generated,AI-generated,0.962,0.33,True,deepseek_coder
+3. Held-out test samples,gp225396::deepseek_coder,new,AI-generated,AI-generated,0.9975,0.33,True,deepseek_coder
+3. Held-out test samples,gp305687::deepseek_coder,new,AI-generated,AI-generated,0.9885,0.33,True,deepseek_coder
+3. Held-out test samples,gp113936::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp243588::deepseek_coder,new,AI-generated,AI-generated,0.994,0.33,True,deepseek_coder
+3. Held-out test samples,gp183096::deepseek_coder,new,AI-generated,AI-generated,0.9996,0.33,True,deepseek_coder
+3. Held-out test samples,gp003241::deepseek_coder,new,AI-generated,AI-generated,0.7416,0.33,True,deepseek_coder
+3. Held-out test samples,gp197872::deepseek_coder,new,AI-generated,AI-generated,0.9848,0.33,True,deepseek_coder
+3. Held-out test samples,gp072138::deepseek_coder,new,AI-generated,AI-generated,0.9875,0.33,True,deepseek_coder
+3. Held-out test samples,gp121867::deepseek_coder,new,AI-generated,AI-generated,0.5314,0.33,True,deepseek_coder
+3. Held-out test samples,gp138638::deepseek_coder,new,AI-generated,AI-generated,0.9984,0.33,True,deepseek_coder
+3. Held-out test samples,gp325487::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp232332::deepseek_coder,new,AI-generated,AI-generated,0.9994,0.33,True,deepseek_coder
+3. Held-out test samples,gp033299::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp023832::deepseek_coder,new,AI-generated,AI-generated,0.9985,0.33,True,deepseek_coder
+3. Held-out test samples,gp168783::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp215815::deepseek_coder,new,AI-generated,AI-generated,0.9953,0.33,True,deepseek_coder
+3. Held-out test samples,gp335600::deepseek_coder,new,AI-generated,AI-generated,0.924,0.33,True,deepseek_coder
+3. Held-out test samples,gp204724::deepseek_coder,new,AI-generated,AI-generated,0.9685,0.33,True,deepseek_coder
+3. Held-out test samples,gp209258::deepseek_coder,new,AI-generated,AI-generated,0.9908,0.33,True,deepseek_coder
+3. Held-out test samples,gp312154::deepseek_coder,new,AI-generated,AI-generated,0.9892,0.33,True,deepseek_coder
+3. Held-out test samples,gp126630::deepseek_coder,new,AI-generated,AI-generated,0.9977,0.33,True,deepseek_coder
+3. Held-out test samples,gp099346::deepseek_coder,new,AI-generated,AI-generated,0.8988,0.33,True,deepseek_coder
+3. Held-out test samples,gp033725::deepseek_coder,new,AI-generated,AI-generated,0.9295,0.33,True,deepseek_coder
+3. Held-out test samples,gp186435::deepseek_coder,new,AI-generated,AI-generated,0.9997,0.33,True,deepseek_coder
+3. Held-out test samples,gp133295::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp131412::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp143769::deepseek_coder,new,AI-generated,AI-generated,0.9988,0.33,True,deepseek_coder
+3. Held-out test samples,gp321527::deepseek_coder,new,AI-generated,AI-generated,0.9669,0.33,True,deepseek_coder
+3. Held-out test samples,gp262654::deepseek_coder,new,AI-generated,AI-generated,0.9985,0.33,True,deepseek_coder
+3. Held-out test samples,gp224403::deepseek_coder,new,AI-generated,AI-generated,0.985,0.33,True,deepseek_coder
+3. Held-out test samples,gp295343::deepseek_coder,new,AI-generated,AI-generated,0.9958,0.33,True,deepseek_coder
+3. Held-out test samples,gp071576::deepseek_coder,new,AI-generated,AI-generated,0.9987,0.33,True,deepseek_coder
+3. Held-out test samples,gp102276::deepseek_coder,new,AI-generated,AI-generated,0.9963,0.33,True,deepseek_coder
+3. Held-out test samples,gp046091::deepseek_coder,new,AI-generated,AI-generated,0.9988,0.33,True,deepseek_coder
+3. Held-out test samples,gp153907::deepseek_coder,new,AI-generated,AI-generated,0.9992,0.33,True,deepseek_coder
+3. Held-out test samples,gp122324::deepseek_coder,new,AI-generated,AI-generated,0.7909,0.33,True,deepseek_coder
+3. Held-out test samples,gp062136::deepseek_coder,new,AI-generated,AI-generated,0.9983,0.33,True,deepseek_coder
+3. Held-out test samples,gp195316::deepseek_coder,new,AI-generated,AI-generated,0.9996,0.33,True,deepseek_coder
+3. Held-out test samples,gp086789::deepseek_coder,new,AI-generated,AI-generated,0.9766,0.33,True,deepseek_coder
+3. Held-out test samples,gp203051::deepseek_coder,new,AI-generated,Human-written,0.1801,0.33,False,deepseek_coder
+3. Held-out test samples,gp023072::deepseek_coder,new,AI-generated,AI-generated,0.9853,0.33,True,deepseek_coder
+3. Held-out test samples,gp056746::deepseek_coder,new,AI-generated,AI-generated,0.9822,0.33,True,deepseek_coder
+3. Held-out test samples,gp258941::deepseek_coder,new,AI-generated,AI-generated,0.9189,0.33,True,deepseek_coder
+3. Held-out test samples,gp266603::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp294259::deepseek_coder,new,AI-generated,AI-generated,0.9942,0.33,True,deepseek_coder
+3. Held-out test samples,gp264160::deepseek_coder,new,AI-generated,AI-generated,0.9973,0.33,True,deepseek_coder
+3. Held-out test samples,gp017597::deepseek_coder,new,AI-generated,AI-generated,0.7512,0.33,True,deepseek_coder
+3. Held-out test samples,gp163690::deepseek_coder,new,AI-generated,AI-generated,0.4742,0.33,True,deepseek_coder
+3. Held-out test samples,gp143961::deepseek_coder,new,AI-generated,AI-generated,0.3632,0.33,True,deepseek_coder
+3. Held-out test samples,gp214977::deepseek_coder,new,AI-generated,AI-generated,0.7095,0.33,True,deepseek_coder
+3. Held-out test samples,gp077515::deepseek_coder,new,AI-generated,AI-generated,0.9993,0.33,True,deepseek_coder
+3. Held-out test samples,gp119212::deepseek_coder,new,AI-generated,AI-generated,0.9991,0.33,True,deepseek_coder
+3. Held-out test samples,gp037679::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp117860::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp113830::deepseek_coder,new,AI-generated,AI-generated,0.8049,0.33,True,deepseek_coder
+3. Held-out test samples,gp100052::deepseek_coder,new,AI-generated,AI-generated,0.9288,0.33,True,deepseek_coder
+3. Held-out test samples,gp132407::deepseek_coder,new,AI-generated,AI-generated,0.9881,0.33,True,deepseek_coder
+3. Held-out test samples,gp276803::deepseek_coder,new,AI-generated,AI-generated,0.9993,0.33,True,deepseek_coder
+3. Held-out test samples,gp292470::deepseek_coder,new,AI-generated,AI-generated,0.5694,0.33,True,deepseek_coder
+3. Held-out test samples,gp260755::deepseek_coder,new,AI-generated,AI-generated,0.9852,0.33,True,deepseek_coder
+3. Held-out test samples,gp105150::deepseek_coder,new,AI-generated,AI-generated,0.9995,0.33,True,deepseek_coder
+3. Held-out test samples,gp011025::deepseek_coder,new,AI-generated,AI-generated,0.9991,0.33,True,deepseek_coder
+3. Held-out test samples,gp324836::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp232463::deepseek_coder,new,AI-generated,AI-generated,0.9863,0.33,True,deepseek_coder
+3. Held-out test samples,gp148090::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp054312::deepseek_coder,new,AI-generated,AI-generated,0.9983,0.33,True,deepseek_coder
+3. Held-out test samples,gp233948::deepseek_coder,new,AI-generated,AI-generated,0.9993,0.33,True,deepseek_coder
+3. Held-out test samples,gp104107::deepseek_coder,new,AI-generated,AI-generated,0.9969,0.33,True,deepseek_coder
+3. Held-out test samples,gp324689::deepseek_coder,new,AI-generated,AI-generated,0.9227,0.33,True,deepseek_coder
+3. Held-out test samples,gp077488::deepseek_coder,new,AI-generated,AI-generated,0.9994,0.33,True,deepseek_coder
+3. Held-out test samples,gp167296::deepseek_coder,new,AI-generated,AI-generated,0.6714,0.33,True,deepseek_coder
+3. Held-out test samples,gp306595::deepseek_coder,new,AI-generated,AI-generated,0.9996,0.33,True,deepseek_coder
+3. Held-out test samples,gp036746::deepseek_coder,new,AI-generated,AI-generated,0.9976,0.33,True,deepseek_coder
+3. Held-out test samples,gp257378::deepseek_coder,new,AI-generated,AI-generated,0.9989,0.33,True,deepseek_coder
+3. Held-out test samples,gp158275::deepseek_coder,new,AI-generated,AI-generated,0.9967,0.33,True,deepseek_coder
+3. Held-out test samples,gp112465::deepseek_coder,new,AI-generated,AI-generated,0.4812,0.33,True,deepseek_coder
+3. Held-out test samples,gp055885::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp236785::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp108107::deepseek_coder,new,AI-generated,AI-generated,0.9566,0.33,True,deepseek_coder
+3. Held-out test samples,gp179383::deepseek_coder,new,AI-generated,AI-generated,0.561,0.33,True,deepseek_coder
+3. Held-out test samples,gp011576::deepseek_coder,new,AI-generated,AI-generated,0.9173,0.33,True,deepseek_coder
+3. Held-out test samples,gp275783::deepseek_coder,new,AI-generated,AI-generated,0.9981,0.33,True,deepseek_coder
+3. Held-out test samples,gp222318::deepseek_coder,new,AI-generated,AI-generated,0.9977,0.33,True,deepseek_coder
+3. Held-out test samples,gp328533::deepseek_coder,new,AI-generated,AI-generated,0.9564,0.33,True,deepseek_coder
+3. Held-out test samples,gp087131::deepseek_coder,new,AI-generated,AI-generated,0.9991,0.33,True,deepseek_coder
+3. Held-out test samples,gp324357::deepseek_coder,new,AI-generated,AI-generated,0.9991,0.33,True,deepseek_coder
+3. Held-out test samples,gp024665::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp051832::deepseek_coder,new,AI-generated,AI-generated,0.6411,0.33,True,deepseek_coder
+3. Held-out test samples,gp127334::deepseek_coder,new,AI-generated,AI-generated,0.9982,0.33,True,deepseek_coder
+3. Held-out test samples,gp217426::deepseek_coder,new,AI-generated,AI-generated,0.9935,0.33,True,deepseek_coder
+3. Held-out test samples,gp009188::deepseek_coder,new,AI-generated,AI-generated,0.9997,0.33,True,deepseek_coder
+3. Held-out test samples,gp330598::deepseek_coder,new,AI-generated,AI-generated,0.9969,0.33,True,deepseek_coder
+3. Held-out test samples,gp225073::deepseek_coder,new,AI-generated,AI-generated,0.9997,0.33,True,deepseek_coder
+3. Held-out test samples,gp298145::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp264477::deepseek_coder,new,AI-generated,AI-generated,0.9819,0.33,True,deepseek_coder
+3. Held-out test samples,gp025745::deepseek_coder,new,AI-generated,AI-generated,0.8111,0.33,True,deepseek_coder
+3. Held-out test samples,gp080684::deepseek_coder,new,AI-generated,AI-generated,0.9267,0.33,True,deepseek_coder
+3. Held-out test samples,gp322480::deepseek_coder,new,AI-generated,AI-generated,0.9857,0.33,True,deepseek_coder
+3. Held-out test samples,gp170501::deepseek_coder,new,AI-generated,AI-generated,0.9997,0.33,True,deepseek_coder
+3. Held-out test samples,gp169964::deepseek_coder,new,AI-generated,AI-generated,0.9985,0.33,True,deepseek_coder
+3. Held-out test samples,gp186829::deepseek_coder,new,AI-generated,AI-generated,0.9978,0.33,True,deepseek_coder
+3. Held-out test samples,gp262006::deepseek_coder,new,AI-generated,AI-generated,0.9715,0.33,True,deepseek_coder
+3. Held-out test samples,gp282313::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp234625::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp068062::deepseek_coder,new,AI-generated,AI-generated,0.8446,0.33,True,deepseek_coder
+3. Held-out test samples,gp057364::deepseek_coder,new,AI-generated,AI-generated,0.9993,0.33,True,deepseek_coder
+3. Held-out test samples,gp336093::deepseek_coder,new,AI-generated,AI-generated,0.9844,0.33,True,deepseek_coder
+3. Held-out test samples,gp073353::deepseek_coder,new,AI-generated,AI-generated,0.9964,0.33,True,deepseek_coder
+3. Held-out test samples,gp336199::deepseek_coder,new,AI-generated,AI-generated,0.9997,0.33,True,deepseek_coder
+3. Held-out test samples,gp316116::deepseek_coder,new,AI-generated,AI-generated,0.9425,0.33,True,deepseek_coder
+3. Held-out test samples,gp001979::deepseek_coder,new,AI-generated,AI-generated,0.9225,0.33,True,deepseek_coder
+3. Held-out test samples,gp336553::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp322969::deepseek_coder,new,AI-generated,AI-generated,0.9714,0.33,True,deepseek_coder
+3. Held-out test samples,gp105488::deepseek_coder,new,AI-generated,AI-generated,0.9026,0.33,True,deepseek_coder
+3. Held-out test samples,gp187858::deepseek_coder,new,AI-generated,AI-generated,0.992,0.33,True,deepseek_coder
+3. Held-out test samples,gp133861::deepseek_coder,new,AI-generated,AI-generated,0.9941,0.33,True,deepseek_coder
+3. Held-out test samples,gp159767::deepseek_coder,new,AI-generated,AI-generated,0.9996,0.33,True,deepseek_coder
+3. Held-out test samples,gp313484::deepseek_coder,new,AI-generated,AI-generated,0.9965,0.33,True,deepseek_coder
+3. Held-out test samples,gp157346::deepseek_coder,new,AI-generated,AI-generated,0.9775,0.33,True,deepseek_coder
+3. Held-out test samples,gp003498::deepseek_coder,new,AI-generated,AI-generated,0.9705,0.33,True,deepseek_coder
+3. Held-out test samples,gp320275::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp224950::deepseek_coder,new,AI-generated,AI-generated,0.9789,0.33,True,deepseek_coder
+3. Held-out test samples,gp204514::deepseek_coder,new,AI-generated,Human-written,0.1454,0.33,False,deepseek_coder
+3. Held-out test samples,gp296107::deepseek_coder,new,AI-generated,AI-generated,0.9191,0.33,True,deepseek_coder
+3. Held-out test samples,gp196946::deepseek_coder,new,AI-generated,AI-generated,0.9965,0.33,True,deepseek_coder
+3. Held-out test samples,gp068934::deepseek_coder,new,AI-generated,AI-generated,0.9977,0.33,True,deepseek_coder
+3. Held-out test samples,gp229814::deepseek_coder,new,AI-generated,AI-generated,1.0,0.33,True,deepseek_coder
+3. Held-out test samples,gp014967::deepseek_coder,new,AI-generated,AI-generated,0.9953,0.33,True,deepseek_coder
+3. Held-out test samples,gp313527::deepseek_coder,new,AI-generated,AI-generated,0.9991,0.33,True,deepseek_coder
+3. Held-out test samples,gp197079::deepseek_coder,new,AI-generated,AI-generated,0.9876,0.33,True,deepseek_coder
+3. Held-out test samples,gp159502::deepseek_coder,new,AI-generated,AI-generated,0.9832,0.33,True,deepseek_coder
+3. Held-out test samples,gp331367::deepseek_coder,new,AI-generated,AI-generated,0.9943,0.33,True,deepseek_coder
+3. Held-out test samples,gp044648::deepseek_coder,new,AI-generated,AI-generated,0.9842,0.33,True,deepseek_coder
+3. Held-out test samples,gp068855::deepseek_coder,new,AI-generated,AI-generated,0.9995,0.33,True,deepseek_coder
+3. Held-out test samples,gp207837::deepseek_coder,new,AI-generated,AI-generated,0.7947,0.33,True,deepseek_coder
+3. Held-out test samples,gp126362::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp123996::deepseek_coder,new,AI-generated,AI-generated,0.9996,0.33,True,deepseek_coder
+3. Held-out test samples,gp075865::deepseek_coder,new,AI-generated,AI-generated,0.9991,0.33,True,deepseek_coder
+3. Held-out test samples,gp093639::deepseek_coder,new,AI-generated,AI-generated,0.9994,0.33,True,deepseek_coder
+3. Held-out test samples,gp276592::deepseek_coder,new,AI-generated,AI-generated,0.9997,0.33,True,deepseek_coder
+3. Held-out test samples,gp087409::deepseek_coder,new,AI-generated,AI-generated,0.996,0.33,True,deepseek_coder
+3. Held-out test samples,gp215775::deepseek_coder,new,AI-generated,AI-generated,0.9974,0.33,True,deepseek_coder
+3. Held-out test samples,gp090113::deepseek_coder,new,AI-generated,AI-generated,0.9912,0.33,True,deepseek_coder
+3. Held-out test samples,gp129824::deepseek_coder,new,AI-generated,AI-generated,0.9982,0.33,True,deepseek_coder
+3. Held-out test samples,gp260891::deepseek_coder,new,AI-generated,AI-generated,0.9998,0.33,True,deepseek_coder
+3. Held-out test samples,gp098391::deepseek_coder,new,AI-generated,AI-generated,0.9997,0.33,True,deepseek_coder
+3. Held-out test samples,gp038842::deepseek_coder,new,AI-generated,AI-generated,0.9128,0.33,True,deepseek_coder
+3. Held-out test samples,gp067912::deepseek_coder,new,AI-generated,AI-generated,0.9995,0.33,True,deepseek_coder
+3. Held-out test samples,gp101814::deepseek_coder,new,AI-generated,AI-generated,0.9996,0.33,True,deepseek_coder
+3. Held-out test samples,gp036678::deepseek_coder,new,AI-generated,AI-generated,0.999,0.33,True,deepseek_coder
+3. Held-out test samples,gp098712::deepseek_coder,new,AI-generated,AI-generated,0.9999,0.33,True,deepseek_coder
+3. Held-out test samples,gp283604::deepseek_coder,new,AI-generated,AI-generated,0.7445,0.33,True,deepseek_coder
+3. Held-out test samples,gp287198::human,new,Human-written,AI-generated,0.5147,0.33,False,human
+3. Held-out test samples,gp204569::human,new,Human-written,AI-generated,0.4149,0.33,False,human
+3. Held-out test samples,gp224814::human,new,Human-written,Human-written,0.3282,0.33,True,human
+3. Held-out test samples,gp039595::human,new,Human-written,Human-written,0.0021,0.33,True,human
+3. Held-out test samples,gp228592::human,new,Human-written,Human-written,0.0644,0.33,True,human
+3. Held-out test samples,gp283334::human,new,Human-written,Human-written,0.0012,0.33,True,human
+3. Held-out test samples,gp193588::human,new,Human-written,Human-written,0.0009,0.33,True,human
+3. Held-out test samples,gp051119::human,new,Human-written,Human-written,0.0662,0.33,True,human
+3. Held-out test samples,gp044995::human,new,Human-written,Human-written,0.0895,0.33,True,human
+3. Held-out test samples,gp183478::human,new,Human-written,Human-written,0.0314,0.33,True,human
+3. Held-out test samples,gp288493::human,new,Human-written,Human-written,0.04,0.33,True,human
+3. Held-out test samples,gp292981::human,new,Human-written,Human-written,0.0726,0.33,True,human
+3. Held-out test samples,gp122844::human,new,Human-written,AI-generated,0.5076,0.33,False,human
+3. Held-out test samples,gp040498::human,new,Human-written,Human-written,0.0001,0.33,True,human
+3. Held-out test samples,gp186285::human,new,Human-written,Human-written,0.0491,0.33,True,human
+3. Held-out test samples,gp047370::human,new,Human-written,Human-written,0.0015,0.33,True,human
+3. Held-out test samples,gp301301::human,new,Human-written,Human-written,0.0125,0.33,True,human
+3. Held-out test samples,gp299068::human,new,Human-written,Human-written,0.0733,0.33,True,human
+3. Held-out test samples,gp073125::human,new,Human-written,Human-written,0.0175,0.33,True,human
+3. Held-out test samples,gp195113::human,new,Human-written,Human-written,0.1273,0.33,True,human
+3. Held-out test samples,gp284494::human,new,Human-written,Human-written,0.0117,0.33,True,human
+3. Held-out test samples,gp210265::human,new,Human-written,Human-written,0.0009,0.33,True,human
+3. Held-out test samples,gp149645::human,new,Human-written,Human-written,0.0479,0.33,True,human
+3. Held-out test samples,gp241596::human,new,Human-written,Human-written,0.0873,0.33,True,human
+3. Held-out test samples,gp086241::human,new,Human-written,Human-written,0.0836,0.33,True,human
+3. Held-out test samples,gp176674::human,new,Human-written,AI-generated,0.3303,0.33,False,human
+3. Held-out test samples,gp320467::human,new,Human-written,Human-written,0.0899,0.33,True,human
+3. Held-out test samples,gp122294::human,new,Human-written,Human-written,0.0207,0.33,True,human
+3. Held-out test samples,gp309707::human,new,Human-written,Human-written,0.011,0.33,True,human
+3. Held-out test samples,gp187299::human,new,Human-written,Human-written,0.0406,0.33,True,human
+3. Held-out test samples,gp022751::human,new,Human-written,Human-written,0.0805,0.33,True,human
+3. Held-out test samples,gp270630::human,new,Human-written,Human-written,0.03,0.33,True,human
+3. Held-out test samples,gp144966::human,new,Human-written,Human-written,0.036,0.33,True,human
+3. Held-out test samples,gp038586::human,new,Human-written,Human-written,0.0077,0.33,True,human
+3. Held-out test samples,gp187892::human,new,Human-written,Human-written,0.1939,0.33,True,human
+3. Held-out test samples,gp195014::human,new,Human-written,AI-generated,0.4155,0.33,False,human
+3. Held-out test samples,gp223764::human,new,Human-written,Human-written,0.0241,0.33,True,human
+3. Held-out test samples,gp149842::human,new,Human-written,Human-written,0.0013,0.33,True,human
+3. Held-out test samples,gp197303::human,new,Human-written,Human-written,0.031,0.33,True,human
+3. Held-out test samples,gp087100::human,new,Human-written,Human-written,0.0184,0.33,True,human
+3. Held-out test samples,gp116506::human,new,Human-written,AI-generated,0.3439,0.33,False,human
+3. Held-out test samples,gp293768::human,new,Human-written,Human-written,0.0801,0.33,True,human
+3. Held-out test samples,gp236826::human,new,Human-written,Human-written,0.0616,0.33,True,human
+3. Held-out test samples,gp027866::human,new,Human-written,Human-written,0.0158,0.33,True,human
+3. Held-out test samples,gp155239::human,new,Human-written,Human-written,0.1571,0.33,True,human
+3. Held-out test samples,gp213418::human,new,Human-written,Human-written,0.0001,0.33,True,human
+3. Held-out test samples,gp002826::human,new,Human-written,AI-generated,0.4053,0.33,False,human
+3. Held-out test samples,gp011542::human,new,Human-written,Human-written,0.0365,0.33,True,human
+3. Held-out test samples,gp124398::human,new,Human-written,AI-generated,0.3519,0.33,False,human
+3. Held-out test samples,gp232051::human,new,Human-written,AI-generated,0.731,0.33,False,human
+3. Held-out test samples,gp062782::human,new,Human-written,Human-written,0.0946,0.33,True,human
+3. Held-out test samples,gp118423::human,new,Human-written,Human-written,0.0458,0.33,True,human
+3. Held-out test samples,gp046553::human,new,Human-written,Human-written,0.0002,0.33,True,human
+3. Held-out test samples,gp184067::human,new,Human-written,Human-written,0.0001,0.33,True,human
+3. Held-out test samples,gp096245::human,new,Human-written,Human-written,0.0063,0.33,True,human
+3. Held-out test samples,gp004902::human,new,Human-written,Human-written,0.1054,0.33,True,human
+3. Held-out test samples,gp272981::human,new,Human-written,Human-written,0.0046,0.33,True,human
+3. Held-out test samples,gp223090::human,new,Human-written,Human-written,0.0493,0.33,True,human
+3. Held-out test samples,gp104077::human,new,Human-written,Human-written,0.0318,0.33,True,human
+3. Held-out test samples,gp266282::human,new,Human-written,Human-written,0.0203,0.33,True,human
+3. Held-out test samples,gp099196::human,new,Human-written,AI-generated,0.7189,0.33,False,human
+3. Held-out test samples,gp248918::human,new,Human-written,Human-written,0.2541,0.33,True,human
+3. Held-out test samples,gp106679::human,new,Human-written,Human-written,0.067,0.33,True,human
+3. Held-out test samples,gp240700::human,new,Human-written,Human-written,0.0,0.33,True,human
+3. Held-out test samples,gp199566::human,new,Human-written,Human-written,0.0296,0.33,True,human
+3. Held-out test samples,gp158723::human,new,Human-written,Human-written,0.2018,0.33,True,human
+3. Held-out test samples,gp216831::human,new,Human-written,AI-generated,0.5018,0.33,False,human
+3. Held-out test samples,gp323574::human,new,Human-written,AI-generated,0.8202,0.33,False,human
+3. Held-out test samples,gp324259::human,new,Human-written,Human-written,0.0409,0.33,True,human
+3. Held-out test samples,gp197888::human,new,Human-written,Human-written,0.0896,0.33,True,human
+3. Held-out test samples,gp141793::human,new,Human-written,Human-written,0.0277,0.33,True,human
+3. Held-out test samples,gp189480::human,new,Human-written,Human-written,0.0156,0.33,True,human
+3. Held-out test samples,gp313484::human,new,Human-written,AI-generated,0.3344,0.33,False,human
+3. Held-out test samples,gp134477::human,new,Human-written,Human-written,0.3276,0.33,True,human
+3. Held-out test samples,gp203266::human,new,Human-written,Human-written,0.0,0.33,True,human
+3. Held-out test samples,gp264477::human,new,Human-written,Human-written,0.2538,0.33,True,human
+3. Held-out test samples,gp020230::human,new,Human-written,Human-written,0.0075,0.33,True,human
+3. Held-out test samples,gp012129::human,new,Human-written,Human-written,0.0054,0.33,True,human
+3. Held-out test samples,gp302711::human,new,Human-written,AI-generated,0.4826,0.33,False,human
+3. Held-out test samples,gp176502::human,new,Human-written,Human-written,0.0971,0.33,True,human
+3. Held-out test samples,gp155145::human,new,Human-written,Human-written,0.0344,0.33,True,human
+3. Held-out test samples,gp315199::human,new,Human-written,Human-written,0.0207,0.33,True,human
+3. Held-out test samples,gp286487::human,new,Human-written,Human-written,0.0118,0.33,True,human
+3. Held-out test samples,gp064704::human,new,Human-written,Human-written,0.0714,0.33,True,human
+3. Held-out test samples,gp090918::human,new,Human-written,Human-written,0.0114,0.33,True,human
+3. Held-out test samples,gp276486::human,new,Human-written,Human-written,0.0503,0.33,True,human
+3. Held-out test samples,gp215690::human,new,Human-written,Human-written,0.172,0.33,True,human
+3. Held-out test samples,gp056643::human,new,Human-written,AI-generated,0.3572,0.33,False,human
+3. Held-out test samples,gp052274::human,new,Human-written,Human-written,0.0955,0.33,True,human
+3. Held-out test samples,gp335287::human,new,Human-written,Human-written,0.1771,0.33,True,human
+3. Held-out test samples,gp146126::human,new,Human-written,AI-generated,0.4379,0.33,False,human
+3. Held-out test samples,gp102600::human,new,Human-written,Human-written,0.0393,0.33,True,human
+3. Held-out test samples,gp042365::human,new,Human-written,Human-written,0.0184,0.33,True,human
+3. Held-out test samples,gp089523::human,new,Human-written,Human-written,0.1621,0.33,True,human
+3. Held-out test samples,gp279579::human,new,Human-written,Human-written,0.0223,0.33,True,human
+3. Held-out test samples,gp301994::human,new,Human-written,Human-written,0.0813,0.33,True,human
+3. Held-out test samples,gp061976::human,new,Human-written,Human-written,0.2393,0.33,True,human
+3. Held-out test samples,gp060084::human,new,Human-written,Human-written,0.1005,0.33,True,human
+3. Held-out test samples,gp330123::human,new,Human-written,Human-written,0.0,0.33,True,human
+3. Held-out test samples,gp029618::human,new,Human-written,Human-written,0.0732,0.33,True,human
+3. Held-out test samples,gp136008::human,new,Human-written,Human-written,0.0868,0.33,True,human
+3. Held-out test samples,gp040307::human,new,Human-written,Human-written,0.0192,0.33,True,human
+3. Held-out test samples,gp046878::human,new,Human-written,Human-written,0.0011,0.33,True,human
+3. Held-out test samples,gp064284::human,new,Human-written,Human-written,0.0656,0.33,True,human
+3. Held-out test samples,gp195822::human,new,Human-written,Human-written,0.0435,0.33,True,human
+3. Held-out test samples,gp332370::human,new,Human-written,Human-written,0.1038,0.33,True,human
+3. Held-out test samples,gp079501::human,new,Human-written,Human-written,0.0094,0.33,True,human
+3. Held-out test samples,gp277582::human,new,Human-written,Human-written,0.1592,0.33,True,human
+3. Held-out test samples,gp216817::human,new,Human-written,AI-generated,0.4102,0.33,False,human
+3. Held-out test samples,gp114419::human,new,Human-written,Human-written,0.0305,0.33,True,human
+3. Held-out test samples,gp140542::human,new,Human-written,Human-written,0.0668,0.33,True,human
+3. Held-out test samples,gp325331::human,new,Human-written,AI-generated,0.8325,0.33,False,human
+3. Held-out test samples,gp021383::human,new,Human-written,Human-written,0.0838,0.33,True,human
+3. Held-out test samples,gp069220::human,new,Human-written,Human-written,0.1236,0.33,True,human
+3. Held-out test samples,gp100832::human,new,Human-written,Human-written,0.3023,0.33,True,human
+3. Held-out test samples,gp138708::human,new,Human-written,Human-written,0.0055,0.33,True,human
+3. Held-out test samples,gp309688::human,new,Human-written,Human-written,0.066,0.33,True,human
+3. Held-out test samples,gp169435::human,new,Human-written,Human-written,0.1083,0.33,True,human
+3. Held-out test samples,gp035667::human,new,Human-written,Human-written,0.044,0.33,True,human
+3. Held-out test samples,gp175676::human,new,Human-written,Human-written,0.1016,0.33,True,human
+3. Held-out test samples,gp228576::human,new,Human-written,Human-written,0.0018,0.33,True,human
+3. Held-out test samples,gp285516::human,new,Human-written,Human-written,0.0098,0.33,True,human
+3. Held-out test samples,gp331221::human,new,Human-written,Human-written,0.0882,0.33,True,human
+3. Held-out test samples,gp313719::human,new,Human-written,Human-written,0.1168,0.33,True,human
+3. Held-out test samples,gp321995::human,new,Human-written,AI-generated,0.5337,0.33,False,human
+3. Held-out test samples,gp307790::human,new,Human-written,Human-written,0.1033,0.33,True,human
+3. Held-out test samples,gp290233::human,new,Human-written,Human-written,0.0,0.33,True,human
+3. Held-out test samples,gp180571::human,new,Human-written,Human-written,0.0637,0.33,True,human
+3. Held-out test samples,gp272237::human,new,Human-written,Human-written,0.0072,0.33,True,human
+3. Held-out test samples,gp103204::human,new,Human-written,Human-written,0.0066,0.33,True,human
+3. Held-out test samples,gp027193::human,new,Human-written,Human-written,0.0059,0.33,True,human
+3. Held-out test samples,gp172920::human,new,Human-written,Human-written,0.0191,0.33,True,human
+3. Held-out test samples,gp063055::human,new,Human-written,Human-written,0.0951,0.33,True,human
+3. Held-out test samples,gp200959::human,new,Human-written,Human-written,0.2181,0.33,True,human
+3. Held-out test samples,gp306065::human,new,Human-written,Human-written,0.1057,0.33,True,human
+3. Held-out test samples,gp295406::human,new,Human-written,Human-written,0.1406,0.33,True,human
+3. Held-out test samples,gp116834::human,new,Human-written,Human-written,0.0774,0.33,True,human
+3. Held-out test samples,gp016006::human,new,Human-written,Human-written,0.1273,0.33,True,human
+3. Held-out test samples,gp132034::human,new,Human-written,Human-written,0.1483,0.33,True,human
+3. Held-out test samples,gp028604::human,new,Human-written,Human-written,0.0001,0.33,True,human
+3. Held-out test samples,gp191039::human,new,Human-written,Human-written,0.0808,0.33,True,human
+3. Held-out test samples,gp285145::human,new,Human-written,Human-written,0.0006,0.33,True,human
+3. Held-out test samples,gp235478::human,new,Human-written,Human-written,0.1065,0.33,True,human
+3. Held-out test samples,gp158584::human,new,Human-written,Human-written,0.0749,0.33,True,human
+3. Held-out test samples,gp072121::human,new,Human-written,AI-generated,0.6031,0.33,False,human
+3. Held-out test samples,gp109726::human,new,Human-written,Human-written,0.0558,0.33,True,human
+3. Held-out test samples,gp082861::human,new,Human-written,Human-written,0.0326,0.33,True,human
+3. Held-out test samples,gp204070::human,new,Human-written,Human-written,0.0278,0.33,True,human
+3. Held-out test samples,gp023335::human,new,Human-written,Human-written,0.0616,0.33,True,human
+3. Held-out test samples,gp232491::human,new,Human-written,Human-written,0.1931,0.33,True,human
+3. Held-out test samples,gp232396::human,new,Human-written,Human-written,0.005,0.33,True,human
+3. Held-out test samples,gp313805::human,new,Human-written,Human-written,0.015,0.33,True,human
+3. Held-out test samples,gp199026::human,new,Human-written,Human-written,0.0134,0.33,True,human
+3. Held-out test samples,gp311690::human,new,Human-written,Human-written,0.0547,0.33,True,human
+3. Held-out test samples,gp155278::human,new,Human-written,Human-written,0.0,0.33,True,human
+3. Held-out test samples,gp077675::human,new,Human-written,Human-written,0.0124,0.33,True,human
+3. Held-out test samples,gp207085::human,new,Human-written,Human-written,0.0298,0.33,True,human
+3. Held-out test samples,gp114321::human,new,Human-written,Human-written,0.0009,0.33,True,human
+3. Held-out test samples,gp029943::human,new,Human-written,Human-written,0.1733,0.33,True,human
+3. Held-out test samples,gp034997::human,new,Human-written,Human-written,0.252,0.33,True,human
+3. Held-out test samples,gp300560::human,new,Human-written,Human-written,0.2338,0.33,True,human
+3. Held-out test samples,gp203791::human,new,Human-written,Human-written,0.0071,0.33,True,human
+3. Held-out test samples,gp098502::human,new,Human-written,Human-written,0.0005,0.33,True,human
+3. Held-out test samples,gp178965::human,new,Human-written,Human-written,0.0994,0.33,True,human
+3. Held-out test samples,gp079622::human,new,Human-written,Human-written,0.0095,0.33,True,human
+3. Held-out test samples,gp014458::human,new,Human-written,Human-written,0.0026,0.33,True,human
+3. Held-out test samples,gp002051::human,new,Human-written,Human-written,0.0035,0.33,True,human
+3. Held-out test samples,gp201845::human,new,Human-written,Human-written,0.2124,0.33,True,human
+3. Held-out test samples,gp072904::human,new,Human-written,Human-written,0.0503,0.33,True,human
+3. Held-out test samples,gp222748::human,new,Human-written,AI-generated,0.3455,0.33,False,human
+3. Held-out test samples,gp116462::human,new,Human-written,Human-written,0.1359,0.33,True,human
+3. Held-out test samples,gp027721::human,new,Human-written,Human-written,0.0338,0.33,True,human
+3. Held-out test samples,gp148804::human,new,Human-written,Human-written,0.1265,0.33,True,human
+3. Held-out test samples,gp156793::human,new,Human-written,Human-written,0.0256,0.33,True,human
+3. Held-out test samples,gp061740::human,new,Human-written,Human-written,0.2846,0.33,True,human
+3. Held-out test samples,gp238326::human,new,Human-written,Human-written,0.0062,0.33,True,human
+3. Held-out test samples,gp326959::human,new,Human-written,Human-written,0.0654,0.33,True,human
+3. Held-out test samples,gp312553::human,new,Human-written,Human-written,0.1561,0.33,True,human
+3. Held-out test samples,gp105959::human,new,Human-written,Human-written,0.046,0.33,True,human
+3. Held-out test samples,gp151687::human,new,Human-written,Human-written,0.0659,0.33,True,human
+3. Held-out test samples,gp287281::human,new,Human-written,Human-written,0.022,0.33,True,human
+3. Held-out test samples,gp059878::human,new,Human-written,AI-generated,0.5009,0.33,False,human
+3. Held-out test samples,gp074274::human,new,Human-written,Human-written,0.0547,0.33,True,human
+3. Held-out test samples,gp227244::human,new,Human-written,Human-written,0.0069,0.33,True,human
+3. Held-out test samples,gp202468::human,new,Human-written,Human-written,0.2469,0.33,True,human
+3. Held-out test samples,gp156468::human,new,Human-written,Human-written,0.0333,0.33,True,human
+3. Held-out test samples,gp283163::human,new,Human-written,Human-written,0.0256,0.33,True,human
+3. Held-out test samples,gp155483::human,new,Human-written,Human-written,0.0233,0.33,True,human
+3. Held-out test samples,gp271325::human,new,Human-written,Human-written,0.0036,0.33,True,human
+3. Held-out test samples,gp181045::human,new,Human-written,Human-written,0.0214,0.33,True,human
+3. Held-out test samples,gp079308::human,new,Human-written,Human-written,0.1375,0.33,True,human
+3. Held-out test samples,gp279567::human,new,Human-written,Human-written,0.0,0.33,True,human
+3. Held-out test samples,gp111563::human,new,Human-written,Human-written,0.0033,0.33,True,human
+3. Held-out test samples,gp156298::human,new,Human-written,Human-written,0.1932,0.33,True,human
+3. Held-out test samples,gp069423::human,new,Human-written,Human-written,0.2546,0.33,True,human
+3. Held-out test samples,gp245389::human,new,Human-written,Human-written,0.0141,0.33,True,human
+3. Held-out test samples,gp080088::human,new,Human-written,Human-written,0.0347,0.33,True,human
+3. Held-out test samples,gp141851::human,new,Human-written,Human-written,0.0686,0.33,True,human
+3. Held-out test samples,gp206309::human,new,Human-written,Human-written,0.0012,0.33,True,human
+3. Held-out test samples,gp335257::human,new,Human-written,Human-written,0.0033,0.33,True,human
+3. Held-out test samples,gp300437::human,new,Human-written,Human-written,0.2825,0.33,True,human
+3. Held-out test samples,gp161902::human,new,Human-written,Human-written,0.0021,0.33,True,human
+3. Held-out test samples,gp005328::human,new,Human-written,Human-written,0.0038,0.33,True,human
+3. Held-out test samples,gp136165::human,new,Human-written,Human-written,0.0257,0.33,True,human
+3. Held-out test samples,gp067458::human,new,Human-written,Human-written,0.0048,0.33,True,human
+3. Held-out test samples,gp058476::human,new,Human-written,Human-written,0.0034,0.33,True,human
+3. Held-out test samples,gp169036::human,new,Human-written,Human-written,0.0144,0.33,True,human
+3. Held-out test samples,gp264979::human,new,Human-written,Human-written,0.0674,0.33,True,human
+3. Held-out test samples,gp236544::human,new,Human-written,Human-written,0.0449,0.33,True,human
+3. Held-out test samples,gp058739::human,new,Human-written,Human-written,0.0329,0.33,True,human
+3. Held-out test samples,gp088521::human,new,Human-written,Human-written,0.0175,0.33,True,human
+3. Held-out test samples,gp161064::human,new,Human-written,Human-written,0.0186,0.33,True,human
+3. Held-out test samples,gp323345::human,new,Human-written,AI-generated,0.9882,0.33,False,human
+3. Held-out test samples,gp093268::human,new,Human-written,Human-written,0.0965,0.33,True,human
+3. Held-out test samples,gp154042::human,new,Human-written,Human-written,0.0115,0.33,True,human
+3. Held-out test samples,gp286942::human,new,Human-written,Human-written,0.0308,0.33,True,human
+3. Held-out test samples,gp278691::human,new,Human-written,Human-written,0.0005,0.33,True,human
+3. Held-out test samples,gp165662::human,new,Human-written,Human-written,0.0061,0.33,True,human
+3. Held-out test samples,gp297110::human,new,Human-written,Human-written,0.0676,0.33,True,human
+3. Held-out test samples,gp011802::human,new,Human-written,AI-generated,0.4825,0.33,False,human
+3. Held-out test samples,gp067175::human,new,Human-written,Human-written,0.2819,0.33,True,human
+3. Held-out test samples,gp105393::human,new,Human-written,AI-generated,0.6539,0.33,False,human
+3. Held-out test samples,gp173486::human,new,Human-written,Human-written,0.255,0.33,True,human
+3. Held-out test samples,gp017477::human,new,Human-written,Human-written,0.0199,0.33,True,human
+3. Held-out test samples,gp202840::human,new,Human-written,Human-written,0.2024,0.33,True,human
+3. Held-out test samples,gp205577::human,new,Human-written,Human-written,0.2566,0.33,True,human
+3. Held-out test samples,gp145320::human,new,Human-written,Human-written,0.0094,0.33,True,human
+3. Held-out test samples,gp086058::human,new,Human-written,Human-written,0.2218,0.33,True,human
+3. Held-out test samples,gp002072::human,new,Human-written,AI-generated,0.3349,0.33,False,human
+3. Held-out test samples,gp274271::human,new,Human-written,Human-written,0.0296,0.33,True,human
+3. Held-out test samples,gp031395::human,new,Human-written,Human-written,0.2789,0.33,True,human
+3. Held-out test samples,gp054740::human,new,Human-written,Human-written,0.0037,0.33,True,human
+3. Held-out test samples,gp284357::human,new,Human-written,Human-written,0.0009,0.33,True,human
+3. Held-out test samples,gp182258::human,new,Human-written,AI-generated,0.5434,0.33,False,human
+3. Held-out test samples,gp026821::human,new,Human-written,AI-generated,0.3674,0.33,False,human
+3. Held-out test samples,gp117505::human,new,Human-written,Human-written,0.0072,0.33,True,human
+3. Held-out test samples,gp289914::human,new,Human-written,Human-written,0.2133,0.33,True,human
+3. Held-out test samples,gp170411::human,new,Human-written,Human-written,0.0048,0.33,True,human
+3. Held-out test samples,gp255379::human,new,Human-written,Human-written,0.1523,0.33,True,human
+3. Held-out test samples,gp086553::human,new,Human-written,Human-written,0.0565,0.33,True,human
+3. Held-out test samples,gp124411::human,new,Human-written,Human-written,0.0373,0.33,True,human
+3. Held-out test samples,gp100029::human,new,Human-written,Human-written,0.0173,0.33,True,human
+3. Held-out test samples,gp215263::human,new,Human-written,AI-generated,0.4715,0.33,False,human
+3. Held-out test samples,gp034061::human,new,Human-written,Human-written,0.0044,0.33,True,human
+3. Held-out test samples,gp311294::human,new,Human-written,AI-generated,0.4206,0.33,False,human
+3. Held-out test samples,gp156511::human,new,Human-written,Human-written,0.0013,0.33,True,human
+3. Held-out test samples,gp068571::human,new,Human-written,Human-written,0.0441,0.33,True,human
+3. Held-out test samples,gp123341::human,new,Human-written,Human-written,0.2436,0.33,True,human
+3. Held-out test samples,gp273348::human,new,Human-written,Human-written,0.0012,0.33,True,human
+3. Held-out test samples,gp176830::human,new,Human-written,Human-written,0.2733,0.33,True,human
+3. Held-out test samples,gp312544::qwen,new,AI-generated,AI-generated,0.8127,0.33,True,qwen
+3. Held-out test samples,gp244984::qwen,new,AI-generated,AI-generated,0.6801,0.33,True,qwen
+3. Held-out test samples,gp128811::qwen,new,AI-generated,AI-generated,0.9962,0.33,True,qwen
+3. Held-out test samples,gp094432::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp074442::qwen,new,AI-generated,AI-generated,0.5535,0.33,True,qwen
+3. Held-out test samples,gp091830::qwen,new,AI-generated,AI-generated,0.9983,0.33,True,qwen
+3. Held-out test samples,gp092599::qwen,new,AI-generated,AI-generated,0.9313,0.33,True,qwen
+3. Held-out test samples,gp247821::qwen,new,AI-generated,AI-generated,0.9986,0.33,True,qwen
+3. Held-out test samples,gp153269::qwen,new,AI-generated,AI-generated,0.5154,0.33,True,qwen
+3. Held-out test samples,gp165991::qwen,new,AI-generated,AI-generated,0.9608,0.33,True,qwen
+3. Held-out test samples,gp137848::qwen,new,AI-generated,AI-generated,0.9966,0.33,True,qwen
+3. Held-out test samples,gp281534::qwen,new,AI-generated,AI-generated,0.9686,0.33,True,qwen
+3. Held-out test samples,gp009627::qwen,new,AI-generated,AI-generated,0.8751,0.33,True,qwen
+3. Held-out test samples,gp224693::qwen,new,AI-generated,Human-written,0.1695,0.33,False,qwen
+3. Held-out test samples,gp282872::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp078478::qwen,new,AI-generated,AI-generated,0.6187,0.33,True,qwen
+3. Held-out test samples,gp148814::qwen,new,AI-generated,Human-written,0.2274,0.33,False,qwen
+3. Held-out test samples,gp188210::qwen,new,AI-generated,Human-written,0.2271,0.33,False,qwen
+3. Held-out test samples,gp210615::qwen,new,AI-generated,AI-generated,0.9998,0.33,True,qwen
+3. Held-out test samples,gp191658::qwen,new,AI-generated,AI-generated,0.9991,0.33,True,qwen
+3. Held-out test samples,gp245333::qwen,new,AI-generated,AI-generated,0.8414,0.33,True,qwen
+3. Held-out test samples,gp256248::qwen,new,AI-generated,AI-generated,0.9997,0.33,True,qwen
+3. Held-out test samples,gp184946::qwen,new,AI-generated,AI-generated,0.9561,0.33,True,qwen
+3. Held-out test samples,gp201229::qwen,new,AI-generated,AI-generated,0.7747,0.33,True,qwen
+3. Held-out test samples,gp100502::qwen,new,AI-generated,AI-generated,0.5026,0.33,True,qwen
+3. Held-out test samples,gp335076::qwen,new,AI-generated,AI-generated,0.5718,0.33,True,qwen
+3. Held-out test samples,gp023047::qwen,new,AI-generated,AI-generated,0.6311,0.33,True,qwen
+3. Held-out test samples,gp090111::qwen,new,AI-generated,AI-generated,0.8877,0.33,True,qwen
+3. Held-out test samples,gp182984::qwen,new,AI-generated,AI-generated,0.7509,0.33,True,qwen
+3. Held-out test samples,gp280168::qwen,new,AI-generated,AI-generated,0.982,0.33,True,qwen
+3. Held-out test samples,gp251071::qwen,new,AI-generated,AI-generated,0.5107,0.33,True,qwen
+3. Held-out test samples,gp285927::qwen,new,AI-generated,Human-written,0.2916,0.33,False,qwen
+3. Held-out test samples,gp147832::qwen,new,AI-generated,AI-generated,0.8922,0.33,True,qwen
+3. Held-out test samples,gp165660::qwen,new,AI-generated,AI-generated,0.871,0.33,True,qwen
+3. Held-out test samples,gp178766::qwen,new,AI-generated,AI-generated,0.4538,0.33,True,qwen
+3. Held-out test samples,gp234620::qwen,new,AI-generated,AI-generated,0.7283,0.33,True,qwen
+3. Held-out test samples,gp022122::qwen,new,AI-generated,AI-generated,0.9841,0.33,True,qwen
+3. Held-out test samples,gp120278::qwen,new,AI-generated,Human-written,0.1095,0.33,False,qwen
+3. Held-out test samples,gp157857::qwen,new,AI-generated,AI-generated,0.6265,0.33,True,qwen
+3. Held-out test samples,gp242073::qwen,new,AI-generated,AI-generated,0.7461,0.33,True,qwen
+3. Held-out test samples,gp134269::qwen,new,AI-generated,AI-generated,0.9993,0.33,True,qwen
+3. Held-out test samples,gp047117::qwen,new,AI-generated,AI-generated,0.9601,0.33,True,qwen
+3. Held-out test samples,gp218117::qwen,new,AI-generated,AI-generated,0.8933,0.33,True,qwen
+3. Held-out test samples,gp113776::qwen,new,AI-generated,Human-written,0.2733,0.33,False,qwen
+3. Held-out test samples,gp119455::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp084374::qwen,new,AI-generated,AI-generated,0.9996,0.33,True,qwen
+3. Held-out test samples,gp091542::qwen,new,AI-generated,AI-generated,0.9979,0.33,True,qwen
+3. Held-out test samples,gp127761::qwen,new,AI-generated,AI-generated,0.8724,0.33,True,qwen
+3. Held-out test samples,gp014093::qwen,new,AI-generated,AI-generated,0.6042,0.33,True,qwen
+3. Held-out test samples,gp101090::qwen,new,AI-generated,AI-generated,0.9622,0.33,True,qwen
+3. Held-out test samples,gp288031::qwen,new,AI-generated,AI-generated,0.9987,0.33,True,qwen
+3. Held-out test samples,gp258209::qwen,new,AI-generated,AI-generated,0.9999,0.33,True,qwen
+3. Held-out test samples,gp091134::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp041101::qwen,new,AI-generated,AI-generated,0.9995,0.33,True,qwen
+3. Held-out test samples,gp019192::qwen,new,AI-generated,AI-generated,0.5676,0.33,True,qwen
+3. Held-out test samples,gp006008::qwen,new,AI-generated,AI-generated,0.9723,0.33,True,qwen
+3. Held-out test samples,gp132344::qwen,new,AI-generated,AI-generated,0.953,0.33,True,qwen
+3. Held-out test samples,gp334061::qwen,new,AI-generated,AI-generated,0.9962,0.33,True,qwen
+3. Held-out test samples,gp328624::qwen,new,AI-generated,AI-generated,0.9995,0.33,True,qwen
+3. Held-out test samples,gp008479::qwen,new,AI-generated,AI-generated,0.4769,0.33,True,qwen
+3. Held-out test samples,gp210832::qwen,new,AI-generated,AI-generated,0.6756,0.33,True,qwen
+3. Held-out test samples,gp003706::qwen,new,AI-generated,AI-generated,0.9835,0.33,True,qwen
+3. Held-out test samples,gp017848::qwen,new,AI-generated,AI-generated,0.885,0.33,True,qwen
+3. Held-out test samples,gp209181::qwen,new,AI-generated,AI-generated,0.9406,0.33,True,qwen
+3. Held-out test samples,gp031883::qwen,new,AI-generated,AI-generated,0.7878,0.33,True,qwen
+3. Held-out test samples,gp071939::qwen,new,AI-generated,AI-generated,0.9997,0.33,True,qwen
+3. Held-out test samples,gp128549::qwen,new,AI-generated,AI-generated,0.9981,0.33,True,qwen
+3. Held-out test samples,gp250314::qwen,new,AI-generated,AI-generated,0.9962,0.33,True,qwen
+3. Held-out test samples,gp016226::qwen,new,AI-generated,AI-generated,0.7241,0.33,True,qwen
+3. Held-out test samples,gp019185::qwen,new,AI-generated,AI-generated,0.9577,0.33,True,qwen
+3. Held-out test samples,gp012772::qwen,new,AI-generated,AI-generated,0.6453,0.33,True,qwen
+3. Held-out test samples,gp321181::qwen,new,AI-generated,AI-generated,0.9947,0.33,True,qwen
+3. Held-out test samples,gp008612::qwen,new,AI-generated,AI-generated,0.5134,0.33,True,qwen
+3. Held-out test samples,gp315004::qwen,new,AI-generated,AI-generated,0.9993,0.33,True,qwen
+3. Held-out test samples,gp335224::qwen,new,AI-generated,AI-generated,0.7343,0.33,True,qwen
+3. Held-out test samples,gp302986::qwen,new,AI-generated,AI-generated,0.9246,0.33,True,qwen
+3. Held-out test samples,gp323118::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp243408::qwen,new,AI-generated,AI-generated,0.813,0.33,True,qwen
+3. Held-out test samples,gp098809::qwen,new,AI-generated,AI-generated,0.9999,0.33,True,qwen
+3. Held-out test samples,gp298463::qwen,new,AI-generated,AI-generated,0.7097,0.33,True,qwen
+3. Held-out test samples,gp262200::qwen,new,AI-generated,AI-generated,0.9162,0.33,True,qwen
+3. Held-out test samples,gp328918::qwen,new,AI-generated,AI-generated,0.9639,0.33,True,qwen
+3. Held-out test samples,gp155417::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp321018::qwen,new,AI-generated,AI-generated,0.9996,0.33,True,qwen
+3. Held-out test samples,gp144246::qwen,new,AI-generated,AI-generated,0.8499,0.33,True,qwen
+3. Held-out test samples,gp298110::qwen,new,AI-generated,AI-generated,0.7425,0.33,True,qwen
+3. Held-out test samples,gp106338::qwen,new,AI-generated,AI-generated,0.5636,0.33,True,qwen
+3. Held-out test samples,gp090560::qwen,new,AI-generated,AI-generated,0.3963,0.33,True,qwen
+3. Held-out test samples,gp032625::qwen,new,AI-generated,AI-generated,0.983,0.33,True,qwen
+3. Held-out test samples,gp327583::qwen,new,AI-generated,AI-generated,0.9983,0.33,True,qwen
+3. Held-out test samples,gp258741::qwen,new,AI-generated,AI-generated,0.9855,0.33,True,qwen
+3. Held-out test samples,gp202803::qwen,new,AI-generated,AI-generated,0.9935,0.33,True,qwen
+3. Held-out test samples,gp157992::qwen,new,AI-generated,AI-generated,0.8507,0.33,True,qwen
+3. Held-out test samples,gp306768::qwen,new,AI-generated,AI-generated,0.9263,0.33,True,qwen
+3. Held-out test samples,gp311473::qwen,new,AI-generated,AI-generated,0.9993,0.33,True,qwen
+3. Held-out test samples,gp168703::qwen,new,AI-generated,AI-generated,0.6336,0.33,True,qwen
+3. Held-out test samples,gp269432::qwen,new,AI-generated,AI-generated,0.3898,0.33,True,qwen
+3. Held-out test samples,gp202835::qwen,new,AI-generated,AI-generated,0.9999,0.33,True,qwen
+3. Held-out test samples,gp084235::qwen,new,AI-generated,AI-generated,0.9954,0.33,True,qwen
+3. Held-out test samples,gp160564::qwen,new,AI-generated,AI-generated,0.3692,0.33,True,qwen
+3. Held-out test samples,gp198663::qwen,new,AI-generated,AI-generated,0.9989,0.33,True,qwen
+3. Held-out test samples,gp017364::qwen,new,AI-generated,AI-generated,0.7932,0.33,True,qwen
+3. Held-out test samples,gp117488::qwen,new,AI-generated,AI-generated,0.6745,0.33,True,qwen
+3. Held-out test samples,gp289184::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp066173::qwen,new,AI-generated,AI-generated,0.5697,0.33,True,qwen
+3. Held-out test samples,gp007570::qwen,new,AI-generated,AI-generated,0.7428,0.33,True,qwen
+3. Held-out test samples,gp090710::qwen,new,AI-generated,AI-generated,0.9985,0.33,True,qwen
+3. Held-out test samples,gp306752::qwen,new,AI-generated,AI-generated,0.9574,0.33,True,qwen
+3. Held-out test samples,gp297133::qwen,new,AI-generated,AI-generated,0.9302,0.33,True,qwen
+3. Held-out test samples,gp230657::qwen,new,AI-generated,AI-generated,0.9999,0.33,True,qwen
+3. Held-out test samples,gp307405::qwen,new,AI-generated,AI-generated,0.5985,0.33,True,qwen
+3. Held-out test samples,gp304904::qwen,new,AI-generated,AI-generated,0.5737,0.33,True,qwen
+3. Held-out test samples,gp013150::qwen,new,AI-generated,AI-generated,0.9919,0.33,True,qwen
+3. Held-out test samples,gp079557::qwen,new,AI-generated,AI-generated,0.9592,0.33,True,qwen
+3. Held-out test samples,gp169634::qwen,new,AI-generated,AI-generated,0.7171,0.33,True,qwen
+3. Held-out test samples,gp016806::qwen,new,AI-generated,AI-generated,0.5176,0.33,True,qwen
+3. Held-out test samples,gp299661::qwen,new,AI-generated,AI-generated,0.9999,0.33,True,qwen
+3. Held-out test samples,gp107804::qwen,new,AI-generated,AI-generated,0.8847,0.33,True,qwen
+3. Held-out test samples,gp251150::qwen,new,AI-generated,AI-generated,0.9357,0.33,True,qwen
+3. Held-out test samples,gp076580::qwen,new,AI-generated,AI-generated,0.9968,0.33,True,qwen
+3. Held-out test samples,gp284775::qwen,new,AI-generated,AI-generated,0.8183,0.33,True,qwen
+3. Held-out test samples,gp180080::qwen,new,AI-generated,AI-generated,0.6928,0.33,True,qwen
+3. Held-out test samples,gp264354::qwen,new,AI-generated,AI-generated,0.6901,0.33,True,qwen
+3. Held-out test samples,gp168306::qwen,new,AI-generated,AI-generated,0.64,0.33,True,qwen
+3. Held-out test samples,gp300223::qwen,new,AI-generated,AI-generated,0.8371,0.33,True,qwen
+3. Held-out test samples,gp222226::qwen,new,AI-generated,AI-generated,0.8832,0.33,True,qwen
+3. Held-out test samples,gp009518::qwen,new,AI-generated,AI-generated,0.9822,0.33,True,qwen
+3. Held-out test samples,gp114479::qwen,new,AI-generated,AI-generated,0.8606,0.33,True,qwen
+3. Held-out test samples,gp229540::qwen,new,AI-generated,AI-generated,0.7813,0.33,True,qwen
+3. Held-out test samples,gp325003::qwen,new,AI-generated,AI-generated,0.6585,0.33,True,qwen
+3. Held-out test samples,gp218139::qwen,new,AI-generated,AI-generated,0.9895,0.33,True,qwen
+3. Held-out test samples,gp290308::qwen,new,AI-generated,AI-generated,0.9411,0.33,True,qwen
+3. Held-out test samples,gp035011::qwen,new,AI-generated,AI-generated,0.9628,0.33,True,qwen
+3. Held-out test samples,gp129282::qwen,new,AI-generated,Human-written,0.2736,0.33,False,qwen
+3. Held-out test samples,gp189659::qwen,new,AI-generated,AI-generated,0.9997,0.33,True,qwen
+3. Held-out test samples,gp119483::qwen,new,AI-generated,AI-generated,0.884,0.33,True,qwen
+3. Held-out test samples,gp304862::qwen,new,AI-generated,AI-generated,0.9236,0.33,True,qwen
+3. Held-out test samples,gp128392::qwen,new,AI-generated,AI-generated,0.9381,0.33,True,qwen
+3. Held-out test samples,gp283944::qwen,new,AI-generated,AI-generated,0.7658,0.33,True,qwen
+3. Held-out test samples,gp089180::qwen,new,AI-generated,AI-generated,0.9122,0.33,True,qwen
+3. Held-out test samples,gp283494::qwen,new,AI-generated,AI-generated,0.9845,0.33,True,qwen
+3. Held-out test samples,gp296515::qwen,new,AI-generated,AI-generated,0.673,0.33,True,qwen
+3. Held-out test samples,gp135549::qwen,new,AI-generated,AI-generated,0.9995,0.33,True,qwen
+3. Held-out test samples,gp009209::qwen,new,AI-generated,AI-generated,0.9998,0.33,True,qwen
+3. Held-out test samples,gp196191::qwen,new,AI-generated,AI-generated,0.9968,0.33,True,qwen
+3. Held-out test samples,gp233654::qwen,new,AI-generated,Human-written,0.2625,0.33,False,qwen
+3. Held-out test samples,gp016546::qwen,new,AI-generated,AI-generated,0.8327,0.33,True,qwen
+3. Held-out test samples,gp325896::qwen,new,AI-generated,AI-generated,0.8465,0.33,True,qwen
+3. Held-out test samples,gp081015::qwen,new,AI-generated,AI-generated,0.9998,0.33,True,qwen
+3. Held-out test samples,gp182316::qwen,new,AI-generated,AI-generated,0.9838,0.33,True,qwen
+3. Held-out test samples,gp088162::qwen,new,AI-generated,AI-generated,0.9486,0.33,True,qwen
+3. Held-out test samples,gp179814::qwen,new,AI-generated,AI-generated,0.9188,0.33,True,qwen
+3. Held-out test samples,gp127718::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp094519::qwen,new,AI-generated,AI-generated,0.9653,0.33,True,qwen
+3. Held-out test samples,gp119028::qwen,new,AI-generated,AI-generated,0.6133,0.33,True,qwen
+3. Held-out test samples,gp282205::qwen,new,AI-generated,AI-generated,0.7699,0.33,True,qwen
+3. Held-out test samples,gp215791::qwen,new,AI-generated,AI-generated,0.6659,0.33,True,qwen
+3. Held-out test samples,gp326360::qwen,new,AI-generated,AI-generated,0.8695,0.33,True,qwen
+3. Held-out test samples,gp122318::qwen,new,AI-generated,AI-generated,0.9996,0.33,True,qwen
+3. Held-out test samples,gp326004::qwen,new,AI-generated,AI-generated,0.8859,0.33,True,qwen
+3. Held-out test samples,gp052144::qwen,new,AI-generated,AI-generated,0.9488,0.33,True,qwen
+3. Held-out test samples,gp228485::qwen,new,AI-generated,AI-generated,0.8765,0.33,True,qwen
+3. Held-out test samples,gp155002::qwen,new,AI-generated,AI-generated,0.9995,0.33,True,qwen
+3. Held-out test samples,gp068474::qwen,new,AI-generated,Human-written,0.1875,0.33,False,qwen
+3. Held-out test samples,gp157011::qwen,new,AI-generated,AI-generated,0.9127,0.33,True,qwen
+3. Held-out test samples,gp333720::qwen,new,AI-generated,AI-generated,0.4735,0.33,True,qwen
+3. Held-out test samples,gp290731::qwen,new,AI-generated,AI-generated,0.8268,0.33,True,qwen
+3. Held-out test samples,gp264907::qwen,new,AI-generated,AI-generated,0.9507,0.33,True,qwen
+3. Held-out test samples,gp042907::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp093335::qwen,new,AI-generated,AI-generated,0.9996,0.33,True,qwen
+3. Held-out test samples,gp158454::qwen,new,AI-generated,AI-generated,0.9992,0.33,True,qwen
+3. Held-out test samples,gp173569::qwen,new,AI-generated,AI-generated,0.9948,0.33,True,qwen
+3. Held-out test samples,gp175117::qwen,new,AI-generated,AI-generated,0.9888,0.33,True,qwen
+3. Held-out test samples,gp132851::qwen,new,AI-generated,AI-generated,0.9788,0.33,True,qwen
+3. Held-out test samples,gp301773::qwen,new,AI-generated,AI-generated,0.5724,0.33,True,qwen
+3. Held-out test samples,gp128899::qwen,new,AI-generated,AI-generated,0.6815,0.33,True,qwen
+3. Held-out test samples,gp272932::qwen,new,AI-generated,AI-generated,0.9986,0.33,True,qwen
+3. Held-out test samples,gp145275::qwen,new,AI-generated,AI-generated,0.9256,0.33,True,qwen
+3. Held-out test samples,gp190360::qwen,new,AI-generated,AI-generated,0.9608,0.33,True,qwen
+3. Held-out test samples,gp263265::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp316177::qwen,new,AI-generated,Human-written,0.3138,0.33,False,qwen
+3. Held-out test samples,gp183530::qwen,new,AI-generated,AI-generated,0.3333,0.33,True,qwen
+3. Held-out test samples,gp095743::qwen,new,AI-generated,AI-generated,0.7484,0.33,True,qwen
+3. Held-out test samples,gp089557::qwen,new,AI-generated,AI-generated,0.9995,0.33,True,qwen
+3. Held-out test samples,gp284022::qwen,new,AI-generated,AI-generated,0.9995,0.33,True,qwen
+3. Held-out test samples,gp042227::qwen,new,AI-generated,AI-generated,0.9973,0.33,True,qwen
+3. Held-out test samples,gp155745::qwen,new,AI-generated,AI-generated,0.7073,0.33,True,qwen
+3. Held-out test samples,gp254748::qwen,new,AI-generated,AI-generated,0.4963,0.33,True,qwen
+3. Held-out test samples,gp045905::qwen,new,AI-generated,AI-generated,0.9438,0.33,True,qwen
+3. Held-out test samples,gp013015::qwen,new,AI-generated,AI-generated,0.97,0.33,True,qwen
+3. Held-out test samples,gp049623::qwen,new,AI-generated,AI-generated,0.6065,0.33,True,qwen
+3. Held-out test samples,gp269077::qwen,new,AI-generated,AI-generated,0.638,0.33,True,qwen
+3. Held-out test samples,gp240306::qwen,new,AI-generated,AI-generated,0.5943,0.33,True,qwen
+3. Held-out test samples,gp053500::qwen,new,AI-generated,AI-generated,0.9999,0.33,True,qwen
+3. Held-out test samples,gp160918::qwen,new,AI-generated,AI-generated,0.925,0.33,True,qwen
+3. Held-out test samples,gp306206::qwen,new,AI-generated,AI-generated,0.991,0.33,True,qwen
+3. Held-out test samples,gp052413::qwen,new,AI-generated,AI-generated,0.9996,0.33,True,qwen
+3. Held-out test samples,gp169273::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp324370::qwen,new,AI-generated,AI-generated,0.9997,0.33,True,qwen
+3. Held-out test samples,gp336598::qwen,new,AI-generated,AI-generated,0.9265,0.33,True,qwen
+3. Held-out test samples,gp125477::qwen,new,AI-generated,AI-generated,0.4788,0.33,True,qwen
+3. Held-out test samples,gp155710::qwen,new,AI-generated,AI-generated,0.9105,0.33,True,qwen
+3. Held-out test samples,gp306765::qwen,new,AI-generated,AI-generated,0.75,0.33,True,qwen
+3. Held-out test samples,gp134756::qwen,new,AI-generated,AI-generated,0.9234,0.33,True,qwen
+3. Held-out test samples,gp064768::qwen,new,AI-generated,AI-generated,0.3588,0.33,True,qwen
+3. Held-out test samples,gp232077::qwen,new,AI-generated,AI-generated,0.8985,0.33,True,qwen
+3. Held-out test samples,gp053933::qwen,new,AI-generated,AI-generated,0.9985,0.33,True,qwen
+3. Held-out test samples,gp004313::qwen,new,AI-generated,AI-generated,0.4753,0.33,True,qwen
+3. Held-out test samples,gp131936::qwen,new,AI-generated,AI-generated,0.808,0.33,True,qwen
+3. Held-out test samples,gp316494::qwen,new,AI-generated,AI-generated,0.9271,0.33,True,qwen
+3. Held-out test samples,gp142012::qwen,new,AI-generated,AI-generated,0.8265,0.33,True,qwen
+3. Held-out test samples,gp254648::qwen,new,AI-generated,AI-generated,0.9999,0.33,True,qwen
+3. Held-out test samples,gp270009::qwen,new,AI-generated,AI-generated,0.7249,0.33,True,qwen
+3. Held-out test samples,gp164964::qwen,new,AI-generated,AI-generated,0.9999,0.33,True,qwen
+3. Held-out test samples,gp158050::qwen,new,AI-generated,AI-generated,0.7406,0.33,True,qwen
+3. Held-out test samples,gp219998::qwen,new,AI-generated,AI-generated,0.9998,0.33,True,qwen
+3. Held-out test samples,gp080117::qwen,new,AI-generated,AI-generated,0.4788,0.33,True,qwen
+3. Held-out test samples,gp059416::qwen,new,AI-generated,AI-generated,0.7127,0.33,True,qwen
+3. Held-out test samples,gp171425::qwen,new,AI-generated,AI-generated,0.4178,0.33,True,qwen
+3. Held-out test samples,gp253831::qwen,new,AI-generated,AI-generated,0.5479,0.33,True,qwen
+3. Held-out test samples,gp307969::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp152593::qwen,new,AI-generated,AI-generated,0.9179,0.33,True,qwen
+3. Held-out test samples,gp091865::qwen,new,AI-generated,AI-generated,0.7717,0.33,True,qwen
+3. Held-out test samples,gp087860::qwen,new,AI-generated,AI-generated,0.8304,0.33,True,qwen
+3. Held-out test samples,gp255626::qwen,new,AI-generated,AI-generated,0.4517,0.33,True,qwen
+3. Held-out test samples,gp123077::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp154206::qwen,new,AI-generated,AI-generated,0.9894,0.33,True,qwen
+3. Held-out test samples,gp117430::qwen,new,AI-generated,AI-generated,1.0,0.33,True,qwen
+3. Held-out test samples,gp272601::qwen,new,AI-generated,AI-generated,0.5038,0.33,True,qwen
+3. Held-out test samples,gp318202::qwen,new,AI-generated,AI-generated,0.8725,0.33,True,qwen
+3. Held-out test samples,gp202266::qwen,new,AI-generated,AI-generated,0.6682,0.33,True,qwen
+3. Held-out test samples,gp082465::qwen,new,AI-generated,AI-generated,0.3772,0.33,True,qwen
+3. Held-out test samples,gp257679::qwen,new,AI-generated,AI-generated,0.9973,0.33,True,qwen
+3. Held-out test samples,gp292204::qwen,new,AI-generated,AI-generated,0.9967,0.33,True,qwen
+3. Held-out test samples,gp098694::qwen,new,AI-generated,AI-generated,0.9939,0.33,True,qwen
+3. Held-out test samples,gp211122::qwen,new,AI-generated,AI-generated,0.9994,0.33,True,qwen
+3. Held-out test samples,gp310710::qwen,new,AI-generated,AI-generated,0.9996,0.33,True,qwen
+3. Held-out test samples,gp070991::qwen,new,AI-generated,AI-generated,0.5953,0.33,True,qwen
+3. Held-out test samples,gp307787::qwen,new,AI-generated,AI-generated,0.5314,0.33,True,qwen
+3. Held-out test samples,gp241413::qwen,new,AI-generated,AI-generated,0.6967,0.33,True,qwen
+3. Held-out test samples,gp042218::qwen,new,AI-generated,AI-generated,0.9117,0.33,True,qwen
+3. Held-out test samples,gp283259::qwen,new,AI-generated,AI-generated,0.9324,0.33,True,qwen
+3. Held-out test samples,gp001451::qwen,new,AI-generated,AI-generated,0.9998,0.33,True,qwen
+3. Held-out test samples,gp039390::qwen,new,AI-generated,AI-generated,0.9998,0.33,True,qwen
+3. Held-out test samples,gp071427::qwen,new,AI-generated,AI-generated,0.8779,0.33,True,qwen
+3. Held-out test samples,gp217676::qwen,new,AI-generated,AI-generated,0.8927,0.33,True,qwen
+3. Held-out test samples,gp100219::qwen,new,AI-generated,AI-generated,0.9373,0.33,True,qwen
+3. Held-out test samples,gp168351::qwen,new,AI-generated,AI-generated,0.817,0.33,True,qwen
+3. Held-out test samples,gp053822::qwen,new,AI-generated,AI-generated,0.9989,0.33,True,qwen
+3. Held-out test samples,gp029195::qwen,new,AI-generated,AI-generated,0.7353,0.33,True,qwen
+4. Unseen human code (Python stdlib),textwrap.wrap,new,Human-written,AI-generated,0.9369,0.33,False,
+4. Unseen human code (Python stdlib),textwrap.fill,new,Human-written,AI-generated,0.9616,0.33,False,
+4. Unseen human code (Python stdlib),textwrap.shorten,new,Human-written,AI-generated,0.9688,0.33,False,
+4. Unseen human code (Python stdlib),textwrap.dedent,new,Human-written,AI-generated,0.7134,0.33,False,
+4. Unseen human code (Python stdlib),shutil._fastcopy_fcopyfile,new,Human-written,AI-generated,0.5083,0.33,False,
+4. Unseen human code (Python stdlib),shutil._copyfileobj_readinto,new,Human-written,AI-generated,0.6419,0.33,False,
+4. Unseen human code (Python stdlib),shutil.copyfileobj,new,Human-written,AI-generated,0.7172,0.33,False,
+4. Unseen human code (Python stdlib),shutil._samefile,new,Human-written,Human-written,0.1495,0.33,True,
+4. Unseen human code (Python stdlib),fnmatch.fnmatch,new,Human-written,AI-generated,0.9877,0.33,False,
+4. Unseen human code (Python stdlib),fnmatch.filter,new,Human-written,AI-generated,0.5898,0.33,False,
+4. Unseen human code (Python stdlib),fnmatch.fnmatchcase,new,Human-written,AI-generated,0.9464,0.33,False,
+4. Unseen human code (Python stdlib),fnmatch.translate,new,Human-written,AI-generated,0.9974,0.33,False,
+4. Unseen human code (Python stdlib),glob.glob,new,Human-written,AI-generated,0.9996,0.33,False,
+4. Unseen human code (Python stdlib),glob.iglob,new,Human-written,AI-generated,0.9947,0.33,False,
+4. Unseen human code (Python stdlib),glob._iglob,new,Human-written,Human-written,0.0062,0.33,True,
+4. Unseen human code (Python stdlib),glob._glob1,new,Human-written,Human-written,0.0442,0.33,True,
+4. Unseen human code (Python stdlib),heapq.heappush,new,Human-written,AI-generated,0.9308,0.33,False,
+4. Unseen human code (Python stdlib),heapq.heappop,new,Human-written,AI-generated,0.7014,0.33,False,
+4. Unseen human code (Python stdlib),heapq.heapreplace,new,Human-written,AI-generated,0.9933,0.33,False,
+4. Unseen human code (Python stdlib),heapq.heappushpop,new,Human-written,AI-generated,0.6762,0.33,False,
+4. Unseen human code (Python stdlib),bisect.insort_right,new,Human-written,AI-generated,0.9987,0.33,False,
+4. Unseen human code (Python stdlib),bisect.bisect_right,new,Human-written,AI-generated,0.9921,0.33,False,
+4. Unseen human code (Python stdlib),bisect.insort_left,new,Human-written,AI-generated,0.9996,0.33,False,
+4. Unseen human code (Python stdlib),bisect.bisect_left,new,Human-written,AI-generated,0.994,0.33,False,
+4. Unseen human code (Python stdlib),difflib._calculate_ratio,new,Human-written,AI-generated,0.5894,0.33,False,
+4. Unseen human code (Python stdlib),difflib.get_close_matches,new,Human-written,AI-generated,0.9951,0.33,False,
+4. Unseen human code (Python stdlib),difflib._keep_original_ws,new,Human-written,AI-generated,0.5874,0.33,False,
+4. Unseen human code (Python stdlib),difflib.IS_LINE_JUNK,new,Human-written,AI-generated,0.9982,0.33,False,
+4. Unseen human code (Python stdlib),statistics._sum,new,Human-written,AI-generated,0.9988,0.33,False,
+4. Unseen human code (Python stdlib),statistics._ss,new,Human-written,Human-written,0.2854,0.33,True,
+4. Unseen human code (Python stdlib),statistics._isfinite,new,Human-written,Human-written,0.0911,0.33,True,
+4. Unseen human code (Python stdlib),statistics._coerce,new,Human-written,Human-written,0.2075,0.33,True,
+4. Unseen human code (Python stdlib),colorsys.rgb_to_yiq,new,Human-written,Human-written,0.2572,0.33,True,
+4. Unseen human code (Python stdlib),colorsys.yiq_to_rgb,new,Human-written,AI-generated,0.8102,0.33,False,
+4. Unseen human code (Python stdlib),colorsys.rgb_to_hls,new,Human-written,AI-generated,0.4046,0.33,False,
+4. Unseen human code (Python stdlib),colorsys.hls_to_rgb,new,Human-written,Human-written,0.1827,0.33,True,
+4. Unseen human code (Python stdlib),calendar.__getattr__,new,Human-written,AI-generated,0.9593,0.33,False,
+4. Unseen human code (Python stdlib),calendar.isleap,new,Human-written,AI-generated,0.7828,0.33,False,
+4. Unseen human code (Python stdlib),calendar.leapdays,new,Human-written,AI-generated,0.9371,0.33,False,
+4. Unseen human code (Python stdlib),calendar.weekday,new,Human-written,AI-generated,0.5301,0.33,False,
+4. Unseen human code (Python stdlib),string.capwords,new,Human-written,AI-generated,0.9905,0.33,False,
+4. Unseen human code (Python stdlib),posixpath._get_sep,new,Human-written,AI-generated,0.4541,0.33,False,
+4. Unseen human code (Python stdlib),posixpath.normcase,new,Human-written,AI-generated,0.4371,0.33,False,
+4. Unseen human code (Python stdlib),posixpath.isabs,new,Human-written,AI-generated,0.3374,0.33,False,
+4. Unseen human code (Python stdlib),posixpath.join,new,Human-written,Human-written,0.1815,0.33,True,
+4. Unseen human code (Python stdlib),tokenize._all_string_prefixes,new,Human-written,Human-written,0.0154,0.33,True,
+4. Unseen human code (Python stdlib),tokenize.untokenize,new,Human-written,AI-generated,0.9703,0.33,False,
+4. Unseen human code (Python stdlib),tokenize._get_normal_name,new,Human-written,Human-written,0.2001,0.33,True,
+4. Unseen human code (Python stdlib),tokenize.open,new,Human-written,AI-generated,0.3948,0.33,False,
+4. Unseen human code (Python stdlib),pprint.pprint,new,Human-written,AI-generated,0.6084,0.33,False,
+4. Unseen human code (Python stdlib),pprint.pformat,new,Human-written,Human-written,0.2832,0.33,True,
+4. Unseen human code (Python stdlib),pprint.pp,new,Human-written,AI-generated,0.8778,0.33,False,
+4. Unseen human code (Python stdlib),pprint.saferepr,new,Human-written,AI-generated,0.8082,0.33,False,
+4. Unseen human code (Python stdlib),copy.copy,new,Human-written,AI-generated,0.9189,0.33,False,
+4. Unseen human code (Python stdlib),copy.deepcopy,new,Human-written,Human-written,0.0528,0.33,True,
+4. Unseen human code (Python stdlib),copy._deepcopy_list,new,Human-written,Human-written,0.2192,0.33,True,
+4. Unseen human code (Python stdlib),copy._deepcopy_tuple,new,Human-written,Human-written,0.2471,0.33,True,
+4. Unseen human code (Python stdlib),base64._bytes_from_decode_data,new,Human-written,Human-written,0.0634,0.33,True,
+4. Unseen human code (Python stdlib),base64.b64encode,new,Human-written,AI-generated,0.7263,0.33,False,
+4. Unseen human code (Python stdlib),base64.b64decode,new,Human-written,AI-generated,0.9757,0.33,False,
+4. Unseen human code (Python stdlib),base64.standard_b64encode,new,Human-written,AI-generated,0.9984,0.33,False,
+4. Unseen human code (Python stdlib),html/__init__.escape,new,Human-written,AI-generated,0.431,0.33,False,
+4. Unseen human code (Python stdlib),html/__init__._replace_charref,new,Human-written,Human-written,0.0047,0.33,True,
+4. Unseen human code (Python stdlib),html/__init__.unescape,new,Human-written,AI-generated,0.8246,0.33,False,
+4. Unseen human code (Python stdlib),json/encoder.py_encode_basestring,new,Human-written,AI-generated,0.9823,0.33,False,
+4. Unseen human code (Python stdlib),json/encoder.py_encode_basestring_ascii,new,Human-written,Human-written,0.0183,0.33,True,
+4. Unseen human code (Python stdlib),urllib/parse.clear_cache,new,Human-written,AI-generated,0.9082,0.33,False,
+4. Unseen human code (Python stdlib),urllib/parse._encode_result,new,Human-written,Human-written,0.0712,0.33,True,
+4. Unseen human code (Python stdlib),urllib/parse._decode_args,new,Human-written,Human-written,0.0462,0.33,True,
+4. Unseen human code (Python stdlib),urllib/parse._coerce_args,new,Human-written,Human-written,0.0748,0.33,True,
+5. Unseen AI code (written by Claude),type hints + docstring,new,AI-generated,AI-generated,0.9996,0.33,True,
+5. Unseen AI code (written by Claude),file reading with error handling,new,AI-generated,AI-generated,0.9995,0.33,True,
+5. Unseen AI code (written by Claude),palindrome check,new,AI-generated,AI-generated,0.7244,0.33,True,
+5. Unseen AI code (written by Claude),binary search,new,AI-generated,AI-generated,0.9817,0.33,True,
+5. Unseen AI code (written by Claude),class with methods,new,AI-generated,AI-generated,0.9981,0.33,True,
+5. Unseen AI code (written by Claude),word frequency with Counter,new,AI-generated,AI-generated,0.9999,0.33,True,
+5. Unseen AI code (written by Claude),flatten nested list (recursive),new,AI-generated,AI-generated,0.9842,0.33,True,
+5. Unseen AI code (written by Claude),API request helper,new,AI-generated,AI-generated,1.0,0.33,True,
+5. Unseen AI code (written by Claude),"short, no docstring",new,AI-generated,AI-generated,0.6126,0.33,True,
+5. Unseen AI code (written by Claude),merge two sorted lists,new,AI-generated,AI-generated,0.9501,0.33,True,
+5. Unseen AI code (written by Claude),dataclass,new,AI-generated,AI-generated,1.0,0.33,True,
+5. Unseen AI code (written by Claude),email validation,new,AI-generated,AI-generated,1.0,0.33,True,
+6. Robustness (decision kept after a harmless edit),add a final newline,new,decision kept,198/200 kept,,0.33,True,1.0% of decisions changed
+6. Robustness (decision kept after a harmless edit),remove the final newline,new,decision kept,200/200 kept,,0.33,True,0.0% of decisions changed
+6. Robustness (decision kept after a harmless edit),add a comment line at the top,new,decision kept,187/200 kept,,0.33,False,6.5% of decisions changed
+6. Robustness (decision kept after a harmless edit),add a blank line at the end,new,decision kept,152/200 kept,,0.33,False,24.0% of decisions changed
+7. Consistency and speed,same input 5 times -> same answer,new,identical,True,,0.33,True,
+7. Consistency and speed,average time per prediction (120 calls),new,under 100 ms,5.7 ms,,0.33,True,
