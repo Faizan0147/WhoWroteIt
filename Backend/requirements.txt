@@ -9,6 +9,13 @@ python-multipart
 argon2-cffi
 PyJWT
 
+# classifier (WhoWroteIt_ML_New). scikit-learn must match the version the saved model was trained with.
+numpy>=2.5
+pandas>=3.0
+scipy>=1.18
+scikit-learn==1.9.1
+joblib>=1.6
+
 
 
 # testing

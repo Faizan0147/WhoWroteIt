@@ -67,11 +67,15 @@ def conn(engine: Engine) -> Iterator[Connection]:
 
 
 @pytest.fixture
-def client(conn: Connection) -> Iterator[TestClient]:
-    """API client whose database work happens inside the test's rolled-back transaction."""
+def client(conn: Connection, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
+    """API client whose database work happens inside the test's rolled-back transaction.
+    Background analysis is off (uploads stay Pending); use the `analysis` fixture to turn it on."""
+    from app.analysis import jobs
     from app.database import get_db
     from app.main import app
     from app.rate_limit import rate_limit
+
+    monkeypatch.setattr(jobs, "run_analysis", lambda submission_id: None)
 
     def test_db() -> Iterator[Session]:
         with Session(bind=conn, join_transaction_mode="create_savepoint") as session:
