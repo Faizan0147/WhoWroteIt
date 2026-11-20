@@ -1,14 +1,13 @@
-"""Ownership rules (SR-04) through the real API against PostgreSQL. Handlers that are not built yet
-answer 501, which here means "allowed through"; 403 is the wrong role and 404 is not yours (or missing).
-Built routes answer 200; override, escalate and the audit trail are not built yet."""
+"""Ownership rules (SR-04) through the real API against PostgreSQL. 403 is the wrong role and 404 is not
+yours (or missing). The shared submission is still Pending, so an allowed override answers 409 NOT_PROCESSED."""
 import pytest
 from sqlalchemy import Connection, text
 
 from app.config import settings
 from app.core.security import create_access_token
 
-PASSED = 501
 OK = 200
+PENDING = 409
 
 
 def _user(conn: Connection, username: str, role: str) -> int:
@@ -59,9 +58,11 @@ CASES = [
      {"stu1": OK, "stu2": 404, "inst1": OK, "inst2": 404, "admin": OK}),
     ("get", "/api/v1/submissions/{s1}", {}, {"inst1": OK, "inst2": 404, "admin": OK, "stu1": 403}),
     ("get", "/api/v1/functions/{f1}", {}, {"inst1": OK, "inst2": 404, "admin": OK, "stu1": 403}),
-    ("get", "/api/v1/submissions/{s1}/review-actions", {}, {"inst1": PASSED, "inst2": 404, "admin": PASSED}),
+    ("get", "/api/v1/submissions/{s1}/review-actions", {}, {"inst1": OK, "inst2": 404, "admin": OK, "stu1": 403}),
     ("post", "/api/v1/submissions/{s1}/override", OVERRIDE,
-     {"inst1": PASSED, "inst2": 404, "admin": 403, "stu1": 403}),
+     {"inst1": PENDING, "inst2": 404, "admin": 403, "stu1": 403}),
+    ("post", "/api/v1/submissions/{s1}/escalate", {"json": {"remark": "Refer to committee."}},
+     {"inst1": PENDING, "inst2": 404, "admin": 403, "stu1": 403}),
 ]
 
 

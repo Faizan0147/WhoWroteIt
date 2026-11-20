@@ -1099,7 +1099,7 @@
           "review"
         ],
         "summary": "Override Verdict",
-        "description": "Owner instructor only (SR-23); admins get 403. 409 `NOT_PROCESSED` while still Pending.",
+        "description": "Owner instructor only (SR-23); admins get 403. A remark is required. The submission then shows\n`new_verdict` and becomes `Reviewed`; the record keeps the system's original verdict. Can be repeated\n(the latest override wins). 409 `NOT_PROCESSED` while still Pending.",
         "operationId": "override_verdict_api_v1_submissions__submission_id__override_post",
         "security": [
           {
@@ -1197,7 +1197,7 @@
           "review"
         ],
         "summary": "Escalate Submission",
-        "description": "Owner instructor only (SR-24); admins get 403. Sets `is_escalated`.",
+        "description": "Owner instructor only (SR-24); admins get 403. A remark is required. Sets `is_escalated`; escalating\nagain adds another record (e.g. a follow-up note). 409 `NOT_PROCESSED` while still Pending.",
         "operationId": "escalate_submission_api_v1_submissions__submission_id__escalate_post",
         "security": [
           {
