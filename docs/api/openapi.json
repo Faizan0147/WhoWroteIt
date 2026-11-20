@@ -64,7 +64,7 @@
           "auth"
         ],
         "summary": "Login",
-        "description": "Log in (SR-01). 401 `INVALID_CREDENTIALS`; 403 `ACCOUNT_LOCKED` after 5 failures for 30 min (SR-03)\nor `ACCOUNT_INACTIVE`.",
+        "description": "Log in (SR-01). 401 `INVALID_CREDENTIALS`. 5 wrong passwords in a row lock the account for 30 minutes\n(SR-03): the 5th attempt and every attempt while locked get 403 `ACCOUNT_LOCKED`, with the minutes left in\nthe message. A correct password resets the count. 403 `ACCOUNT_INACTIVE` for a deactivated account.",
         "operationId": "login_api_v1_auth_login_post",
         "requestBody": {
           "content": {
