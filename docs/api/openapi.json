@@ -658,7 +658,7 @@
           "submissions"
         ],
         "summary": "Submission Queue",
-        "description": "Review queue sorted by risk (SR-20). Owner instructor or admin; 403 for students, 404 if not yours.",
+        "description": "Review queue sorted by risk (SR-20): one row per student (their latest upload, with `upload_count`)\nunless `all=true`. Filter by `verdict` and `status`. Owner instructor or admin; 403 for students,\n404 if not yours.",
         "operationId": "submission_queue_api_v1_assignments__assignment_id__submissions_get",
         "security": [
           {
@@ -717,6 +717,18 @@
               ],
               "title": "Status"
             }
+          },
+          {
+            "name": "all",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Every upload, not only each student's latest",
+              "default": false,
+              "title": "All"
+            },
+            "description": "Every upload, not only each student's latest"
           },
           {
             "name": "limit",
@@ -931,7 +943,7 @@
           "submissions"
         ],
         "summary": "Submission Detail",
-        "description": "File verdict, per-function verdicts and plagiarism matches (SR-21). Owner instructor or admin.",
+        "description": "File verdict, per-function verdicts (`flagged` marks the ones to highlight), the source, and similar\nsubmissions with their matched functions (SR-21). `scoring_note` explains a file with no functions (SR-13).\nOwner instructor or admin.",
         "operationId": "submission_detail_api_v1_submissions__submission_id__get",
         "security": [
           {
@@ -1969,6 +1981,11 @@
           "is_escalated": {
             "type": "boolean",
             "title": "Is Escalated"
+          },
+          "upload_count": {
+            "type": "integer",
+            "title": "Upload Count",
+            "description": "How many files this student uploaded for the assignment"
           }
         },
         "type": "object",
@@ -1984,7 +2001,8 @@
           "plagiarism_score",
           "flagged_function_count",
           "needs_review_function_count",
-          "is_escalated"
+          "is_escalated",
+          "upload_count"
         ],
         "title": "QueueItem"
       },
@@ -2008,7 +2026,7 @@
           "total"
         ],
         "title": "QueuePage",
-        "description": "Sorted by risk: flagged functions first, then plagiarism score (SR-20)."
+        "description": "Sorted by risk (SR-20): most flagged functions, highest plagiarism score, most Needs_Review functions,\noldest upload. Pending submissions come last. `total` counts all matching rows, ignoring limit/offset."
       },
       "RegisterRequest": {
         "properties": {

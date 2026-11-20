@@ -186,3 +186,18 @@ def test_already_analysed_submission_is_not_analysed_twice(analysis, upload):
     with Session(bind=analysis, join_transaction_mode="create_savepoint") as db:
         assert pipeline.analyze(db, sid, FakeClassifier()) is False
     assert analysis.execute(text("SELECT count(*) FROM functions")).scalar_one() == 2
+
+
+def test_pipeline_results_are_readable_through_the_detail_endpoint(analysis, upload, client, world):
+    first = upload(SHARED, "stu1")
+    second = upload(SHARED.replace(b"total", b"acc"), "stu2")
+    token = create_access_token(world["inst1"], "Instructor", settings.jwt_secret, 60)
+    body = client.get(f"/api/v1/submissions/{second}", headers={"Authorization": f"Bearer {token}"}).json()
+    assert [f["function_name"] for f in body["functions"]] == ["grade"]
+    assert body["functions"][0]["verdict"]["model_version"] == "fake_v1"
+    [pair] = body["similar_submissions"]
+    assert pair["other_submission_id"] == first and pair["is_flagged"]
+    assert pair["matched_functions"][0]["function_id"] == body["functions"][0]["function_id"]
+    queue = client.get(f"/api/v1/assignments/{world['a1']}/submissions",
+                       headers={"Authorization": f"Bearer {token}"}).json()
+    assert queue["total"] == 2 and all(item["plagiarism_score"] >= 70 for item in queue["items"])
