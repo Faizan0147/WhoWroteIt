@@ -1,0 +1,13 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# temporary files rebuilt by every run
+data/interim/
+
+# large data files: keep them outside git (share the zips instead)
+data/raw/*.zip
+data/processed/

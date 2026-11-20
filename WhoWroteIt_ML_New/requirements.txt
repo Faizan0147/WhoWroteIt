@@ -1,0 +1,11 @@
+# Versions used to produce every result in reports/ (Python 3.13).
+# The saved models are scikit-learn pickles: load them with the same
+# scikit-learn minor version to avoid InconsistentVersionWarning.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+pyarrow==26.0.1
+matplotlib==3.11.2
+pytest==9.1.1

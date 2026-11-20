@@ -1,0 +1,30 @@
+metric,old_model,new_model
+Total samples,2303,1093384
+Human samples,1727,281483
+AI samples,576,811901
+AI share,0.2501,0.7426
+Training samples (model fitted on),1818,57532
+Validation samples,none (cross-validation),164022
+Test samples,485,164007
+Selected threshold,0.52,0.33
+Accuracy,0.7732,0.9418
+Balanced accuracy,0.7272,0.9185
+AI precision,0.5141,0.9556
+AI recall,0.6404,0.9665
+AI F1,0.5703,0.961
+Human precision,0.8805,0.9
+Human recall,0.814,0.8705
+Human F1,0.8459,0.885
+ROC-AUC,0.7951,0.9818
+Confusion matrix TN,302,36754
+Confusion matrix FP,69,5469
+Confusion matrix FN,41,4082
+Confusion matrix TP,73,117702
+False-positive rate (Human called AI),0.186,0.1295
+False-negative rate (AI missed),0.3596,0.0335
+Accuracy at old AI share (23.5%),0.7732,0.893
+AI precision at old AI share (23.5%),0.5141,0.6963
+AI F1 at old AI share (23.5%),0.5703,0.8094
+Cross-dataset ROC-AUC (model on the OTHER test set),0.3196,0.4979
+Cross-dataset balanced accuracy,0.3657,0.4873
+Old ROC-AUC without the 91 test rows copied in training,0.7565,
