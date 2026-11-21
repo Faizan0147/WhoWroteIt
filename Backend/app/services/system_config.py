@@ -14,3 +14,8 @@ def get_value(db: Session, key: str) -> str:
 def max_file_size(db: Session) -> int:
     """Upload limit in bytes (SR-07)."""
     return int(float(get_value(db, "MAX_FILE_SIZE")))
+
+
+def plagiarism_alert_threshold(db: Session) -> float:
+    """Plagiarism alert threshold score (SR-27)."""
+    return float(get_value(db, "PLAGIARISM_ALERT_THRESHOLD"))

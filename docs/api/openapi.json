@@ -1371,6 +1371,125 @@
         }
       }
     },
+    "/api/v1/analytics/report": {
+      "get": {
+        "tags": [
+          "analytics"
+        ],
+        "summary": "Analytics Report",
+        "description": "Flagged-submission statistics for one assignment or a date range (SR-32).\nInstructors: own assignments only. Admins: all. Empty result gives `is_empty` and a message.",
+        "operationId": "analytics_report_api_v1_analytics_report_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assignment_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assignment Id"
+            }
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date From"
+            }
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -2060,6 +2179,64 @@
         ],
         "title": "RegisterRequest",
         "description": "Self-registration always creates a Student. Instructors and admins are created by an admin (SR-05)."
+      },
+      "ReportOut": {
+        "properties": {
+          "total_submissions": {
+            "type": "integer",
+            "title": "Total Submissions"
+          },
+          "verdict_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Verdict Counts"
+          },
+          "flagged_for_review": {
+            "type": "integer",
+            "title": "Flagged For Review"
+          },
+          "escalated_count": {
+            "type": "integer",
+            "title": "Escalated Count"
+          },
+          "plagiarism_flagged_count": {
+            "type": "integer",
+            "title": "Plagiarism Flagged Count"
+          },
+          "average_plagiarism_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Plagiarism Score"
+          },
+          "is_empty": {
+            "type": "boolean",
+            "title": "Is Empty"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_submissions",
+          "verdict_counts",
+          "flagged_for_review",
+          "escalated_count",
+          "plagiarism_flagged_count",
+          "average_plagiarism_score",
+          "is_empty",
+          "message"
+        ],
+        "title": "ReportOut"
       },
       "ReviewActionOut": {
         "properties": {
