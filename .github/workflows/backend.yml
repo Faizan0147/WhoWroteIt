@@ -1,0 +1,78 @@
+# Backend lint + tests against PostgreSQL, and a check that the Docker image still builds.
+# Manual for now: start it from the Actions tab ("Backend" > "Run workflow") and pick a branch.
+# To run it automatically on every pull request and push to main, replace `workflow_dispatch:` with:
+#   pull_request:
+#   push:
+#     branches: [main]
+name: Backend
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]   # oldest supported and the version in the Docker image
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: whowroteit_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d whowroteit_test"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+
+    defaults:
+      run:
+        working-directory: Backend
+
+    env:
+      # The app needs DATABASE_URL at import; tests only touch TEST_DATABASE_URL (which they wipe).
+      DATABASE_URL: postgresql+psycopg://ci:ci@localhost:5432/unused
+      TEST_DATABASE_URL: postgresql+psycopg://ci:ci@localhost:5432/whowroteit_test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: Backend/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Tests
+        run: pytest -q
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build -f Backend/Dockerfile -t whowroteit-api:ci .

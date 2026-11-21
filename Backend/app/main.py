@@ -1,14 +1,14 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Depends
+from fastapi import Depends, FastAPI
 from sqlalchemy import text
-from sqlalchemy.orm import Session
-from .database import get_db
-from .rate_limit import rate_limit
+
+from .analysis import jobs
+from .api.deps import DbSession
 from .api.v1 import api_router
 from .core.errors import register_error_handlers
 from .core.upload_limit import UploadSizeLimit
-from .analysis import jobs
+from .rate_limit import rate_limit
 
 API_DESCRIPTION = """
 Decision support for detecting AI-generated Python code. The system never makes the final decision.
@@ -37,7 +37,7 @@ app.add_middleware(UploadSizeLimit)  # refuses oversized uploads before reading 
 app.include_router(api_router)
 
 @app.get("/health")
-def health(db: Session = Depends(get_db)):
+def health(db: DbSession):
     db.execute(text("SELECT 1"))
     return {"status": "ok", "database": "connected"}
 
