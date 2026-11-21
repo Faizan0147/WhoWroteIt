@@ -1,16 +1,26 @@
-fastapi
-uvicorn
-sqlalchemy
-psycopg[binary]
-alembic
-pydantic-settings
-python-dotenv
-python-multipart
-argon2-cffi
-PyJWT
+# Exact versions so every laptop gets the same behaviour and the same docs/api/openapi.json.
+# Works on Python 3.11 to 3.14. To upgrade: change a version here, run the tests, and regenerate
+# the contract with `python -m scripts.export_openapi`.
+fastapi==0.165.0
+uvicorn==0.54.0
+sqlalchemy==2.1.9
+psycopg[binary]==3.3.9
+alembic==1.20.1
+pydantic==2.14.4
+pydantic-settings==2.16.3
+python-dotenv==1.2.4
+python-multipart==0.0.34
+argon2-cffi==25.1.0
+PyJWT==2.15.1
 
-
+# classifier (WhoWroteIt_ML_New). scikit-learn must stay at the version the saved model was trained with;
+# the others are ranges because the newest numpy and scipy no longer support Python 3.11.
+scikit-learn==1.9.1
+numpy>=2.0,<3
+pandas>=3.0,<4
+scipy>=1.13,<2
+joblib>=1.4,<2
 
 # testing
-pytest
-httpx
+pytest==9.2.0
+httpx==0.28.1

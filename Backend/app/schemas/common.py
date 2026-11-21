@@ -29,7 +29,22 @@ class ErrorResponse(BaseModel):
     error: ErrorDetail
 
 
+# Written out rather than taken from Python's http.HTTPStatus, whose wording changes between Python versions
+# (3.13 renamed 422), which would make docs/api/openapi.json differ from one laptop to another.
+ERROR_DESCRIPTIONS = {
+    400: "Bad Request",
+    401: "Unauthorized",
+    403: "Forbidden",
+    404: "Not Found",
+    409: "Conflict",
+    413: "Content Too Large",
+    422: "Validation Error",
+    429: "Too Many Requests",
+}
+
+
 def error_responses(*status_codes: int) -> dict:
     """OpenAPI `responses=` entry documenting the standard error body for each code.
     422 is always included: any bad path, query or body value returns it in the standard format."""
-    return {code: {"model": ErrorResponse} for code in sorted({*status_codes, 422})}
+    return {code: {"model": ErrorResponse, "description": ERROR_DESCRIPTIONS[code]}
+            for code in sorted({*status_codes, 422})}

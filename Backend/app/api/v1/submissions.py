@@ -1,7 +1,8 @@
 from typing import Annotated
 
-from fastapi import APIRouter, File, Query, UploadFile, status
+from fastapi import APIRouter, BackgroundTasks, File, Query, UploadFile, status
 
+from app.analysis import jobs
 from app.api.deps import CurrentUser, DbSession, StaffUser, StudentUser, requires_login
 from app.core.errors import not_implemented
 from app.schemas.common import SubmissionStatus, Verdict, error_responses
@@ -21,13 +22,14 @@ router = APIRouter(tags=["submissions"], dependencies=requires_login)
              status_code=status.HTTP_202_ACCEPTED,
              responses=error_responses(400, 401, 403, 404, 409, 413, 422))
 def upload_submission(assignment_id: int, file: Annotated[UploadFile, File()], user: StudentUser,
-                      db: DbSession) -> SubmissionAccepted:
+                      db: DbSession, background: BackgroundTasks) -> SubmissionAccepted:
     """Students only (403 `FORBIDDEN` otherwise); one `.py` file per upload (SR-06). Rejected, never stored or
     analysed (SR-07), with codes `FILE_TOO_LARGE` (413; limit set by an admin, at most 5 MB), `NOT_PYTHON_FILE`,
     `EMPTY_FILE`, `NOT_UTF8`, `SYNTAX_ERROR` (400, message names the line). The same file again for the same
     assignment: 409 `DUPLICATE_SUBMISSION` (SR-08). Accepted immediately (SR-09); analysis runs afterwards.
     Uploads after the due date are accepted; the upload time is recorded."""
     sub = service.accept_upload(db, user, assignment_id, file.filename, file.file)
+    background.add_task(jobs.run_analysis, sub.submission_id)  # starts after the 202 is sent
     return SubmissionAccepted(submission_id=sub.submission_id, assignment_id=sub.assignment_id,
                               filename=sub.filename, upload_timestamp=sub.upload_timestamp)
 

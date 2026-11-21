@@ -42,7 +42,9 @@ FastAPI + PostgreSQL (Neon) backend for the AI-vs-Human Code Authorship Detector
 
 - Use Python 3.11 to 3.13 if possible.
 - Run all commands from the `Backend/` folder.
-- ML packages live in the root `ml-requirements.txt` and are only needed for the classifier tasks.
+- Analysis uses code outside `Backend/`: `ML/` (parsing, features, plagiarism) and `WhoWroteIt_ML_New/`
+  (the classifier and its model file). Keep both folders next to `Backend/`; `app/ml_bridge.py` imports them.
+- The first analysis after startup waits a few seconds while the classifier loads.
 
 ## Database and tests
 

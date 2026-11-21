@@ -1,3 +1,5 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -6,6 +8,7 @@ from .rate_limit import rate_limit
 from .api.v1 import api_router
 from .core.errors import register_error_handlers
 from .core.upload_limit import UploadSizeLimit
+from .analysis import jobs
 
 API_DESCRIPTION = """
 Decision support for detecting AI-generated Python code. The system never makes the final decision.
@@ -20,8 +23,15 @@ Decision support for detecting AI-generated Python code. The system never makes 
 * Admin, analytics and classifier/config endpoints are added by their owners in the same format.
 """
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    jobs.start_background_recovery()  # loads the classifier and finishes analyses a restart interrupted
+    yield
+
+
 app = FastAPI(title="WhoWroteIt API", version="0.1.0", description=API_DESCRIPTION,
-              dependencies=[Depends(rate_limit)])
+              dependencies=[Depends(rate_limit)], lifespan=lifespan)
 register_error_handlers(app)
 app.add_middleware(UploadSizeLimit)  # refuses oversized uploads before reading them
 app.include_router(api_router)
