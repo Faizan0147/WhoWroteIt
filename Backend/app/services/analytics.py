@@ -1,4 +1,4 @@
-"""Analytics report for instructors and admins (SR-32, UC-10, #82)."""
+"""Analytics report for instructors and admins"""
 from datetime import date
 
 from sqlalchemy import select
