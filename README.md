@@ -90,7 +90,8 @@ npm run dev
 ```
 Opens at http://localhost:5173. The API runs on port 8000.
 
-## Checks on every pull request
+## Automated checks
 
 GitHub Actions (`.github/workflows/backend.yml`) runs lint and the full backend test suite against PostgreSQL
-on Python 3.11 and 3.13, and checks that the Docker image builds.
+on Python 3.11 and 3.13, and checks that the Docker image builds. For now it runs only when started by hand:
+on GitHub open **Actions**, choose **Backend**, then **Run workflow** and pick a branch.

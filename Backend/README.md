@@ -54,7 +54,7 @@ short version for running the API on your machine.
 
 - The schema is defined only by Alembic migrations in `alembic/versions/` (design: `docs/design/erd.dbml`).
   Never edit a merged migration; add a new one. Keep one linear history (`alembic heads` shows one head).
-- `pytest` runs unit tests always, and `ruff check .` the linter; CI runs both on every pull request. Integration tests run the migrations against `TEST_DATABASE_URL`
+- `pytest` runs unit tests always, and `ruff check .` the linter. The GitHub Actions workflow runs both (started by hand for now). Integration tests run the migrations against `TEST_DATABASE_URL`
   and are skipped when it is not set. That database is wiped on each run.
 
 ## API contract

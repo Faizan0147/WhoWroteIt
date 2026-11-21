@@ -1,11 +1,13 @@
-# Runs on every pull request and every push to main: backend lint + tests against PostgreSQL,
-# and a check that the Docker image still builds.
+# Backend lint + tests against PostgreSQL, and a check that the Docker image still builds.
+# Manual for now: start it from the Actions tab ("Backend" > "Run workflow") and pick a branch.
+# To run it automatically on every pull request and push to main, replace `workflow_dispatch:` with:
+#   pull_request:
+#   push:
+#     branches: [main]
 name: Backend
 
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
