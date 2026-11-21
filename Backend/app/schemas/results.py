@@ -19,10 +19,12 @@ class QueueItem(OrmModel):
     flagged_function_count: int
     needs_review_function_count: int
     is_escalated: bool
+    upload_count: int = Field(description="How many files this student uploaded for the assignment")
 
 
 class QueuePage(BaseModel):
-    """Sorted by risk: flagged functions first, then plagiarism score (SR-20)."""
+    """Sorted by risk (SR-20): most flagged functions, highest plagiarism score, most Needs_Review functions,
+    oldest upload. Pending submissions come last. `total` counts all matching rows, ignoring limit/offset."""
 
     items: list[QueueItem]
     total: int

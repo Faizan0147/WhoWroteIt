@@ -4,7 +4,6 @@ from fastapi import APIRouter, BackgroundTasks, File, Query, UploadFile, status
 
 from app.analysis import jobs
 from app.api.deps import CurrentUser, DbSession, StaffUser, StudentUser, requires_login
-from app.core.errors import not_implemented
 from app.schemas.common import SubmissionStatus, Verdict, error_responses
 from app.schemas.results import QueuePage, SubmissionDetail
 from app.schemas.submissions import (
@@ -13,6 +12,7 @@ from app.schemas.submissions import (
     SubmissionStatusOut,
 )
 from app.services import access
+from app.services import results as results_service
 from app.services import submissions as service
 
 router = APIRouter(tags=["submissions"], dependencies=requires_login)
@@ -64,17 +64,23 @@ def submission_queue(
     db: DbSession,
     verdict: Verdict | None = None,
     status_filter: Annotated[SubmissionStatus | None, Query(alias="status")] = None,
+    include_all: Annotated[bool, Query(alias="all", description="Every upload, not only each student's latest")]
+    = False,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
 ) -> QueuePage:
-    """Review queue sorted by risk (SR-20). Owner instructor or admin; 403 for students, 404 if not yours."""
+    """Review queue sorted by risk (SR-20): one row per student (their latest upload, with `upload_count`)
+    unless `all=true`. Filter by `verdict` and `status`. Owner instructor or admin; 403 for students,
+    404 if not yours."""
     access.assignment_for_view(db, user, assignment_id)
-    not_implemented()
+    return results_service.queue(db, assignment_id, verdict=verdict, status=status_filter,
+                                 latest_only=not include_all, limit=limit, offset=offset)
 
 
 @router.get("/submissions/{submission_id}", response_model=SubmissionDetail,
             responses=error_responses(401, 403, 404))
 def submission_detail(submission_id: int, user: StaffUser, db: DbSession) -> SubmissionDetail:
-    """File verdict, per-function verdicts and plagiarism matches (SR-21). Owner instructor or admin."""
-    access.submission_for_view(db, user, submission_id)
-    not_implemented()
+    """File verdict, per-function verdicts (`flagged` marks the ones to highlight), the source, and similar
+    submissions with their matched functions (SR-21). `scoring_note` explains a file with no functions (SR-13).
+    Owner instructor or admin."""
+    return results_service.submission_detail(db, access.submission_for_view(db, user, submission_id))

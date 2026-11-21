@@ -6,6 +6,7 @@ from app.schemas.common import error_responses
 from app.schemas.results import FunctionDetail
 from app.schemas.review import EscalateRequest, OverrideRequest, ReviewActionOut
 from app.services import access
+from app.services import results as results_service
 
 router = APIRouter(dependencies=requires_login)
 
@@ -15,8 +16,7 @@ router = APIRouter(dependencies=requires_login)
 def function_detail(function_id: int, user: StaffUser, db: DbSession) -> FunctionDetail:
     """Source snippet, the 12 feature values, verdict and plagiarism matches (SR-22). Owner instructor or admin.
     Top contributing features (explainability) are added by the ML owner."""
-    access.function_for_view(db, user, function_id)
-    not_implemented()
+    return results_service.function_detail(db, access.function_for_view(db, user, function_id))
 
 
 @router.post("/submissions/{submission_id}/override", response_model=ReviewActionOut,
