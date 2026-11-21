@@ -1,6 +1,8 @@
 # WhoWroteIt Backend
 
-FastAPI + PostgreSQL (Neon) backend for the AI-vs-Human Code Authorship Detector.
+FastAPI + PostgreSQL backend for the AI-vs-Human Code Authorship Detector.
+Full setup, including Docker, is in the main `README.md` at the repository root; the steps below are the
+short version for running the API on your machine.
 
 ## Setup (Windows)
 
@@ -40,7 +42,9 @@ FastAPI + PostgreSQL (Neon) backend for the AI-vs-Human Code Authorship Detector
 
 ## Notes
 
-- Use Python 3.11 to 3.13 if possible.
+- Python 3.11 to 3.14.
+- Create the first admin or instructor with `python -m scripts.create_user --role Admin ...`
+  (registration only creates students).
 - Run all commands from the `Backend/` folder.
 - Analysis uses code outside `Backend/`: `ML/` (parsing, features, plagiarism) and `WhoWroteIt_ML_New/`
   (the classifier and its model file). Keep both folders next to `Backend/`; `app/ml_bridge.py` imports them.
@@ -50,7 +54,7 @@ FastAPI + PostgreSQL (Neon) backend for the AI-vs-Human Code Authorship Detector
 
 - The schema is defined only by Alembic migrations in `alembic/versions/` (design: `docs/design/erd.dbml`).
   Never edit a merged migration; add a new one. Keep one linear history (`alembic heads` shows one head).
-- `pytest` runs unit tests always. Integration tests run the migrations against `TEST_DATABASE_URL`
+- `pytest` runs unit tests always, and `ruff check .` the linter; CI runs both on every pull request. Integration tests run the migrations against `TEST_DATABASE_URL`
   and are skipped when it is not set. That database is wiped on each run.
 
 ## API contract
@@ -74,7 +78,8 @@ Backend/
 │   ├── models/       # SQLAlchemy models
 │   └── schemas/      # Pydantic request/response models
 ├── alembic/          # database migrations
-├── scripts/          # export_openapi.py
+├── scripts/          # export_openapi.py, create_user.py
+├── Dockerfile        # built by compose.yaml at the repository root
 ├── tests/            # unit tests; tests/integration/ needs PostgreSQL
 ├── requirements.txt
 ├── .env.example

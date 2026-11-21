@@ -1,0 +1,22 @@
+# Keep the build context small and secrets out of images
+**/.env
+**/.env.*
+!**/.env.example
+**/venv
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/node_modules
+.git
+.github
+Frontend/
+docs/
+WhoWroteIt_ML_Final/
+WhoWroteIt_ML_New/data/
+WhoWroteIt_ML_New/reports/
+ML/data/
+Backend/backups/
+*.pdf
+*.png
