@@ -1,4 +1,4 @@
-"""Role checks (SR-04) and the per-user rate-limit key (NFR-04), without a database."""
+"""Role checks and the per-user rate-limit key , without a database."""
 import pytest
 from fastapi.testclient import TestClient
 from starlette.requests import Request
@@ -40,6 +40,7 @@ FORBIDDEN = [
     ("Student", "post", "/api/v1/submissions/1/override", {"json": OVERRIDE}),
     ("Student", "post", "/api/v1/submissions/1/escalate", {"json": ESCALATE}),
     ("Student", "get", "/api/v1/submissions/1/review-actions", {}),
+    ("Student", "get", "/api/v1/analytics/report", {}),
     # Instructors do not upload
     ("Instructor", "post", "/api/v1/assignments/1/submissions", {"files": PY_FILE}),
     ("Instructor", "get", "/api/v1/me/submissions", {}),
