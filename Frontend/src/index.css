@@ -128,6 +128,11 @@ a {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* For inputs without a leading icon */
+.input.input-plain {
+  padding-left: 1rem;
+}
+
 .input::placeholder {
   color: #9aa3b5;
 }

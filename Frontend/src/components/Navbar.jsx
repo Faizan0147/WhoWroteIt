@@ -6,10 +6,20 @@ import { useAuth } from '../context/authcontext'
 import { homeForRole } from '../services/auth'
 
 function linksFor(role) {
-  if (role === 'Instructor' || role === 'Admin') {
+  if (role === 'Admin') {
+    return [
+      { to: '/', label: 'Home' },
+      { to: '/admin/users', label: 'Users' },
+      { to: '/assignments', label: 'Assignments' },
+      { to: '/analytics', label: 'Analytics' },
+      { to: '/about', label: 'About' },
+    ]
+  }
+  if (role === 'Instructor') {
     return [
       { to: '/', label: 'Home' },
       { to: '/assignments', label: 'Assignments' },
+      { to: '/analytics', label: 'Analytics' },
       { to: '/about', label: 'About' },
     ]
   }

@@ -13,6 +13,9 @@ import NotFound from './pages/NotFound'
 import Assignments from './pages/instructor/Assignments'
 import Queue from './pages/instructor/Queue'
 import SubmissionDetail from './pages/instructor/SubmissionDetail'
+import FunctionDetail from './pages/instructor/FunctionDetail'
+import Analytics from './pages/Analytics'
+import Users from './pages/admin/Users'
 
 function PageFade({ children }) {
   return (
@@ -124,6 +127,36 @@ export default function App() {
                 <ProtectedRoute roles={['Instructor', 'Admin']}>
                   <PageFade>
                     <SubmissionDetail />
+                  </PageFade>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/functions/:functionId"
+              element={
+                <ProtectedRoute roles={['Instructor', 'Admin']}>
+                  <PageFade>
+                    <FunctionDetail />
+                  </PageFade>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/analytics"
+              element={
+                <ProtectedRoute roles={['Instructor', 'Admin']}>
+                  <PageFade>
+                    <Analytics />
+                  </PageFade>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/users"
+              element={
+                <ProtectedRoute roles={['Admin']}>
+                  <PageFade>
+                    <Users />
                   </PageFade>
                 </ProtectedRoute>
               }

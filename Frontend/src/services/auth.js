@@ -39,6 +39,6 @@ export function logoutUser() {
 
 export function homeForRole(role) {
   if (role === 'Instructor') return '/assignments'
-  if (role === 'Admin') return '/assignments'
+  if (role === 'Admin') return '/admin/users'
   return '/analyze'
 }

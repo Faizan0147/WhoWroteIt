@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Loader2, AlertCircle, GitCompare } from 'lucide-react'
+import { ArrowLeft, Loader2, AlertCircle, GitCompare, ChevronRight } from 'lucide-react'
 import {
   submissionDetail,
   reviewActions,
@@ -172,10 +172,13 @@ export default function SubmissionDetail() {
                 ? 'Needs_Review'
                 : v?.predicted_label ?? null
             return (
-              <li key={fn.function_id} className="panel overflow-hidden">
-                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-                  <div>
-                    <code className="font-mono text-sm font-semibold text-ink">{fn.function_name}</code>
+              <li key={fn.function_id}>
+                <Link
+                  to={`/functions/${fn.function_id}`}
+                  className="panel flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition hover:border-accent/40"
+                >
+                  <div className="min-w-0">
+                    <code className="break-all font-mono text-sm font-semibold text-ink">{fn.function_name}</code>
                     <span className="ml-2 text-xs text-muted">
                       lines {fn.start_line}–{fn.end_line}
                     </span>
@@ -188,8 +191,9 @@ export default function SubmissionDetail() {
                     <span className="text-xs tabular-nums text-muted">
                       {v ? confidencePct(v.confidence_score) : '—'}
                     </span>
+                    <ChevronRight size={16} className="text-muted" aria-hidden="true" />
                   </div>
-                </div>
+                </Link>
               </li>
             )
           })}
@@ -206,24 +210,23 @@ export default function SubmissionDetail() {
           </h2>
           <ul className="mt-3 space-y-2">
             {detail.similar_submissions.map((s) => (
-              <li
-                key={s.other_submission_id}
-                className="flex flex-wrap items-center justify-between gap-2 text-sm"
-              >
-                <span className="text-ink-soft">
-                  Student <strong className="text-ink">{s.other_student_username}</strong>
-                  {s.is_flagged ? ' · flagged' : ''}
-                  {s.matched_functions?.[0] && (
-                    <>
-                      {' '}
-                      · matched{' '}
-                      <code className="font-mono text-accent">
-                        {s.matched_functions[0].other_function_name}
-                      </code>
-                    </>
-                  )}
-                </span>
-                <span className="font-semibold tabular-nums text-flag">{s.similarity_score}</span>
+              <li key={s.other_submission_id}>
+                <Link
+                  to={`/submissions/${s.other_submission_id}`}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent-soft/40"
+                >
+                  <span className="text-ink-soft">
+                    Student <strong className="text-ink">{s.other_student_username}</strong>
+                    {s.is_flagged ? ' · possible plagiarism' : ''}
+                    {s.matched_functions?.length > 0 && (
+                      <>
+                        {' '}
+                        · {s.matched_functions.length} matching function{s.matched_functions.length === 1 ? '' : 's'}
+                      </>
+                    )}
+                  </span>
+                  <span className="font-semibold tabular-nums text-flag">{Math.round(s.similarity_score)}% similar</span>
+                </Link>
               </li>
             ))}
           </ul>

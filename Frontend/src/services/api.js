@@ -57,6 +57,27 @@ export const escalateSubmission = (id, remark) =>
 
 export const reviewActions = (id) => api(`/submissions/${id}/review-actions`)
 
+function withQuery(path, params = {}) {
+  const q = new URLSearchParams()
+  Object.entries(params).forEach(([k, v]) => {
+    if (v !== undefined && v !== null && v !== '') q.set(k, String(v))
+  })
+  const qs = q.toString()
+  return qs ? `${path}?${qs}` : path
+}
+
+export const analyticsReport = (params) => api(withQuery('/analytics/report', params))
+
+export const adminListUsers = () => api('/admin/users')
+
+export const adminCreateUser = (body) => api('/admin/users', { method: 'POST', body })
+
+export const adminChangeRole = (id, role) =>
+  api(`/admin/users/${id}/role`, { method: 'PATCH', body: { role } })
+
+export const adminDeactivateUser = (id) =>
+  api(`/admin/users/${id}/deactivate`, { method: 'POST' })
+
 /** Poll until Complete or aborted. Never faster than 2s (API rate limit). */
 export async function waitUntilComplete(submissionId, { signal, onUpdate } = {}) {
   while (!signal?.aborted) {
