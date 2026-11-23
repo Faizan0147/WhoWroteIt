@@ -89,9 +89,10 @@ export default function History() {
                 </div>
                 <div className="flex items-center gap-2">
                   {item.instructor_feedback ? (
-                    item.instructor_feedback.action_type === 'Escalate' ? (
+                    item.instructor_feedback.action_type === 'Escalate' ||
+                    item.instructor_feedback.verdict === 'Needs_Review' ? (
                       <span className="rounded-md border border-flag/40 bg-flag/10 px-2.5 py-1 text-xs font-semibold text-flag">
-                        Under investigation
+                        {item.instructor_feedback.action_type === 'Escalate' ? 'Under investigation' : 'Still under review'}
                       </span>
                     ) : (
                       <span

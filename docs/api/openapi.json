@@ -1115,7 +1115,7 @@
           "review"
         ],
         "summary": "Accept Verdict",
-        "description": "Owner instructor only; admins get 403. The normal review: the instructor agrees with the system verdict,\nwhich the submission keeps, and it becomes `Reviewed`. The remark is optional. 409 `VERDICT_UNDECIDED` when\nthe system verdict is Needs_Review (Override instead); 409 `NOT_PROCESSED` while still Pending.",
+        "description": "Owner instructor only; admins get 403. The normal review: the instructor agrees with the system verdict,\nwhich the submission keeps, and it becomes `Reviewed`. The remark is optional. 409 `VERDICT_UNDECIDED` when\nthe system verdict is Needs_Review (Override instead); 409 `ALREADY_ACCEPTED` when the latest review is\nalready an Accept; 409 `NOT_PROCESSED` while still Pending.",
         "operationId": "accept_verdict_api_v1_submissions__submission_id__accept_post",
         "security": [
           {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react'
@@ -28,20 +28,36 @@ export default function Queue() {
       .catch((err) => setError(err.message || 'Not found'))
   }, [assignmentId])
 
+  const fetchPage = useCallback(
+    () =>
+      queue(assignmentId, {
+        verdict: verdict || undefined,
+        status: status || undefined,
+        all: allUploads || undefined,
+        limit: 50,
+        offset: 0,
+      }),
+    [assignmentId, verdict, status, allUploads]
+  )
+
   useEffect(() => {
     setLoading(true)
     setError('')
-    queue(assignmentId, {
-      verdict: verdict || undefined,
-      status: status || undefined,
-      all: allUploads || undefined,
-      limit: 50,
-      offset: 0,
-    })
+    fetchPage()
       .then(setPage)
       .catch((err) => setError(err.message || 'Could not load queue.'))
       .finally(() => setLoading(false))
-  }, [assignmentId, verdict, status, allUploads])
+  }, [fetchPage])
+
+  // While a file is still being analysed, refresh quietly every 5 s so its result appears on its own
+  const analysing = page.items.some((row) => row.status === 'Pending')
+  useEffect(() => {
+    if (!analysing) return undefined
+    const timer = setTimeout(() => {
+      fetchPage().then(setPage).catch(() => {})
+    }, 5000)
+    return () => clearTimeout(timer)
+  }, [analysing, page, fetchPage])
 
   const clearFilters = () => {
     setVerdict('')

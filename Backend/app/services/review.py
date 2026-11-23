@@ -46,7 +46,11 @@ def _record(db: Session, action: ReviewAction) -> ReviewAction:
 
 
 def accept(db: Session, instructor: User, submission: Submission, remark: str | None) -> ReviewAction:
-    submission = _locked(db, submission)
+    submission = _locked(db, submission)  # the row lock makes a second, simultaneous accept see this one
+    latest = db.scalar(select(ReviewAction.action_type).where(ReviewAction.submission_id == submission.submission_id)
+                       .order_by(ReviewAction.action_id.desc()).limit(1))
+    if latest == "Accept":
+        raise AppError(409, "ALREADY_ACCEPTED", "You have already accepted this verdict.")
     verdict = system_verdict(db, submission)
     if verdict == "Needs_Review":
         raise AppError(409, "VERDICT_UNDECIDED",

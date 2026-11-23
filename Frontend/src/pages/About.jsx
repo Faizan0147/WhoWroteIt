@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { useAuth } from '../context/authcontext'
 
 const steps = [
   {
@@ -11,7 +12,7 @@ const steps = [
   {
     n: '02',
     title: 'Parse & classify',
-    body: 'Top-level functions are extracted. Twelve style and structure features are stored, and each function is labeled Human or AI_Generated with a confidence score.',
+    body: 'Top-level functions are extracted. Twelve style and structure features are stored, and each function is labelled Human or AI generated with a confidence score.',
   },
   {
     n: '03',
@@ -21,7 +22,7 @@ const steps = [
   {
     n: '04',
     title: 'Review',
-    body: 'Instructors open a risk-sorted queue, inspect functions and matches, then override or escalate. When they override, the student can see that final review in History.',
+    body: 'Instructors open a risk-sorted queue and inspect functions and matches. They accept the verdict when they agree, override it when they do not, or flag the file for investigation. Once an instructor accepts or overrides, the student sees that decision in History.',
   },
 ]
 
@@ -36,11 +37,16 @@ const faqs = [
   },
   {
     q: 'What can students see vs instructors?',
-    a: 'Students upload and track Processing → Complete. They do not see model confidence, function lists, or plagiarism. After an instructor Override, students can open History and see that final verdict plus the instructor’s remark. Full analysis detail stays on the instructor review screens.',
+    a: 'Students upload and follow each file from analysing to awaiting review. They never see model confidence, function lists or plagiarism scores. After the instructor accepts or overrides the verdict, the student sees that decision and any remark in History. Full analysis detail stays on the instructor screens.',
+  },
+  {
+    q: 'What do Accept, Override and Flag for investigation mean?',
+    a: 'Accept: the instructor agrees with the system’s verdict, the normal case. Override: the instructor replaces it with their own verdict and must give a reason. Flag for investigation: the case is referred onwards, for example to an academic integrity committee, and the verdict stays as it is. Every action is recorded with who did it and when.',
   },
 ]
 
 export default function About() {
+  const { user } = useAuth()
   return (
     <div className="mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pt-20">
       <motion.div
@@ -94,14 +100,16 @@ export default function About() {
         </div>
       </section>
 
-      <div className="mt-16 flex flex-wrap gap-3">
-        <Link to="/login?role=student" className="btn-primary">
-          Student login <ArrowRight size={17} />
-        </Link>
-        <Link to="/login?role=instructor" className="btn-ghost">
-          Instructor login
-        </Link>
-      </div>
+      {!user && (
+        <div className="mt-16 flex flex-wrap gap-3">
+          <Link to="/login?role=student" className="btn-primary">
+            Student login <ArrowRight size={17} />
+          </Link>
+          <Link to="/login?role=instructor" className="btn-ghost">
+            Instructor login
+          </Link>
+        </div>
+      )}
     </div>
   )
 }

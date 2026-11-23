@@ -30,7 +30,8 @@ def function_detail(function_id: Id, user: StaffUser, db: DbSession) -> Function
 def accept_verdict(submission_id: Id, body: AcceptRequest, user: InstructorUser, db: DbSession) -> ReviewActionOut:
     """Owner instructor only; admins get 403. The normal review: the instructor agrees with the system verdict,
     which the submission keeps, and it becomes `Reviewed`. The remark is optional. 409 `VERDICT_UNDECIDED` when
-    the system verdict is Needs_Review (Override instead); 409 `NOT_PROCESSED` while still Pending."""
+    the system verdict is Needs_Review (Override instead); 409 `ALREADY_ACCEPTED` when the latest review is
+    already an Accept; 409 `NOT_PROCESSED` while still Pending."""
     submission = access.submission_for_review(db, user, submission_id)
     return ReviewActionOut.model_validate(review_service.accept(db, user, submission, body.remark))
 

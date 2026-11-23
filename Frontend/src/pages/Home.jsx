@@ -2,6 +2,31 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import CodeHeroVisual from '../components/CodeHeroVisual'
+import { useAuth } from '../context/authcontext'
+
+// What each visitor can do next: [primary, secondary] hero links and the closing call to action
+const NEXT = {
+  guest: {
+    hero: [['/login?role=student', 'Student login'], ['/login?role=instructor', 'Instructor login']],
+    cta: ['New here?', 'Students sign up with their university e-mail. Instructor accounts are created by an admin.',
+      '/signup?role=student', 'Create a student account'],
+  },
+  Student: {
+    hero: [['/analyze', 'Upload coursework'], ['/history', 'My submissions']],
+    cta: ['Ready to submit?', 'Upload a .py file for your assignment and follow it in History. Your instructor reviews the results.',
+      '/analyze', 'Upload a .py file'],
+  },
+  Instructor: {
+    hero: [['/assignments', 'My assignments'], ['/analytics', 'Analytics']],
+    cta: ['Ready to review?', "Open an assignment's queue: flagged files and possible plagiarism come first.",
+      '/assignments', 'Open my assignments'],
+  },
+  Admin: {
+    hero: [['/admin/users', 'Manage users'], ['/analytics', 'Analytics']],
+    cta: ['Manage accounts', 'Create instructor accounts, change roles, and hand over assignments when staff leave.',
+      '/admin/users', 'Go to users'],
+  },
+}
 
 const sections = [
   {
@@ -14,11 +39,16 @@ const sections = [
   },
   {
     title: 'Instructors stay in charge',
-    body: 'A risk-sorted queue surfaces what needs attention. Override, escalate, and audit — the model never makes the final call.',
+    body: 'A risk-sorted queue surfaces what needs attention. Accept the verdict, override it, or flag the file for investigation — every decision is recorded, and the model never makes the final call.',
   },
 ]
 
 export default function Home() {
+  const { user } = useAuth()
+  const next = NEXT[user?.role] ?? NEXT.guest
+  const [[primaryTo, primaryLabel], [secondaryTo, secondaryLabel]] = next.hero
+  const [ctaTitle, ctaText, ctaTo, ctaLabel] = next.cta
+
   return (
     <div>
       {/* Full-bleed hero: brand + one line + CTA + code plane */}
@@ -54,6 +84,12 @@ export default function Home() {
             Decision support for Python coursework: authorship signals, plagiarism matches, instructor review.
           </motion.p>
 
+          {user && (
+            <p className="mt-4 text-sm text-[#9aa8bc]">
+              Welcome back, <span className="font-medium text-[#e8eef4]">{user.username}</span>.
+            </p>
+          )}
+
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -61,16 +97,16 @@ export default function Home() {
             className="mt-10 flex flex-wrap gap-3"
           >
             <Link
-              to="/login?role=student"
+              to={primaryTo}
               className="inline-flex items-center gap-2 rounded-md bg-[#0c6b6b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#084848]"
             >
-              Student login <ArrowRight size={17} />
+              {primaryLabel} <ArrowRight size={17} />
             </Link>
             <Link
-              to="/login?role=instructor"
+              to={secondaryTo}
               className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/5 px-5 py-3 text-sm font-medium text-[#e8eef4] transition hover:border-white/40 hover:bg-white/10"
             >
-              Instructor login
+              {secondaryLabel}
             </Link>
           </motion.div>
         </div>
@@ -108,15 +144,11 @@ export default function Home() {
       <section className="border-t border-border bg-[#dde4eb]/60">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 py-16 sm:flex-row sm:items-center sm:px-6 sm:py-20">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
-              Ready to inspect a submission?
-            </h2>
-            <p className="mt-2 max-w-md text-ink-soft">
-              Upload a Python file, watch the scan, and read function-level verdicts.
-            </p>
+            <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">{ctaTitle}</h2>
+            <p className="mt-2 max-w-md text-ink-soft">{ctaText}</p>
           </div>
-          <Link to="/analyze" className="btn-primary shrink-0">
-            Analyze a .py file <ArrowRight size={17} />
+          <Link to={ctaTo} className="btn-primary shrink-0">
+            {ctaLabel} <ArrowRight size={17} />
           </Link>
         </div>
       </section>

@@ -110,6 +110,7 @@ export default function SubmissionDetail() {
   // Every review record keeps the system's original verdict; before any review it is still on the submission
   const systemVerdict = actions[0]?.original_verdict ?? detail.aggregate_verdict
   const canAccept = systemVerdict === 'Human' || systemVerdict === 'AI_Generated'
+  const alreadyAccepted = actions.at(-1)?.action_type === 'Accept'
   const locked = detail.is_processing || busy
   const hasRemark = Boolean(remark.trim())
 
@@ -260,14 +261,21 @@ export default function SubmissionDetail() {
             <button
               type="button"
               className="btn-primary !py-2 text-sm"
-              disabled={locked || !canAccept}
+              disabled={locked || !canAccept || alreadyAccepted}
               onClick={onAccept}
             >
-              Accept verdict{canAccept ? `: ${verdictLabel(systemVerdict)}` : ''}
+              {alreadyAccepted
+                ? `Verdict accepted: ${verdictLabel(systemVerdict)}`
+                : `Accept verdict${canAccept ? `: ${verdictLabel(systemVerdict)}` : ''}`}
             </button>
             {!detail.is_processing && !canAccept && (
               <span className="text-xs text-muted">
                 The system could not decide this one. Override it with a verdict instead.
+              </span>
+            )}
+            {alreadyAccepted && (
+              <span className="text-xs text-muted">
+                You accepted this. Override or flag it below if you change your mind.
               </span>
             )}
           </div>
@@ -282,7 +290,6 @@ export default function SubmissionDetail() {
             >
               <option value="Human">Human</option>
               <option value="AI_Generated">AI generated</option>
-              <option value="Needs_Review">Needs review</option>
             </select>
             <button
               type="button"

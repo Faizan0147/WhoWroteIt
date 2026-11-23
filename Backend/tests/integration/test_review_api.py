@@ -159,7 +159,19 @@ def test_accept_keeps_the_system_verdict_and_marks_reviewed(api, conn, world):
 def test_accept_remark_is_optional_and_blank_means_none(api):
     assert accept(api, {"remark": "  Matches what I saw in the lab.  "}).json()["remark"] == \
         "Matches what I saw in the lab."
+    override(api)
     assert accept(api, {"remark": "   "}).json()["remark"] is None
+
+
+def test_accepting_twice_in_a_row_is_refused(api, conn, world):
+    assert accept(api).status_code == 201
+    r = accept(api)
+    assert r.status_code == 409 and r.json()["error"]["code"] == "ALREADY_ACCEPTED"
+    count = conn.execute(text("SELECT count(*) FROM review_actions WHERE submission_id = :s"),
+                         {"s": world["done"]}).scalar_one()
+    assert count == 1
+    override(api)
+    assert accept(api).status_code == 201  # after an override, accepting again is a real change
 
 
 def test_accept_after_override_restores_the_system_verdict(api, conn, world):

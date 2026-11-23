@@ -60,6 +60,8 @@ export default function SubmissionStatus() {
 
   const done = status?.state === 'Complete'
   const feedback = status?.instructor_feedback || meta?.instructor_feedback
+  // An override to "Needs review" is not a decision yet, so students are not shown it as one
+  const undecided = feedback?.action_type !== 'Escalate' && feedback?.verdict === 'Needs_Review'
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20 pt-14 sm:px-6 sm:pt-16">
@@ -122,9 +124,9 @@ export default function SubmissionStatus() {
                 Instructor review
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                {feedback.action_type === 'Escalate' ? (
+                {feedback.action_type === 'Escalate' || undecided ? (
                   <span className="rounded-md border border-flag/40 bg-flag/10 px-2.5 py-1 text-xs font-semibold text-flag">
-                    Under investigation
+                    {undecided ? 'Still under review' : 'Under investigation'}
                   </span>
                 ) : (
                   <span
@@ -138,7 +140,9 @@ export default function SubmissionStatus() {
               <p className="mt-2 text-sm text-ink-soft">
                 {feedback.action_type === 'Escalate'
                   ? 'Your instructor has referred this file for further review. You may be contacted about it.'
-                  : `Your instructor reviewed this file and decided: ${verdictLabel(feedback.verdict)}.`}
+                  : undecided
+                    ? 'Your instructor is still reviewing this file and has not made a final decision yet.'
+                    : `Your instructor reviewed this file and decided: ${verdictLabel(feedback.verdict)}.`}
               </p>
               {feedback.remark && (
                 <p className="mt-3 border-l-2 border-accent/40 pl-3 text-sm leading-relaxed text-ink">
