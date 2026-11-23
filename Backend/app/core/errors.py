@@ -63,9 +63,16 @@ async def _http_error(_: Request, exc: Exception) -> JSONResponse:
 
 async def _validation_error(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, RequestValidationError)
-    # Name the fields that failed, but never echo the submitted values back
-    fields = sorted({".".join(str(p) for p in e["loc"] if p != "body") for e in exc.errors()})
-    message = "Invalid request: " + ", ".join(f for f in fields if f) if fields else "Invalid request."
+    # Name each failed field and the rule it broke, but never echo the submitted values back
+    problems = sorted({
+        f"{field}: {reason}" if field else reason
+        for e in exc.errors()
+        for field in [".".join(str(p) for p in e["loc"] if p != "body")]
+        # a regex means nothing to a user
+        for reason in ["Invalid format" if e["type"] == "string_pattern_mismatch"
+                       else e["msg"].removeprefix("Value error, ")]
+    })
+    message = "Invalid request: " + "; ".join(problems) if problems else "Invalid request."
     return JSONResponse(error_body("VALIDATION_ERROR", message), status_code=422)
 
 

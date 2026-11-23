@@ -75,8 +75,15 @@ def test_sr02_short_password_rejected_without_echoing_it():
                     json={"username": "CS-086", "email": "a@neduet.edu.pk", "password": "short7!"})
     assert r.status_code == 422
     body = r.json()["error"]
-    assert body["code"] == "VALIDATION_ERROR" and "password" in body["message"]
+    assert body["code"] == "VALIDATION_ERROR"
+    assert body["message"] == "Invalid request: password: String should have at least 8 characters"
     assert "short7!" not in r.text
+
+
+def test_validation_message_hides_regex_patterns():
+    r = client.post("/api/v1/auth/register",
+                    json={"username": "abc", "email": "bad", "password": "longenough1"})
+    assert r.json()["error"]["message"] == "Invalid request: email: Invalid format"
 
 
 def test_sr02_malformed_email_rejected():
