@@ -1,4 +1,4 @@
-"""Role checks (SR-04) and the per-user rate-limit key (NFR-04), without a database."""
+"""Role checks and the per-user rate-limit key , without a database."""
 import pytest
 from fastapi.testclient import TestClient
 from starlette.requests import Request
@@ -40,9 +40,18 @@ FORBIDDEN = [
     ("Student", "post", "/api/v1/submissions/1/override", {"json": OVERRIDE}),
     ("Student", "post", "/api/v1/submissions/1/escalate", {"json": ESCALATE}),
     ("Student", "get", "/api/v1/submissions/1/review-actions", {}),
-    # Instructors do not upload
+    ("Student", "get", "/api/v1/analytics/report", {}),
+    ("Student", "get", "/api/v1/admin/users", {}),
+    ("Student", "post", "/api/v1/admin/users", {"json": {"username": "u1", "email": "u1@neduet.edu.pk", "password": "password123", "role": "Student"}}),
+    ("Student", "patch", "/api/v1/admin/users/1/role", {"json": {"role": "Instructor"}}),
+    ("Student", "post", "/api/v1/admin/users/1/deactivate", {}),
+    # Instructors do not upload or administer
     ("Instructor", "post", "/api/v1/assignments/1/submissions", {"files": PY_FILE}),
     ("Instructor", "get", "/api/v1/me/submissions", {}),
+    ("Instructor", "get", "/api/v1/admin/users", {}),
+    ("Instructor", "post", "/api/v1/admin/users", {"json": {"username": "u1", "email": "u1@neduet.edu.pk", "password": "password123", "role": "Student"}}),
+    ("Instructor", "patch", "/api/v1/admin/users/1/role", {"json": {"role": "Instructor"}}),
+    ("Instructor", "post", "/api/v1/admin/users/1/deactivate", {}),
     # Admins read but never create, edit, upload or review
     ("Admin", "post", "/api/v1/assignments", {"json": {"title": "A1"}}),
     ("Admin", "patch", "/api/v1/assignments/1", {"json": {"title": "A1"}}),

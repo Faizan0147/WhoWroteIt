@@ -51,3 +51,5 @@ StudentUser = Annotated[User, Depends(require_role("Student"))]
 InstructorUser = Annotated[User, Depends(require_role("Instructor"))]
 # Instructors and admins: may read analysis results (SR-30); admins never act on them
 StaffUser = Annotated[User, Depends(require_role("Instructor", "Admin"))]
+AdminUser = Annotated[User, Depends(require_role("Admin"))]
+

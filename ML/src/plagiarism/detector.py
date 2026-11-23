@@ -12,7 +12,7 @@ from ML.src.plagiarism.similarity import (
 
 PLAGIARISM_ALERT_THRESHOLD = 70.0   
 MAX_SIZE_RATIO = 3.0                # skip pairs of very different size
-
+DICE_PREFILTER = 0.60
 
 @dataclass
 class FunctionRef:
@@ -64,14 +64,13 @@ def prepare_submission(submission_id: int, functions) -> SubmissionData:
 def _function_score(a: FunctionRef, b: FunctionRef,
                     threshold: float = PLAGIARISM_ALERT_THRESHOLD) -> float:
     """Similarity (0-100) of two functions.
-    Pairs that cannot reach the threshold return a lower bound, because
-    score = 50*dice + 50*sequence and sequence <= 1"""
+    Pairs that cannot reach the threshold return a lower bound."""
     if a.fp == b.fp:
         return 100.0
     if max(a.size, b.size) / min(a.size, b.size) > MAX_SIZE_RATIO:
         return 0.0
     d = dice(a.bag, b.bag)
-    if 50 * d + 50 < threshold:
+    if d < DICE_PREFILTER or 50 * d + 50 < threshold:
         return round(50 * d, 2)
     s = sequence_ratio(a.tokens, b.tokens)
     return round(100 * (0.5 * d + 0.5 * s), 2)
