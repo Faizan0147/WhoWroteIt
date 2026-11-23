@@ -72,11 +72,12 @@ export const adminListUsers = () => api('/admin/users')
 
 export const adminCreateUser = (body) => api('/admin/users', { method: 'POST', body })
 
-export const adminChangeRole = (id, role) =>
-  api(`/admin/users/${id}/role`, { method: 'PATCH', body: { role } })
+// transferTo: the instructor who takes over this user's assignments, when they own any
+export const adminChangeRole = (id, role, transferTo) =>
+  api(`/admin/users/${id}/role`, { method: 'PATCH', body: { role, transfer_to: transferTo ?? null } })
 
-export const adminDeactivateUser = (id) =>
-  api(`/admin/users/${id}/deactivate`, { method: 'POST' })
+export const adminDeactivateUser = (id, transferTo) =>
+  api(`/admin/users/${id}/deactivate`, { method: 'POST', body: { transfer_to: transferTo ?? null } })
 
 /** Poll until Complete or aborted. Never faster than 2s (API rate limit). */
 export async function waitUntilComplete(submissionId, { signal, onUpdate } = {}) {

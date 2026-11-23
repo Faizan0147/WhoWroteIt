@@ -3,7 +3,7 @@ from datetime import date
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from app.api.deps import DbSession, StaffUser, requires_login
+from app.api.deps import DbSession, OptionalIdQuery, StaffUser, requires_login
 from app.schemas.common import error_responses
 from app.services import analytics as analytics_service
 
@@ -23,7 +23,7 @@ class ReportOut(BaseModel):
 
 @router.get("/analytics/report", response_model=ReportOut, tags=["analytics"],
             responses=error_responses(401, 403, 404, 422))
-def analytics_report(user: StaffUser, db: DbSession, assignment_id: int | None = None,
+def analytics_report(user: StaffUser, db: DbSession, assignment_id: OptionalIdQuery = None,
                      date_from: date | None = None, date_to: date | None = None) -> ReportOut:
     """Flagged-submission statistics for one assignment or a date range (SR-32).
     Instructors: own assignments only. Admins: all. Empty result gives `is_empty` and a message."""

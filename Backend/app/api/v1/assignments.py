@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Response, status
 
-from app.api.deps import CurrentUser, DbSession, InstructorUser, requires_login
+from app.api.deps import CurrentUser, DbSession, Id, InstructorUser, requires_login
 from app.schemas.assignments import AssignmentCreate, AssignmentOut, AssignmentUpdate
 from app.schemas.common import error_responses
 from app.services import access
@@ -26,14 +26,14 @@ def create_assignment(body: AssignmentCreate, user: InstructorUser, db: DbSessio
 
 
 @router.get("/{assignment_id}", response_model=AssignmentOut, responses=error_responses(401, 404))
-def get_assignment(assignment_id: int, user: CurrentUser, db: DbSession) -> AssignmentOut:
+def get_assignment(assignment_id: Id, user: CurrentUser, db: DbSession) -> AssignmentOut:
     """404 for an instructor asking for another instructor's assignment (SR-04)."""
     return AssignmentOut.model_validate(access.assignment_for_view(db, user, assignment_id))
 
 
 @router.patch("/{assignment_id}", response_model=AssignmentOut,
               responses=error_responses(401, 403, 404, 409, 422))
-def update_assignment(assignment_id: int, body: AssignmentUpdate, user: InstructorUser,
+def update_assignment(assignment_id: Id, body: AssignmentUpdate, user: InstructorUser,
                       db: DbSession) -> AssignmentOut:
     """Owner instructor only (SR-25). 403 `FORBIDDEN` for other roles; 404 if it is not yours (SR-04);
     409 `TITLE_TAKEN`. Any due date may be set here, including a past one."""
@@ -42,7 +42,7 @@ def update_assignment(assignment_id: int, body: AssignmentUpdate, user: Instruct
 
 @router.delete("/{assignment_id}", status_code=status.HTTP_204_NO_CONTENT,
                responses=error_responses(401, 403, 404, 409))
-def delete_assignment(assignment_id: int, user: InstructorUser, db: DbSession) -> Response:
+def delete_assignment(assignment_id: Id, user: InstructorUser, db: DbSession) -> Response:
     """Owner instructor only, and only while it has no submissions: 409 `HAS_SUBMISSIONS` otherwise (SR-29)."""
     service.delete(db, user, assignment_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

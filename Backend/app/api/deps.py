@@ -1,7 +1,7 @@
 """Shared route dependencies: database session, the logged-in user and role checks (SR-04)."""
 from typing import Annotated
 
-from fastapi import Depends
+from fastapi import Depends, Path, Query
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
@@ -53,3 +53,9 @@ InstructorUser = Annotated[User, Depends(require_role("Instructor"))]
 StaffUser = Annotated[User, Depends(require_role("Instructor", "Admin"))]
 AdminUser = Annotated[User, Depends(require_role("Admin"))]
 
+
+
+# Database ids are 32-bit; a larger number in a URL would crash the query, so it is refused up front
+MAX_ID = 2_147_483_647
+Id = Annotated[int, Path(ge=1, le=MAX_ID)]
+OptionalIdQuery = Annotated[int | None, Query(ge=1, le=MAX_ID)]

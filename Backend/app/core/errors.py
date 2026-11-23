@@ -106,9 +106,17 @@ def _friendly(error: dict) -> str:
     return _sentence(f"{label}: {error['msg']}")
 
 
+_ID_OUT_OF_RANGE = ("greater_than_equal", "less_than_equal")
+
+
 async def _validation_error(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, RequestValidationError)
-    problems = list(dict.fromkeys(_friendly(e) for e in exc.errors()))  # field order, no repeats
+    errors = exc.errors()
+    # An id in the URL that cannot exist (0, negative, too large) is simply "not found", like any unknown id
+    if errors and all(e["loc"][0] == "path" and e["type"] in _ID_OUT_OF_RANGE for e in errors):
+        thing = str(errors[0]["loc"][-1]).removesuffix("_id").replace("_", " ")
+        return JSONResponse(error_body("NOT_FOUND", f"{thing.capitalize()} not found."), status_code=404)
+    problems = list(dict.fromkeys(_friendly(e) for e in errors))  # field order, no repeats
     message = " ".join(problems) or "The request is not valid."
     return JSONResponse(error_body("VALIDATION_ERROR", message), status_code=422)
 

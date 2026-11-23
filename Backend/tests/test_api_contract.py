@@ -65,6 +65,18 @@ def test_unbuilt_endpoint_returns_501_in_standard_format():
     assert r.json() == {"error": {"code": "NOT_IMPLEMENTED", "message": "This endpoint is not implemented yet."}}
 
 
+@pytest.mark.parametrize("path, message", [
+    ("/api/v1/assignments/99999999999", "Assignment not found."),
+    ("/api/v1/submissions/99999999999/status", "Submission not found."),
+    ("/api/v1/functions/2147483648", "Function not found."),
+    ("/api/v1/assignments/0", "Assignment not found."),
+])
+def test_ids_that_cannot_exist_are_not_found_not_a_crash(authed, path, message):
+    """Larger than the database's integer type used to reach PostgreSQL and fail with 500."""
+    r = authed.get(path)
+    assert r.status_code == 404 and r.json()["error"] == {"code": "NOT_FOUND", "message": message}
+
+
 def test_unknown_route_uses_standard_format():
     r = client.get("/api/v1/nope")
     assert r.status_code == 404 and r.json()["error"]["code"] == "NOT_FOUND"

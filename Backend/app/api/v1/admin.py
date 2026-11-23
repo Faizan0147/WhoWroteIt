@@ -1,7 +1,12 @@
 from fastapi import APIRouter, status
 
-from app.api.deps import AdminUser, DbSession, requires_login
-from app.schemas.admin import AdminUserOut, CreateUserRequest, UpdateRoleRequest
+from app.api.deps import AdminUser, DbSession, Id, requires_login
+from app.schemas.admin import (
+    AdminUserOut,
+    CreateUserRequest,
+    DeactivateRequest,
+    UpdateRoleRequest,
+)
 from app.schemas.common import error_responses
 from app.services import admin as service
 
@@ -22,14 +27,19 @@ def create_user(body: CreateUserRequest, admin: AdminUser, db: DbSession) -> Adm
 
 
 @router.patch("/users/{user_id}/role", response_model=AdminUserOut,
-              responses=error_responses(401, 403, 404, 409))
-def update_user_role(user_id: int, body: UpdateRoleRequest, admin: AdminUser, db: DbSession) -> AdminUserOut:
-    """Change a user's role (SR-05). Administrators cannot change their own role."""
-    return AdminUserOut.model_validate(service.update_user_role(db, user_id, body.role, admin))
+              responses=error_responses(401, 403, 404, 409, 422))
+def update_user_role(user_id: Id, body: UpdateRoleRequest, admin: AdminUser, db: DbSession) -> AdminUserOut:
+    """Change a user's role (SR-05). Administrators cannot change their own role. An instructor who owns
+    assignments needs `transfer_to` (another active instructor), who takes them over; otherwise 409
+    `OWNS_ASSIGNMENTS`. 422 `INVALID_TRANSFER` for an unsuitable target, 409 `TITLE_TAKEN` on a title clash."""
+    return AdminUserOut.model_validate(service.update_user_role(db, user_id, body.role, admin, body.transfer_to))
 
 
 @router.post("/users/{user_id}/deactivate", response_model=AdminUserOut,
-             responses=error_responses(401, 403, 404, 409))
-def deactivate_user(user_id: int, admin: AdminUser, db: DbSession) -> AdminUserOut:
-    """Deactivate a user account (SR-05). Administrators cannot deactivate their own account."""
-    return AdminUserOut.model_validate(service.deactivate_user(db, user_id, admin))
+             responses=error_responses(401, 403, 404, 409, 422))
+def deactivate_user(user_id: Id, admin: AdminUser, db: DbSession,
+                    body: DeactivateRequest | None = None) -> AdminUserOut:
+    """Deactivate a user account (SR-05). Administrators cannot deactivate their own account. The body is
+    optional; an instructor who owns assignments needs `transfer_to`, as for a role change."""
+    transfer_to = body.transfer_to if body else None
+    return AdminUserOut.model_validate(service.deactivate_user(db, user_id, admin, transfer_to))

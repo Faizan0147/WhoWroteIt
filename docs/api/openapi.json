@@ -64,7 +64,7 @@
           "auth"
         ],
         "summary": "Login",
-        "description": "Log in (SR-01). 401 `INVALID_CREDENTIALS`. 5 wrong passwords in a row lock the account for 30 seconds\n(SR-03): the 5th attempt and every attempt while locked get 403 `ACCOUNT_LOCKED`, with the time left in\nthe message. A correct password resets the count. 403 `ACCOUNT_INACTIVE` for a deactivated account.",
+        "description": "Log in (SR-01). 401 `INVALID_CREDENTIALS`. 5 wrong passwords in a row lock the account for 30 minutes\n(SR-03): the 5th attempt and every attempt while locked get 403 `ACCOUNT_LOCKED`, with the minutes left in\nthe message. A correct password resets the count. 403 `ACCOUNT_INACTIVE` for a deactivated account.",
         "operationId": "login_api_v1_auth_login_post",
         "requestBody": {
           "content": {
@@ -313,6 +313,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Assignment Id"
             }
           }
@@ -379,6 +381,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Assignment Id"
             }
           }
@@ -475,6 +479,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Assignment Id"
             }
           }
@@ -556,6 +562,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Assignment Id"
             }
           }
@@ -672,6 +680,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Assignment Id"
             }
           },
@@ -889,6 +899,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Submission Id"
             }
           }
@@ -957,6 +969,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Submission Id"
             }
           }
@@ -1035,6 +1049,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Function Id"
             }
           }
@@ -1113,6 +1129,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Submission Id"
             }
           }
@@ -1211,6 +1229,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Submission Id"
             }
           }
@@ -1309,6 +1329,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Submission Id"
             }
           }
@@ -1407,6 +1429,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "Submission Id"
             }
           }
@@ -1490,7 +1514,9 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "integer"
+                  "type": "integer",
+                  "maximum": 2147483647,
+                  "minimum": 1
                 },
                 {
                   "type": "null"
@@ -1730,7 +1756,7 @@
           "admin"
         ],
         "summary": "Update User Role",
-        "description": "Change a user's role (SR-05). Administrators cannot change their own role.",
+        "description": "Change a user's role (SR-05). Administrators cannot change their own role. An instructor who owns\nassignments needs `transfer_to` (another active instructor), who takes them over; otherwise 409\n`OWNS_ASSIGNMENTS`. 422 `INVALID_TRANSFER` for an unsuitable target, 409 `TITLE_TAKEN` on a title clash.",
         "operationId": "update_user_role_api_v1_admin_users__user_id__role_patch",
         "security": [
           {
@@ -1744,6 +1770,8 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "User Id"
             }
           }
@@ -1828,7 +1856,7 @@
           "admin"
         ],
         "summary": "Deactivate User",
-        "description": "Deactivate a user account (SR-05). Administrators cannot deactivate their own account.",
+        "description": "Deactivate a user account (SR-05). Administrators cannot deactivate their own account. The body is\noptional; an instructor who owns assignments needs `transfer_to`, as for a role change.",
         "operationId": "deactivate_user_api_v1_admin_users__user_id__deactivate_post",
         "security": [
           {
@@ -1842,10 +1870,29 @@
             "required": true,
             "schema": {
               "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
               "title": "User Id"
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/DeactivateRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -2202,6 +2249,27 @@
         ],
         "title": "CreateUserRequest",
         "description": "Admin creation of user accounts with designated roles."
+      },
+      "DeactivateRequest": {
+        "properties": {
+          "transfer_to": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer To",
+            "description": "Required when the user is an instructor who owns assignments: the active instructor who takes them over. Without it the request is refused with 409 `OWNS_ASSIGNMENTS`."
+          }
+        },
+        "type": "object",
+        "title": "DeactivateRequest",
+        "description": "Optional body for deactivating an account."
       },
       "ErrorDetail": {
         "properties": {
@@ -3273,6 +3341,20 @@
             ],
             "title": "Role",
             "description": "New role for the user"
+          },
+          "transfer_to": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transfer To",
+            "description": "Required when the user is an instructor who owns assignments: the active instructor who takes them over. Without it the request is refused with 409 `OWNS_ASSIGNMENTS`."
           }
         },
         "type": "object",

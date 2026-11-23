@@ -156,8 +156,20 @@ export default function Analyze() {
           }}
           onDragLeave={() => setDragOver(false)}
           onDrop={onDrop}
-          onClick={() => inputRef.current?.click()}
-          className={`mt-5 flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-12 transition ${
+          onClick={(e) => {
+            if (e.target !== inputRef.current) inputRef.current?.click()
+          }}
+          // Keyboard users: Tab here, then Enter or Space opens the file picker
+          role="button"
+          tabIndex={0}
+          aria-label="Choose a .py file to upload"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              inputRef.current?.click()
+            }
+          }}
+          className={`mt-5 flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-12 outline-none transition focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/20 ${
             dragOver
               ? 'border-accent bg-accent-soft'
               : 'border-border bg-surface/80 hover:border-accent/50 hover:bg-accent-soft/40'
@@ -168,11 +180,12 @@ export default function Analyze() {
             type="file"
             accept=".py,text/x-python"
             className="hidden"
+            tabIndex={-1}
             onChange={(e) => acceptFile(e.target.files?.[0])}
           />
           <Upload className={`mb-3 ${dragOver ? 'text-accent' : 'text-muted'}`} size={28} />
           <p className="text-sm font-medium text-ink">Drop a .py file here</p>
-          <p className="mt-1 text-xs text-muted">or click to browse · max 5 MB</p>
+          <p className="mt-1 text-xs text-muted">or click (or press Enter) to browse · max 5 MB</p>
         </div>
 
         {file && (

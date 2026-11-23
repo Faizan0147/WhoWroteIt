@@ -17,10 +17,23 @@ class CreateUserRequest(BaseModel):
     role: Role = Field(description="Role to assign: Student, Instructor, or Admin")
 
 
+TransferTo = Field(
+    default=None, ge=1, le=2_147_483_647,
+    description="Required when the user is an instructor who owns assignments: the active instructor who "
+                "takes them over. Without it the request is refused with 409 `OWNS_ASSIGNMENTS`.")
+
+
 class UpdateRoleRequest(BaseModel):
     """Request body for updating an account's role."""
 
     role: Role = Field(description="New role for the user")
+    transfer_to: int | None = TransferTo
+
+
+class DeactivateRequest(BaseModel):
+    """Optional body for deactivating an account."""
+
+    transfer_to: int | None = TransferTo
 
 
 class AdminUserOut(OrmModel):
