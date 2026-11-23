@@ -124,7 +124,7 @@ export default function SubmissionStatus() {
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {feedback.action_type === 'Escalate' ? (
                   <span className="rounded-md border border-flag/40 bg-flag/10 px-2.5 py-1 text-xs font-semibold text-flag">
-                    Escalated
+                    Under investigation
                   </span>
                 ) : (
                   <span
@@ -135,7 +135,9 @@ export default function SubmissionStatus() {
                 )}
                 <span className="text-xs text-muted">{formatWhen(feedback.reviewed_at)}</span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-ink">{feedback.remark}</p>
+              {feedback.remark && (
+                <p className="mt-3 text-sm leading-relaxed text-ink">{feedback.remark}</p>
+              )}
             </div>
           )}
         </div>

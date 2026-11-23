@@ -1,8 +1,12 @@
 """Instructor decisions on a submission (SR-23, SR-24) and their audit trail (NFR-18).
 
+- Accept: the normal case. The instructor agrees with the system verdict; the submission shows that verdict
+  and becomes Reviewed. The remark is optional. Not allowed while the system verdict is Needs_Review,
+  because accepting it would decide nothing; the instructor must Override instead.
 - Override: the submission shows the instructor's verdict and becomes Reviewed. It can be repeated; every
   record keeps the system's original verdict, so the machine's call is never lost.
-- Escalate: marks the submission for further action. Each escalation is recorded with its remark.
+- Escalate (shown to users as "Flag for investigation"): marks the submission for further action. Each
+  escalation is recorded with its remark.
 
 Routes have already checked that the caller is the instructor who owns the assignment.
 """
@@ -41,6 +45,19 @@ def _record(db: Session, action: ReviewAction) -> ReviewAction:
     return action
 
 
+def accept(db: Session, instructor: User, submission: Submission, remark: str | None) -> ReviewAction:
+    submission = _locked(db, submission)
+    verdict = system_verdict(db, submission)
+    if verdict == "Needs_Review":
+        raise AppError(409, "VERDICT_UNDECIDED",
+                       "The system could not decide this submission. Override it with a verdict instead.")
+    action = ReviewAction(submission_id=submission.submission_id, instructor_id=instructor.user_id,
+                          action_type="Accept", original_verdict=verdict, new_verdict=verdict, remark=remark)
+    submission.aggregate_verdict = verdict
+    submission.status = "Reviewed"
+    return _record(db, action)
+
+
 def override(db: Session, instructor: User, submission: Submission, new_verdict: str, remark: str) -> ReviewAction:
     submission = _locked(db, submission)
     action = ReviewAction(submission_id=submission.submission_id, instructor_id=instructor.user_id,
@@ -61,6 +78,6 @@ def escalate(db: Session, instructor: User, submission: Submission, remark: str)
 
 
 def history(db: Session, submission: Submission) -> list[ReviewAction]:
-    """Every override and escalation, oldest first."""
+    """Every accept, override and escalation, oldest first."""
     return list(db.scalars(select(ReviewAction).where(ReviewAction.submission_id == submission.submission_id)
                            .order_by(ReviewAction.created_at, ReviewAction.action_id)))

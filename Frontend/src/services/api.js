@@ -45,7 +45,10 @@ export const submissionDetail = (id) => api(`/submissions/${id}`)
 
 export const functionDetail = (id) => api(`/functions/${id}`)
 
-export const overrideVerdict = (id, new_verdict, remark) =>
+export const acceptVerdict = (id, remark) =>
+  api(`/submissions/${id}/accept`, { method: 'POST', body: { remark: remark || null } })
+
+export const overrideVerdict =(id, new_verdict, remark) =>
   api(`/submissions/${id}/override`, { method: 'POST', body: { new_verdict, remark } })
 
 export const escalateSubmission = (id, remark) =>

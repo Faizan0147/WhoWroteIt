@@ -32,7 +32,7 @@ export default function History() {
           My submissions
         </h1>
         <p className="mt-2 text-ink-soft">
-          Track processing here. After your instructor overrides, open a row to read their review.
+          Track processing here. Once your instructor has reviewed a file, open its row to read the review.
         </p>
       </div>
 
@@ -91,7 +91,7 @@ export default function History() {
                   {item.instructor_feedback ? (
                     item.instructor_feedback.action_type === 'Escalate' ? (
                       <span className="rounded-md border border-flag/40 bg-flag/10 px-2.5 py-1 text-xs font-semibold text-flag">
-                        Escalated
+                        Under investigation
                       </span>
                     ) : (
                       <span

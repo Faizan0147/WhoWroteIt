@@ -1,7 +1,7 @@
 """Upload and processing status (SR-06 to SR-09).
 
 Students never receive model analysis (confidence, features, plagiarism, function lists).
-After an instructor Override, they may see that human review (verdict + remark) only.
+After an instructor review (Accept or Override), they may see that human decision (verdict + remark) only.
 """
 from datetime import datetime
 
@@ -22,11 +22,11 @@ class SubmissionAccepted(BaseModel):
 
 
 class InstructorFeedback(BaseModel):
-    """Shown to the student after the instructor Override or Escalate (remark always; verdict on Override)."""
+    """Shown to the student after an instructor review. Verdict on Accept and Override; remark optional on Accept."""
 
     action_type: ActionType
     verdict: Verdict | None = None
-    remark: str
+    remark: str | None = None
     reviewed_at: datetime
 
 

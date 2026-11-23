@@ -141,3 +141,49 @@ def test_student_status_unchanged_by_review(api, world):
     escalate(api)
     body = api("stu1", "get", "/api/v1/submissions/{done}/status").json()
     assert body["state"] == "Complete" and body["status"] is None
+
+
+def accept(api, body=None, who="inst1", sub="done"):
+    return api(who, "post", f"/api/v1/submissions/{{{sub}}}/accept", json=body or {})
+
+
+def test_accept_keeps_the_system_verdict_and_marks_reviewed(api, conn, world):
+    r = accept(api)
+    assert r.status_code == 201, r.text
+    body = r.json()
+    assert body["action_type"] == "Accept" and body["remark"] is None
+    assert body["original_verdict"] == body["new_verdict"] == "AI_Generated"
+    assert tuple(_submission(conn, world["done"])) == ("Reviewed", "AI_Generated", False)
+
+
+def test_accept_remark_is_optional_and_blank_means_none(api):
+    assert accept(api, {"remark": "  Matches what I saw in the lab.  "}).json()["remark"] == \
+        "Matches what I saw in the lab."
+    assert accept(api, {"remark": "   "}).json()["remark"] is None
+
+
+def test_accept_after_override_restores_the_system_verdict(api, conn, world):
+    override(api, verdict="Human")
+    assert accept(api).json()["new_verdict"] == "AI_Generated"
+    assert _submission(conn, world["done"]).aggregate_verdict == "AI_Generated"
+
+
+def test_accept_refused_when_the_system_could_not_decide(api, conn, world):
+    conn.execute(text("UPDATE submissions SET status = 'Needs_Review', aggregate_verdict = 'Needs_Review' "
+                      "WHERE submission_id = :s"), {"s": world["done"]})
+    r = accept(api)
+    assert r.status_code == 409 and r.json()["error"]["code"] == "VERDICT_UNDECIDED"
+    assert _submission(conn, world["done"]).status == "Needs_Review"
+
+
+@pytest.mark.parametrize("who, sub, code", [("inst2", "done", 404), ("admin", "done", 403), ("stu1", "done", 403),
+                                            ("inst1", "pending", 409)])
+def test_accept_rules_match_the_other_actions(api, who, sub, code):
+    assert accept(api, who=who, sub=sub).status_code == code
+
+
+def test_student_sees_an_accepted_review(api, world):
+    accept(api)
+    feedback = api("stu1", "get", "/api/v1/submissions/{done}/status").json()["instructor_feedback"]
+    assert feedback["action_type"] == "Accept" and feedback["verdict"] == "AI_Generated"
+    assert feedback["remark"] is None

@@ -141,6 +141,15 @@ def test_sr24_escalate_must_not_carry_a_verdict(conn, ids):
     assert not rejected(conn, _review("Escalate", "NULL", "Please check"), s=ids["subs"][0], i=ids["inst"])
 
 
+def test_only_accept_may_omit_the_remark(conn, ids):
+    no_remark = ("INSERT INTO review_actions (submission_id, instructor_id, action_type, original_verdict, "
+                 "new_verdict) VALUES (:s, :i, :a, 'Human', :v)")
+    for action, verdict in [("Override", "Human"), ("Escalate", None)]:
+        assert rejected(conn, no_remark, s=ids["subs"][0], i=ids["inst"], a=action, v=verdict)
+    assert not rejected(conn, no_remark, s=ids["subs"][0], i=ids["inst"], a="Accept", v="Human")
+    assert rejected(conn, no_remark, s=ids["subs"][0], i=ids["inst"], a="Accept", v=None)  # needs a verdict
+
+
 def test_sr23_blank_remark_rejected(conn, ids):
     assert rejected(conn, _review("Override", "'Human'", "   "), s=ids["subs"][0], i=ids["inst"])
 

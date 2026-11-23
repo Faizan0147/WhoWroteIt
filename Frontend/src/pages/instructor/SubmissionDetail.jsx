@@ -4,6 +4,7 @@ import { ArrowLeft, Loader2, AlertCircle, GitCompare } from 'lucide-react'
 import {
   submissionDetail,
   reviewActions,
+  acceptVerdict,
   overrideVerdict,
   escalateSubmission,
   waitUntilComplete,
@@ -15,6 +16,8 @@ import {
   confidencePct,
   scoreOrDash,
   formatWhen,
+  actionLabel,
+  INVESTIGATION_BADGE,
 } from '../../services/verdicts'
 
 export default function SubmissionDetail() {
@@ -61,34 +64,26 @@ export default function SubmissionDetail() {
     return () => ctrl.abort()
   }, [detail?.is_processing, submissionId, load])
 
-  const onOverride = async (e) => {
-    e.preventDefault()
+  const runAction = async (call, failMessage) => {
     setActionError('')
     setBusy(true)
     try {
-      await overrideVerdict(submissionId, newVerdict, remark.trim())
+      await call()
       setRemark('')
       await load()
     } catch (err) {
-      setActionError(err.message || 'Override failed.')
+      setActionError(err.message || failMessage)
     } finally {
       setBusy(false)
     }
   }
 
-  const onEscalate = async () => {
-    setActionError('')
-    setBusy(true)
-    try {
-      await escalateSubmission(submissionId, remark.trim())
-      setRemark('')
-      await load()
-    } catch (err) {
-      setActionError(err.message || 'Escalate failed.')
-    } finally {
-      setBusy(false)
-    }
-  }
+  const onAccept = () =>
+    runAction(() => acceptVerdict(submissionId, remark.trim()), 'Accept failed.')
+  const onOverride = () =>
+    runAction(() => overrideVerdict(submissionId, newVerdict, remark.trim()), 'Override failed.')
+  const onFlag = () =>
+    runAction(() => escalateSubmission(submissionId, remark.trim()), 'Flag for investigation failed.')
 
   if (loading) {
     return (
@@ -112,6 +107,12 @@ export default function SubmissionDetail() {
     )
   }
 
+  // Every review record keeps the system's original verdict; before any review it is still on the submission
+  const systemVerdict = actions[0]?.original_verdict ?? detail.aggregate_verdict
+  const canAccept = systemVerdict === 'Human' || systemVerdict === 'AI_Generated'
+  const locked = detail.is_processing || busy
+  const hasRemark = Boolean(remark.trim())
+
   return (
     <div className="mx-auto max-w-5xl px-4 pb-20 pt-14 sm:px-6 sm:pt-16">
       <Link
@@ -128,7 +129,7 @@ export default function SubmissionDetail() {
           </h1>
           <p className="mt-1 text-sm text-ink-soft">
             {detail.student_username} · {formatWhen(detail.upload_timestamp)}
-            {detail.is_escalated ? ' · Escalated' : ''}
+            {detail.is_escalated ? ` · ${INVESTIGATION_BADGE}` : ''}
           </p>
         </div>
         {detail.is_processing ? (
@@ -239,32 +240,52 @@ export default function SubmissionDetail() {
 
       {canReview && (
         <section className="panel mt-10 space-y-3 p-5">
-          <h2 className="font-display text-xl font-semibold text-ink">Review actions</h2>
+          <h2 className="font-display text-xl font-semibold text-ink">Review</h2>
           <p className="text-sm text-ink-soft">
-            Disabled while analysis is still running. Remark is required.
+            {detail.is_processing
+              ? 'Available once the analysis has finished.'
+              : 'Accept the system verdict if you agree. Override or flag for investigation need a remark.'}
           </p>
           <textarea
             className="input min-h-[80px]"
-            placeholder="Remark"
+            placeholder="Remark (optional when accepting)"
             value={remark}
             onChange={(e) => setRemark(e.target.value)}
-            disabled={detail.is_processing || busy}
+            disabled={locked}
           />
+
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              className="btn-primary !py-2 text-sm"
+              disabled={locked || !canAccept}
+              onClick={onAccept}
+            >
+              Accept verdict{canAccept ? `: ${verdictLabel(systemVerdict)}` : ''}
+            </button>
+            {!detail.is_processing && !canAccept && (
+              <span className="text-xs text-muted">
+                The system could not decide this one. Override it with a verdict instead.
+              </span>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
             <select
               className="rounded-md border border-border bg-white px-3 py-2 text-sm"
               value={newVerdict}
               onChange={(e) => setNewVerdict(e.target.value)}
-              disabled={detail.is_processing || busy}
+              disabled={locked}
+              aria-label="New verdict"
             >
               <option value="Human">Human</option>
-              <option value="AI_Generated">AI_Generated</option>
-              <option value="Needs_Review">Needs_Review</option>
+              <option value="AI_Generated">AI generated</option>
+              <option value="Needs_Review">Needs review</option>
             </select>
             <button
               type="button"
-              className="btn-primary !py-2 text-sm"
-              disabled={detail.is_processing || busy || !remark.trim()}
+              className="btn-ghost !py-2 text-sm"
+              disabled={locked || !hasRemark}
               onClick={onOverride}
             >
               Override
@@ -272,10 +293,11 @@ export default function SubmissionDetail() {
             <button
               type="button"
               className="btn-ghost !py-2 text-sm"
-              disabled={detail.is_processing || busy || !remark.trim()}
-              onClick={onEscalate}
+              disabled={locked || !hasRemark}
+              onClick={onFlag}
+              title="Refer this submission for further investigation, e.g. to an academic integrity committee. The verdict stays as it is."
             >
-              Escalate
+              Flag for investigation
             </button>
           </div>
           {actionError && (
@@ -295,7 +317,7 @@ export default function SubmissionDetail() {
           <ul className="mt-3 space-y-2">
             {actions.map((a) => (
               <li key={a.action_id} className="rounded-md border border-border bg-white px-4 py-3 text-sm">
-                <span className="font-medium text-ink">{a.action_type}</span>
+                <span className="font-medium text-ink">{actionLabel(a.action_type)}</span>
                 {a.new_verdict && (
                   <span className="text-ink-soft">
                     {' '}
@@ -303,7 +325,7 @@ export default function SubmissionDetail() {
                   </span>
                 )}
                 <span className="mt-1 block text-xs text-muted">{formatWhen(a.created_at)}</span>
-                <span className="mt-1 block text-ink-soft">{a.remark}</span>
+                {a.remark && <span className="mt-1 block text-ink-soft">{a.remark}</span>}
               </li>
             ))}
           </ul>

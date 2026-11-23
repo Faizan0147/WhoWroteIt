@@ -7,7 +7,7 @@ Role = Literal["Student", "Instructor", "Admin"]
 SubmissionStatus = Literal["Pending", "Processed", "Needs_Review", "Reviewed"]
 Verdict = Literal["Human", "AI_Generated", "Needs_Review"]
 Label = Literal["Human", "AI_Generated"]
-ActionType = Literal["Override", "Escalate"]
+ActionType = Literal["Override", "Escalate", "Accept"]
 # What a student is allowed to see about their own upload (never the analysis result)
 StudentState = Literal["Processing", "Complete"]
 

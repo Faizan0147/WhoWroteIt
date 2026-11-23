@@ -1093,6 +1093,104 @@
         }
       }
     },
+    "/api/v1/submissions/{submission_id}/accept": {
+      "post": {
+        "tags": [
+          "review"
+        ],
+        "summary": "Accept Verdict",
+        "description": "Owner instructor only; admins get 403. The normal review: the instructor agrees with the system verdict,\nwhich the submission keeps, and it becomes `Reviewed`. The remark is optional. 409 `VERDICT_UNDECIDED` when\nthe system verdict is Needs_Review (Override instead); 409 `NOT_PROCESSED` while still Pending.",
+        "operationId": "accept_verdict_api_v1_submissions__submission_id__accept_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewActionOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/submissions/{submission_id}/override": {
       "post": {
         "tags": [
@@ -1197,7 +1295,7 @@
           "review"
         ],
         "summary": "Escalate Submission",
-        "description": "Owner instructor only (SR-24); admins get 403. A remark is required. Sets `is_escalated`; escalating\nagain adds another record (e.g. a follow-up note). 409 `NOT_PROCESSED` while still Pending.",
+        "description": "Shown to users as \"Flag for investigation\".\nOwner instructor only (SR-24); admins get 403. A remark is required. Sets `is_escalated`; escalating\nagain adds another record (e.g. a follow-up note). 409 `NOT_PROCESSED` while still Pending.",
         "operationId": "escalate_submission_api_v1_submissions__submission_id__escalate_post",
         "security": [
           {
@@ -1295,7 +1393,7 @@
           "review"
         ],
         "summary": "Review Actions",
-        "description": "Audit trail of overrides and escalations, oldest first (NFR-18). Owner instructor or admin.",
+        "description": "Audit trail of accepts, overrides and escalations, oldest first (NFR-18). Owner instructor or admin.",
         "operationId": "review_actions_api_v1_submissions__submission_id__review_actions_get",
         "security": [
           {
@@ -1406,6 +1504,25 @@
   },
   "components": {
     "schemas": {
+      "AcceptRequest": {
+        "properties": {
+          "remark": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remark"
+          }
+        },
+        "type": "object",
+        "title": "AcceptRequest",
+        "description": "The remark is optional when accepting; a blank one is treated as none."
+      },
       "AssignmentCreate": {
         "properties": {
           "title": {
@@ -1824,7 +1941,8 @@
             "type": "string",
             "enum": [
               "Override",
-              "Escalate"
+              "Escalate",
+              "Accept"
             ],
             "title": "Action Type"
           },
@@ -1845,7 +1963,14 @@
             "title": "Verdict"
           },
           "remark": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Remark"
           },
           "reviewed_at": {
@@ -1857,11 +1982,10 @@
         "type": "object",
         "required": [
           "action_type",
-          "remark",
           "reviewed_at"
         ],
         "title": "InstructorFeedback",
-        "description": "Shown to the student after the instructor Override or Escalate (remark always; verdict on Override)."
+        "description": "Shown to the student after an instructor review. Verdict on Accept and Override; remark optional on Accept."
       },
       "LoginRequest": {
         "properties": {
@@ -2124,7 +2248,8 @@
             "type": "string",
             "enum": [
               "Override",
-              "Escalate"
+              "Escalate",
+              "Accept"
             ],
             "title": "Action Type"
           },
@@ -2154,8 +2279,16 @@
             "title": "New Verdict"
           },
           "remark": {
-            "type": "string",
-            "title": "Remark"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remark",
+            "description": "Null only for an Accept without a remark"
           },
           "created_at": {
             "type": "string",

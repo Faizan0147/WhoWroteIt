@@ -131,7 +131,7 @@ export default function Queue() {
                       <p className="mt-2 text-xs text-ink-soft">
                         Flagged {row.flagged_function_count} · Needs review{' '}
                         {row.needs_review_function_count} · Uploads {row.upload_count}
-                        {row.is_escalated ? ' · Escalated' : ''}
+                        {row.is_escalated ? ' · Under investigation' : ''}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">

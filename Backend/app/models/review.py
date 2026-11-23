@@ -1,4 +1,4 @@
-"""Audit trail of instructor overrides and escalations (SR-23, SR-24, NFR-18)."""
+"""Audit trail of instructor reviews: accept, override and escalate (SR-23, SR-24, NFR-18)."""
 from datetime import datetime
 
 from sqlalchemy import CheckConstraint, ForeignKey, Identity, Text, func
@@ -19,13 +19,14 @@ class ReviewAction(Base):
     action_type: Mapped[str] = mapped_column(action_t)
     original_verdict: Mapped[str] = mapped_column(verdict_t)  # system verdict kept for audit
     new_verdict: Mapped[str | None] = mapped_column(verdict_t)
-    remark: Mapped[str] = mapped_column(Text)
+    remark: Mapped[str | None] = mapped_column(Text)  # optional only for Accept
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
     __table_args__ = (
-        CheckConstraint("btrim(remark) <> ''", name="remark_not_blank"),
-        # new_verdict is required for Override and must be NULL for Escalate
-        CheckConstraint("(action_type = 'Override' AND new_verdict IS NOT NULL)"
+        CheckConstraint("remark IS NULL OR btrim(remark) <> ''", name="remark_not_blank"),
+        CheckConstraint("action_type = 'Accept' OR remark IS NOT NULL", name="remark_required"),
+        # new_verdict is required for Override and Accept, and must be NULL for Escalate
+        CheckConstraint("(action_type IN ('Override', 'Accept') AND new_verdict IS NOT NULL)"
                         " OR (action_type = 'Escalate' AND new_verdict IS NULL)",
                         name="new_verdict_matches_action"),
     )

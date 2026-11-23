@@ -14,6 +14,16 @@ export function verdictLabel(label) {
   return '—'
 }
 
+/** The API calls it Escalate; users see "Flag for investigation". */
+export function actionLabel(type) {
+  if (type === 'Accept') return 'Accepted'
+  if (type === 'Override') return 'Overridden'
+  if (type === 'Escalate') return 'Flagged for investigation'
+  return type
+}
+
+export const INVESTIGATION_BADGE = 'Under investigation'
+
 export function confidencePct(value) {
   if (value == null || Number.isNaN(Number(value))) return '—'
   return `${Math.round(Number(value) * 100)}%`
