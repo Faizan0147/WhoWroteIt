@@ -23,7 +23,7 @@ export default function SubmissionStatus() {
         const list = await mySubmissions()
         const row = list.find((s) => String(s.submission_id) === String(submissionId))
         if (!row) {
-          if (!cancelled) setError('Not found')
+          if (!cancelled) setError('We could not find this submission in your uploads.')
           return
         }
         if (!cancelled) setMeta(row)
@@ -105,7 +105,7 @@ export default function SubmissionStatus() {
                   <Loader2 size={16} className="mt-0.5 shrink-0 animate-spin text-accent" />
                 )}
                 <span>
-                  <span className="font-medium">{status.state}</span>
+                  <span className="font-medium">{done ? 'Analysis complete' : 'Analysing your file…'}</span>
                   <span className="mt-0.5 block text-ink-soft">{status.message}</span>
                 </span>
               </p>
@@ -135,8 +135,15 @@ export default function SubmissionStatus() {
                 )}
                 <span className="text-xs text-muted">{formatWhen(feedback.reviewed_at)}</span>
               </div>
+              <p className="mt-2 text-sm text-ink-soft">
+                {feedback.action_type === 'Escalate'
+                  ? 'Your instructor has referred this file for further review. You may be contacted about it.'
+                  : `Your instructor reviewed this file and decided: ${verdictLabel(feedback.verdict)}.`}
+              </p>
               {feedback.remark && (
-                <p className="mt-3 text-sm leading-relaxed text-ink">{feedback.remark}</p>
+                <p className="mt-3 border-l-2 border-accent/40 pl-3 text-sm leading-relaxed text-ink">
+                  “{feedback.remark}”
+                </p>
               )}
             </div>
           )}

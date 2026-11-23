@@ -62,7 +62,7 @@ def test_sr02_non_institutional_email_rejected(client):
                                           ("username", "ab")])
 def test_sr02_invalid_fields_rejected_with_reason(client, field, value):
     r = client.post("/api/v1/auth/register", json={**STUDENT, field: value})
-    assert r.status_code == 422 and field in r.json()["error"]["message"]
+    assert r.status_code == 422 and field in r.json()["error"]["message"].lower()
 
 
 # ---- login (SR-01) ---------------------------------------------------------------------------

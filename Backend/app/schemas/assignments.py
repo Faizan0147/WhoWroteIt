@@ -9,7 +9,7 @@ def _clean_title(value: str | None) -> str | None:
         return None
     value = value.strip()
     if not value:
-        raise ValueError("title must not be blank")
+        raise ValueError("Title is required.")
     return value
 
 
@@ -35,7 +35,7 @@ class AssignmentUpdate(BaseModel):
     @model_validator(mode="after")
     def title_cannot_be_cleared(self):
         if "title" in self.model_fields_set and self.title is None:
-            raise ValueError("title cannot be null")
+            raise ValueError("Title is required.")
         return self
 
 

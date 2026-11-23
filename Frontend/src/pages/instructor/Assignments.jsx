@@ -51,8 +51,9 @@ export default function Assignments() {
     }
   }
 
-  const onDelete = async (id) => {
+  const onDelete = async (id, title) => {
     setError('')
+    if (!window.confirm(`Delete "${title}"? This cannot be undone.`)) return
     try {
       await deleteAssignment(id)
       load()
@@ -148,7 +149,9 @@ export default function Assignments() {
                   <button
                     type="button"
                     className="btn-ghost !py-2 text-sm"
-                    onClick={() => onDelete(a.assignment_id)}
+                    onClick={() => onDelete(a.assignment_id, a.title)}
+                    aria-label={`Delete ${a.title}`}
+                    title="Delete assignment (only possible before anyone uploads)"
                   >
                     <Trash2 size={15} />
                   </button>

@@ -20,15 +20,16 @@ export async function signupUser({ username, email, password }) {
   return loginUser({ username, password })
 }
 
+/** { user, expired }: expired is true when a saved login was found but is no longer valid. */
 export async function restoreSession() {
-  if (!localStorage.getItem('whowroteit_token')) return null
+  if (!localStorage.getItem('whowroteit_token')) return { user: null, expired: false }
   try {
     const user = await apiMe()
     localStorage.setItem('whowroteit_user', JSON.stringify(user))
-    return user
-  } catch {
+    return { user, expired: false }
+  } catch (err) {
     clearSession()
-    return null
+    return { user: null, expired: err.status === 401 }
   }
 }
 

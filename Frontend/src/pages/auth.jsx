@@ -10,11 +10,48 @@ function roleMatches(userRole, wanted) {
   return userRole === 'Student'
 }
 
-function Field({ icon: Icon, ...props }) {
+// Same rules as the backend, checked before sending so every problem shows at once, next to its field
+const EMAIL_DOMAIN = 'neduet.edu.pk'
+
+function signupProblems({ username, email, password, confirm }) {
+  const problems = {}
+  const name = username.trim()
+  if (name.length < 3) problems.username = 'Use at least 3 characters.'
+  else if (name.length > 50) problems.username = 'Use at most 50 characters.'
+  else if (!/^[A-Za-z0-9._-]+$/.test(name))
+    problems.username = 'Only letters, numbers, dots (.), dashes (-) and underscores (_). No spaces.'
+
+  const mail = email.trim().toLowerCase()
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) problems.email = 'Enter a valid e-mail address.'
+  else if (!(mail.endsWith(`@${EMAIL_DOMAIN}`) || mail.endsWith(`.${EMAIL_DOMAIN}`)))
+    problems.email = `Use your university e-mail ending in @${EMAIL_DOMAIN}.`
+
+  if (password.length < 8) problems.password = 'Use at least 8 characters.'
+  else if (password.length > 128) problems.password = 'Use at most 128 characters.'
+
+  if (confirm !== password) problems.confirm = 'The passwords do not match.'
+  return problems
+}
+
+function Field({ icon: Icon, error, hint, ...props }) {
+  const describedBy = error || hint ? `${props.name}-help` : undefined
   return (
-    <div className="relative">
-      <Icon className="absolute left-3.5 top-3.5 text-muted" size={18} />
-      <input required className="input" {...props} />
+    <div>
+      <div className="relative">
+        <Icon className="absolute left-3.5 top-3.5 text-muted" size={18} />
+        <input
+          required
+          className={`input ${error ? '!border-ai' : ''}`}
+          aria-invalid={Boolean(error)}
+          aria-describedby={describedBy}
+          {...props}
+        />
+      </div>
+      {(error || hint) && (
+        <p id={describedBy} className={`mt-1.5 text-xs ${error ? 'text-ai' : 'text-muted'}`}>
+          {error || hint}
+        </p>
+      )}
     </div>
   )
 }
@@ -28,6 +65,8 @@ export default function Auth({ mode = 'login' }) {
   const [form, setForm] = useState({ username: '', email: '', password: '', confirm: '' })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [tried, setTried] = useState(false)
+  const expired = params.get('expired') === '1'
 
   const setRole = (next) => {
     const nextParams = new URLSearchParams(params)
@@ -93,13 +132,16 @@ export default function Auth({ mode = 'login' }) {
   }
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  // Problems show after the first submit attempt, then update as the user types
+  const problems = !isLogin && tried ? signupProblems(form) : {}
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
 
-    if (!isLogin && form.password !== form.confirm) {
-      return setError('Passwords do not match.')
+    if (!isLogin) {
+      setTried(true)
+      if (Object.keys(signupProblems(form)).length) return
     }
 
     setLoading(true)
@@ -167,10 +209,9 @@ export default function Auth({ mode = 'login' }) {
         <h1 className="font-display mt-6 text-3xl font-semibold text-ink">{copy.title}</h1>
         <p className="mt-2 text-sm text-muted">{copy.blurb}</p>
 
-        {role === 'instructor' && isLogin && (
-          <p className="mt-3 rounded-md border border-border bg-accent-soft/50 px-3 py-2 text-xs text-ink-soft">
-            Demo instructor: <code className="font-mono text-accent">instructor1</code> /{' '}
-            <code className="font-mono text-accent">Instructor1!</code>
+        {expired && isLogin && (
+          <p className="mt-3 rounded-md border border-flag/30 bg-flag/10 px-3 py-2 text-sm text-flag">
+            Your session has expired. Please log in again.
           </p>
         )}
 
@@ -199,7 +240,7 @@ export default function Auth({ mode = 'login' }) {
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} noValidate={!isLogin} className="mt-6 space-y-4">
           <Field
             icon={User}
             name="username"
@@ -207,6 +248,8 @@ export default function Auth({ mode = 'login' }) {
             onChange={update}
             placeholder={role === 'instructor' ? 'Instructor username' : 'Student ID (username)'}
             autoComplete="username"
+            error={problems.username}
+            hint={!isLogin ? 'Your student ID, e.g. CS-086. Letters, numbers, . - _ only.' : undefined}
           />
 
           {!isLogin && (
@@ -218,6 +261,7 @@ export default function Auth({ mode = 'login' }) {
               onChange={update}
               placeholder="you@neduet.edu.pk"
               autoComplete="email"
+              error={problems.email}
             />
           )}
 
@@ -229,6 +273,8 @@ export default function Auth({ mode = 'login' }) {
             onChange={update}
             placeholder="Password"
             autoComplete={isLogin ? 'current-password' : 'new-password'}
+            error={problems.password}
+            hint={!isLogin ? 'At least 8 characters.' : undefined}
           />
 
           {!isLogin && (
@@ -240,6 +286,7 @@ export default function Auth({ mode = 'login' }) {
               onChange={update}
               placeholder="Confirm password"
               autoComplete="new-password"
+              error={problems.confirm}
             />
           )}
 

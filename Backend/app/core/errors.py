@@ -61,18 +61,55 @@ async def _http_error(_: Request, exc: Exception) -> JSONResponse:
                         headers=getattr(exc, "headers", None))
 
 
+# How fields are named in messages, and plain-English rules for fields checked with a pattern
+FIELD_LABELS = {"username": "Username", "email": "E-mail", "password": "Password", "title": "Title",
+                "description": "Description", "due_date": "Due date", "remark": "Remark", "new_verdict": "Verdict",
+                "file": "File"}
+PATTERN_HINTS = {
+    "username": "Username can only use letters, numbers, dots (.), dashes (-) and underscores (_).",
+    "email": "Enter a valid e-mail address, such as name@neduet.edu.pk.",
+}
+
+
+def _sentence(text: str) -> str:
+    text = text.strip()
+    return text[:1].upper() + text[1:] + ("" if text.endswith(".") else ".")
+
+
+def _friendly(error: dict) -> str:
+    """One plain-English sentence per problem. Uses only the rule, never the submitted value."""
+    kind, ctx = error["type"], error.get("ctx") or {}
+    name = next((p for p in reversed(error["loc"]) if isinstance(p, str) and p != "body"), "")
+    label = FIELD_LABELS.get(name, name.replace("_", " ").capitalize() or "The request")
+    if kind == "missing" or (kind == "string_too_short" and ctx.get("min_length") == 1):
+        return f"{label} is required."
+    if kind == "string_too_short":
+        return f"{label} must be at least {ctx['min_length']} characters."
+    if kind == "string_too_long":
+        return f"{label} can be at most {ctx['max_length']} characters."
+    if kind == "string_pattern_mismatch":
+        return PATTERN_HINTS.get(name, f"{label} is not in the right format.")
+    if kind == "timezone_aware":
+        return f"{label} must include a time zone."
+    if kind in ("literal_error", "enum"):
+        return f"{label} must be one of {ctx.get('expected', 'the allowed values')}."
+    if kind in ("int_parsing", "int_type", "int_from_float"):
+        return f"{label} must be a whole number."
+    if kind in ("greater_than_equal", "greater_than"):
+        return f"{label} must be at least {ctx.get('ge', ctx.get('gt'))}."
+    if kind in ("less_than_equal", "less_than"):
+        return f"{label} must be at most {ctx.get('le', ctx.get('lt'))}."
+    if kind == "json_invalid":
+        return "The request could not be read. Please try again."
+    if kind == "value_error":
+        return _sentence(error["msg"].removeprefix("Value error, "))
+    return _sentence(f"{label}: {error['msg']}")
+
+
 async def _validation_error(_: Request, exc: Exception) -> JSONResponse:
     assert isinstance(exc, RequestValidationError)
-    # Name each failed field and the rule it broke, but never echo the submitted values back
-    problems = sorted({
-        f"{field}: {reason}" if field else reason
-        for e in exc.errors()
-        for field in [".".join(str(p) for p in e["loc"] if p != "body")]
-        # a regex means nothing to a user
-        for reason in ["Invalid format" if e["type"] == "string_pattern_mismatch"
-                       else e["msg"].removeprefix("Value error, ")]
-    })
-    message = "Invalid request: " + "; ".join(problems) if problems else "Invalid request."
+    problems = list(dict.fromkeys(_friendly(e) for e in exc.errors()))  # field order, no repeats
+    message = " ".join(problems) or "The request is not valid."
     return JSONResponse(error_body("VALIDATION_ERROR", message), status_code=422)
 
 

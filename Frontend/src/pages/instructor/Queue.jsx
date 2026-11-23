@@ -17,6 +17,7 @@ export default function Queue() {
   const [page, setPage] = useState({ items: [], total: 0 })
   const [verdict, setVerdict] = useState('')
   const [status, setStatus] = useState('')
+  const [allUploads, setAllUploads] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const filtersOn = Boolean(verdict || status)
@@ -33,13 +34,14 @@ export default function Queue() {
     queue(assignmentId, {
       verdict: verdict || undefined,
       status: status || undefined,
+      all: allUploads || undefined,
       limit: 50,
       offset: 0,
     })
       .then(setPage)
       .catch((err) => setError(err.message || 'Could not load queue.'))
       .finally(() => setLoading(false))
-  }, [assignmentId, verdict, status])
+  }, [assignmentId, verdict, status, allUploads])
 
   const clearFilters = () => {
     setVerdict('')
@@ -55,7 +57,8 @@ export default function Queue() {
         {assignment?.title || 'Review queue'}
       </h1>
       <p className="mt-2 text-ink-soft">
-        Sorted by risk from the API — {page.total} row{page.total === 1 ? '' : 's'}.
+        {allUploads ? 'Every upload' : "Each student's latest upload"}, most urgent first: flagged files, then
+        possible plagiarism, then files that need your decision. {page.total} file{page.total === 1 ? '' : 's'}.
       </p>
 
       <div className="mt-6 flex flex-wrap items-end gap-3">
@@ -68,8 +71,8 @@ export default function Queue() {
           >
             <option value="">All verdicts</option>
             <option value="Human">Human</option>
-            <option value="AI_Generated">AI_Generated</option>
-            <option value="Needs_Review">Needs_Review</option>
+            <option value="AI_Generated">AI generated</option>
+            <option value="Needs_Review">Needs review</option>
           </select>
         </label>
         <label className="text-sm text-ink-soft">
@@ -80,11 +83,15 @@ export default function Queue() {
             onChange={(e) => setStatus(e.target.value)}
           >
             <option value="">All statuses</option>
-            <option value="Pending">Pending</option>
-            <option value="Processed">Processed</option>
-            <option value="Needs_Review">Needs_Review</option>
-            <option value="Reviewed">Reviewed</option>
+            <option value="Pending">Still analysing</option>
+            <option value="Processed">Analysed, not reviewed</option>
+            <option value="Needs_Review">System unsure</option>
+            <option value="Reviewed">Reviewed by you</option>
           </select>
+        </label>
+        <label className="flex items-center gap-2 pb-2 text-sm text-ink-soft">
+          <input type="checkbox" checked={allUploads} onChange={(e) => setAllUploads(e.target.checked)} />
+          Show every upload, not just the latest
         </label>
         {filtersOn && (
           <button type="button" className="btn-ghost !py-2 text-sm" onClick={clearFilters}>
@@ -129,8 +136,9 @@ export default function Queue() {
                       </p>
                       <p className="mt-1 text-xs text-muted">{formatWhen(row.upload_timestamp)}</p>
                       <p className="mt-2 text-xs text-ink-soft">
-                        Flagged {row.flagged_function_count} · Needs review{' '}
-                        {row.needs_review_function_count} · Uploads {row.upload_count}
+                        {row.flagged_function_count} flagged function{row.flagged_function_count === 1 ? '' : 's'} ·{' '}
+                        {row.needs_review_function_count} unsure · {row.upload_count} upload
+                        {row.upload_count === 1 ? '' : 's'}
                         {row.is_escalated ? ' · Under investigation' : ''}
                       </p>
                     </div>
@@ -146,12 +154,21 @@ export default function Queue() {
                           {verdictLabel(row.aggregate_verdict)}
                         </span>
                       )}
-                      <span className="text-xs tabular-nums text-muted">
-                        {pending ? '—' : confidencePct(row.aggregate_confidence)}
+                      <span className="text-xs tabular-nums text-muted" title="How sure the system is">
+                        {pending ? '—' : `${confidencePct(row.aggregate_confidence)} sure`}
                       </span>
-                      <span className="text-xs tabular-nums text-muted">
-                        plag {pending ? '—' : scoreOrDash(row.plagiarism_score)}
+                      <span className="text-xs tabular-nums text-muted" title="Highest similarity to another student's file">
+                        {pending ? '—' : `${scoreOrDash(row.plagiarism_score)}% similar`}
                       </span>
+                      {row.status === 'Reviewed' ? (
+                        <span className="rounded-md bg-human/10 px-2 py-1 text-xs font-medium text-human">Reviewed</span>
+                      ) : (
+                        !pending && (
+                          <span className="rounded-md border border-border px-2 py-1 text-xs font-medium text-ink-soft">
+                            To review
+                          </span>
+                        )
+                      )}
                     </div>
                   </div>
                 </Link>

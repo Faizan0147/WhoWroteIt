@@ -2,7 +2,7 @@ import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/authcontext'
 
 export default function ProtectedRoute({ children, roles }) {
-  const { user, ready } = useAuth()
+  const { user, ready, expired } = useAuth()
   const location = useLocation()
 
   if (!ready) {
@@ -12,7 +12,7 @@ export default function ProtectedRoute({ children, roles }) {
   }
 
   if (!user) {
-    return <Navigate to="/login" state={{ from: location.pathname }} replace />
+    return <Navigate to={expired ? '/login?expired=1' : '/login'} state={{ from: location.pathname }} replace />
   }
 
   if (roles && !roles.includes(user.role)) {

@@ -146,11 +146,13 @@ export default function SubmissionDetail() {
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-        <Stat label="Confidence" value={detail.is_processing ? '—' : confidencePct(detail.aggregate_confidence)} />
-        <Stat label="Functions" value={String(detail.functions?.length ?? 0)} />
+        <Stat label="System confidence" value={detail.is_processing ? '—' : confidencePct(detail.aggregate_confidence)} />
+        <Stat label="Functions analysed" value={String(detail.functions?.length ?? 0)} />
         <Stat
-          label="Plagiarism"
-          value={detail.is_processing ? '—' : scoreOrDash(detail.plagiarism_score)}
+          label="Highest similarity"
+          value={
+            detail.is_processing || detail.plagiarism_score == null ? '—' : `${scoreOrDash(detail.plagiarism_score)}%`
+          }
         />
       </div>
 
@@ -180,9 +182,6 @@ export default function SubmissionDetail() {
                   </div>
                   <div className="flex items-center gap-2">
                     {v?.flagged && <span className="text-xs font-medium text-ai">Flagged</span>}
-                    {v?.needs_review && !v?.flagged && (
-                      <span className="text-xs font-medium text-flag">Needs review</span>
-                    )}
                     <span className={`rounded px-2 py-0.5 text-xs font-semibold ${verdictClass(display)}`}>
                       {verdictLabel(display)}
                     </span>

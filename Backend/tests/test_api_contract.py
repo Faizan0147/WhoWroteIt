@@ -76,14 +76,17 @@ def test_sr02_short_password_rejected_without_echoing_it():
     assert r.status_code == 422
     body = r.json()["error"]
     assert body["code"] == "VALIDATION_ERROR"
-    assert body["message"] == "Invalid request: password: String should have at least 8 characters"
+    assert body["message"] == "Password must be at least 8 characters."
     assert "short7!" not in r.text
 
 
-def test_validation_message_hides_regex_patterns():
-    r = client.post("/api/v1/auth/register",
-                    json={"username": "abc", "email": "bad", "password": "longenough1"})
-    assert r.json()["error"]["message"] == "Invalid request: email: Invalid format"
+def test_validation_messages_are_plain_english_in_field_order():
+    r = client.post("/api/v1/auth/register", json={"username": "a b", "email": "bad", "password": ""})
+    assert r.json()["error"]["message"] == (
+        "Username can only use letters, numbers, dots (.), dashes (-) and underscores (_). "
+        "Enter a valid e-mail address, such as name@neduet.edu.pk. Password must be at least 8 characters.")
+    r = client.post("/api/v1/auth/login", json={"username": ""})
+    assert r.json()["error"]["message"] == "Username is required. Password is required."
 
 
 def test_sr02_malformed_email_rejected():
@@ -94,7 +97,7 @@ def test_sr02_malformed_email_rejected():
 
 def test_sr23_blank_remark_rejected(authed):
     r = authed.post("/api/v1/submissions/1/override", json={"new_verdict": "Human", "remark": "   "})
-    assert r.status_code == 422 and "remark" in r.json()["error"]["message"]
+    assert r.status_code == 422 and r.json()["error"]["message"] == "Remark is required."
 
 
 def _mini_app() -> FastAPI:

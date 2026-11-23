@@ -6,7 +6,8 @@ export const login = (username, password) =>
 export const register = (username, email, password) =>
   api('/auth/register', { method: 'POST', body: { username, email, password } })
 
-export const me = () => api('/auth/me')
+// Checked silently on page load: an old token just means "logged out", not a forced redirect
+export const me = () => api('/auth/me', { authRedirect: false })
 
 export const listAssignments = () => api('/assignments')
 

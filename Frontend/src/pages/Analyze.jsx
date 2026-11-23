@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Upload, FileCode2, Loader2, AlertCircle, CheckCircle2, X } from 'lucide-react'
 import { listAssignments, uploadFile, waitUntilComplete } from '../services/api'
@@ -18,12 +18,14 @@ export default function Analyze() {
   const [status, setStatus] = useState(null)
   const inputRef = useRef(null)
   const abortRef = useRef(null)
+  const [openedAt] = useState(() => Date.now())
 
   useEffect(() => {
     listAssignments()
       .then((list) => {
         setAssignments(list)
-        if (list[0]) setAssignmentId(String(list[0].assignment_id))
+        // Pick for the student only when there is no choice to make
+        if (list.length === 1) setAssignmentId(String(list[0].assignment_id))
       })
       .catch((err) => setError(err.message || 'Could not load assignments.'))
   }, [])
@@ -70,22 +72,36 @@ export default function Analyze() {
     abortRef.current?.abort()
     abortRef.current = new AbortController()
 
+    let ack
     try {
-      const ack = await uploadFile(assignmentId, file)
-      setAccepted(ack)
-      setStatus({ state: ack.state, message: ack.message })
+      ack = await uploadFile(assignmentId, file)
+    } catch (err) {
+      setError(err.message || 'Upload failed. Please try again.')
+      setLoading(false)
+      return
+    }
+    // The upload is done; analysis carries on in the background while we poll
+    setLoading(false)
+    setAccepted(ack)
+    setStatus({ state: ack.state, message: ack.message })
+    setFile(null)
+    if (inputRef.current) inputRef.current.value = ''
+    try {
       await waitUntilComplete(ack.submission_id, {
         signal: abortRef.current.signal,
         onUpdate: setStatus,
       })
     } catch (err) {
-      if (err.name !== 'AbortError') setError(err.message || 'Upload failed.')
-    } finally {
-      setLoading(false)
+      if (err.name !== 'AbortError') {
+        setStatus({ state: 'Processing', message: 'Still processing. Check History in a minute.' })
+      }
     }
   }
 
   const done = status?.state === 'Complete'
+  const chosen = assignments.find((a) => String(a.assignment_id) === assignmentId)
+  const isPastDue = (a) => a.due_date && Date.parse(a.due_date) < openedAt
+  const sizeLabel = (bytes) => (bytes < 1024 ? `${bytes} bytes` : `${(bytes / 1024).toFixed(1)} KB`)
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-20 pt-14 sm:px-6 sm:pt-16">
@@ -112,13 +128,26 @@ export default function Analyze() {
           onChange={(e) => setAssignmentId(e.target.value)}
           className="mt-2 w-full rounded-md border-[1.5px] border-border bg-white px-3 py-2.5 text-sm outline-none focus:border-accent"
         >
-          {assignments.length === 0 && <option value="">No assignments loaded</option>}
+          {assignments.length === 0 && <option value="">No assignments are open yet</option>}
+          {assignments.length > 1 && (
+            <option value="" disabled>
+              Choose an assignment…
+            </option>
+          )}
           {assignments.map((a) => (
             <option key={a.assignment_id} value={a.assignment_id}>
               {a.title}
+              {a.due_date ? ` · due ${formatWhen(a.due_date)}` : ''}
+              {isPastDue(a) ? ' (past due)' : ''}
             </option>
           ))}
         </select>
+        {chosen?.description && <p className="mt-2 text-sm text-ink-soft">{chosen.description}</p>}
+        {chosen && isPastDue(chosen) && (
+          <p className="mt-2 text-xs text-flag">
+            The due date has passed. You can still upload; your instructor will see the upload time.
+          </p>
+        )}
 
         <div
           onDragOver={(e) => {
@@ -151,7 +180,7 @@ export default function Analyze() {
             <div className="flex min-w-0 items-center gap-2">
               <FileCode2 className="shrink-0 text-accent" size={18} />
               <span className="truncate text-sm font-medium text-ink">{file.name}</span>
-              <span className="shrink-0 text-xs text-muted">{(file.size / 1024).toFixed(1)} KB</span>
+              <span className="shrink-0 text-xs text-muted">{sizeLabel(file.size)}</span>
             </div>
             <button
               type="button"
@@ -181,10 +210,13 @@ export default function Analyze() {
             </>
           ) : (
             <>
-              <Upload size={18} /> Upload file
+              <Upload size={18} /> {accepted ? 'Upload another file' : 'Upload file'}
             </>
           )}
         </button>
+        {!file && !loading && assignmentId && (
+          <p className="mt-2 text-center text-xs text-muted">Choose a .py file above to enable upload.</p>
+        )}
 
         {error && (
           <p className="mt-4 flex items-start gap-2 rounded-md bg-ai/10 px-3 py-2.5 text-sm text-ai">
@@ -214,8 +246,13 @@ export default function Analyze() {
                   <Loader2 size={16} className="mt-0.5 shrink-0 animate-spin text-accent" />
                 )}
                 <span>
-                  <span className="font-medium">{status.state}</span>
+                  <span className="font-medium">{done ? 'Analysis complete' : 'Analysing your file…'}</span>
                   <span className="mt-0.5 block text-ink-soft">{status.message}</span>
+                  {done && (
+                    <Link to={`/history/${accepted.submission_id}`} className="mt-2 inline-block text-sm font-medium text-accent hover:underline">
+                      View it in History →
+                    </Link>
+                  )}
                 </span>
               </p>
             )}

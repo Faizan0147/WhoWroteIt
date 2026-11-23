@@ -6,13 +6,15 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(getSession())
   const [ready, setReady] = useState(false)
+  const [expired, setExpired] = useState(false)
 
   useEffect(() => {
     let cancelled = false
     ;(async () => {
       const restored = await restoreSession()
       if (!cancelled) {
-        setUser(restored)
+        setUser(restored.user)
+        setExpired(restored.expired)
         setReady(true)
       }
     })()
@@ -24,6 +26,7 @@ export function AuthProvider({ children }) {
   const login = async (creds) => {
     const u = await loginUser(creds)
     setUser(u)
+    setExpired(false)
     return u
   }
 
@@ -39,7 +42,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, ready, login, signup, logout }}>
+    <AuthContext.Provider value={{ user, ready, expired, login, signup, logout }}>
       {children}
     </AuthContext.Provider>
   )

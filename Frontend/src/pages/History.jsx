@@ -97,7 +97,7 @@ export default function History() {
                       <span
                         className={`rounded-md px-2.5 py-1 text-xs font-semibold ${verdictClass(item.instructor_feedback.verdict)}`}
                       >
-                        {verdictLabel(item.instructor_feedback.verdict)}
+                        Reviewed: {verdictLabel(item.instructor_feedback.verdict)}
                       </span>
                     )
                   ) : (
@@ -108,7 +108,7 @@ export default function History() {
                           : 'bg-white text-ink-soft border border-border'
                       }`}
                     >
-                      {item.state}
+                      {item.state === 'Complete' ? 'Awaiting review' : 'Analysing…'}
                     </span>
                   )}
                   <ChevronRight size={18} className="text-muted" />

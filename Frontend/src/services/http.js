@@ -41,7 +41,7 @@ export function getStoredUser() {
 }
 
 /** Shared API client — relative URLs via Vite proxy; never invent response data. */
-export async function api(path, { method = 'GET', body, form, signal, retry429 = true } = {}) {
+export async function api(path, { method = 'GET', body, form, signal, retry429 = true, authRedirect = true } = {}) {
   const headers = {}
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
@@ -54,23 +54,31 @@ export async function api(path, { method = 'GET', body, form, signal, retry429 =
     payload = JSON.stringify(body)
   }
 
-  const res = await fetch(BASE + path, { method, headers, body: payload, signal })
+  let res
+  try {
+    res = await fetch(BASE + path, { method, headers, body: payload, signal })
+  } catch (err) {
+    if (err.name === 'AbortError') throw err
+    throw new ApiError(0, 'NETWORK_ERROR', 'Cannot reach the server. Check your connection and try again.')
+  }
 
   if (res.status === 204) return null
 
   if (res.status === 429 && retry429) {
     const wait = Number(res.headers.get('Retry-After') ?? 5)
     await new Promise((r) => setTimeout(r, wait * 1000))
-    return api(path, { method, body, form, signal, retry429: false })
+    return api(path, { method, body, form, signal, retry429: false, authRedirect })
   }
 
   const data = await res.json().catch(() => null)
   if (!res.ok) {
     const code = data?.error?.code ?? 'HTTP_ERROR'
-    const message = data?.error?.message ?? 'Something went wrong. Please try again.'
-    if (res.status === 401 && !path.startsWith('/auth/login')) {
+    let message = data?.error?.message ?? 'Something went wrong. Please try again.'
+    if (res.status === 429) message = 'You are doing that too often. Please wait a moment and try again.'
+    if (res.status >= 500) message = 'The server ran into a problem. Please try again in a moment.'
+    if (res.status === 401 && token && authRedirect && !path.startsWith('/auth/login')) {
       clearSession()
-      window.location.assign('/login')
+      window.location.assign('/login?expired=1')
     }
     throw new ApiError(res.status, code, message)
   }

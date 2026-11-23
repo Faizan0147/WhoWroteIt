@@ -13,7 +13,7 @@ class _WithRemark(BaseModel):
     @classmethod
     def remark_not_blank(cls, value: str) -> str:
         if not value.strip():
-            raise ValueError("remark must not be blank")
+            raise ValueError("Remark is required.")
         return value.strip()
 
 
