@@ -103,8 +103,36 @@ def accept_upload(db: Session, student: User, assignment_id: int, raw_filename: 
 
 
 def student_state(status: str) -> str:
-    """What a student may know: only whether analysis has finished, never the result."""
+    """What a student may know: only whether analysis has finished, never the model result."""
     return "Processing" if status == "Pending" else "Complete"
+
+
+def student_status_message(status: str, has_feedback: bool = False) -> str:
+    if status == "Pending":
+        return "Analysis is in progress."
+    if has_feedback or status == "Reviewed":
+        return "Your instructor has posted a review."
+    return "Analysis is complete. Waiting for your instructor’s review."
+
+
+def instructor_feedback_for(db: Session, submission: Submission):
+    """Latest Override or Escalate remark for the student. Never model confidence or plagiarism."""
+    from app.models import ReviewAction
+    from app.schemas.submissions import InstructorFeedback
+
+    action = db.scalar(
+        select(ReviewAction)
+        .where(ReviewAction.submission_id == submission.submission_id)
+        .order_by(ReviewAction.action_id.desc())
+        .limit(1))
+    if action is None:
+        return None
+    return InstructorFeedback(
+        action_type=action.action_type,
+        verdict=action.new_verdict,
+        remark=action.remark,
+        reviewed_at=action.created_at,
+    )
 
 
 def list_for_student(db: Session, student: User) -> list[tuple[Submission, str]]:

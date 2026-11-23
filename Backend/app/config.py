@@ -13,9 +13,9 @@ class Settings(BaseSettings):
     # Signs login tokens. Required: the app refuses to start without a long random value.
     jwt_secret: str = Field(min_length=32)
     jwt_expire_minutes: int = Field(default=480, ge=5, le=1440)  # 8 hours
-    # SR-03: this many wrong passwords in a row lock the account for this many minutes
+    # SR-03: this many wrong passwords in a row lock the account for this many seconds
     lockout_threshold: int = Field(default=5, ge=1, le=20)
-    lockout_minutes: int = Field(default=30, ge=1, le=1440)
+    lockout_seconds: int = Field(default=30, ge=1, le=86400)
     # SR-02: only institutional addresses may register. Comma-separated; subdomains are allowed.
     allowed_email_domains: str = "neduet.edu.pk"
 

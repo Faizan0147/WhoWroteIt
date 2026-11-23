@@ -1,32 +1,43 @@
-import http, { TOKEN_KEY } from './http'
-
-const USER_KEY = 'whowroteit_user'
+import {
+  login as apiLogin,
+  register as apiRegister,
+  me as apiMe,
+} from './api'
+import { setSession, clearSession, getStoredUser } from './http'
 
 export function getSession() {
-  try {
-    return JSON.parse(localStorage.getItem(USER_KEY)) || null
-  } catch {
-    return null
-  }
+  return getStoredUser()
 }
 
 export async function loginUser({ username, password }) {
-  const { data } = await http.post('/auth/login', { username: username.trim(), password })
-  localStorage.setItem(TOKEN_KEY, data.access_token)
-  localStorage.setItem(USER_KEY, JSON.stringify(data.user))
+  const data = await apiLogin(username.trim(), password)
+  setSession(data)
   return data.user
 }
 
 export async function signupUser({ username, email, password }) {
-  await http.post('/auth/register', {
-    username: username.trim(),
-    email: email.trim(),
-    password,
-  })
-  return loginUser({ username, password }) // register returns no token, so log in right after
+  await apiRegister(username.trim(), email.trim(), password)
+  return loginUser({ username, password })
+}
+
+export async function restoreSession() {
+  if (!localStorage.getItem('whowroteit_token')) return null
+  try {
+    const user = await apiMe()
+    localStorage.setItem('whowroteit_user', JSON.stringify(user))
+    return user
+  } catch {
+    clearSession()
+    return null
+  }
 }
 
 export function logoutUser() {
-  localStorage.removeItem(TOKEN_KEY)
-  localStorage.removeItem(USER_KEY)
+  clearSession()
+}
+
+export function homeForRole(role) {
+  if (role === 'Instructor') return '/assignments'
+  if (role === 'Admin') return '/assignments'
+  return '/analyze'
 }

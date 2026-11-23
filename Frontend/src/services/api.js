@@ -1,107 +1,65 @@
-import http from './http'
+import { api } from './http'
 
-const USE_MOCK = true
+export const login = (username, password) =>
+  api('/auth/login', { method: 'POST', body: { username, password } })
 
-const MOCK_RESULT = {
-  filename: 'assignment2_solver.py',
-  assignment_title: 'Sorting & Recursion Lab',
-  aggregate_verdict: 'Needs_Review',
-  aggregate_confidence: 0.74,
-  plagiarism_score: 38,
-  functions: [
-    {
-      name: 'merge_sort',
-      predicted_label: 'AI_Generated',
-      confidence_score: 0.91,
-      flagged: true,
-      needs_review: false,
-      line_count: 28,
-      snippet: 'def merge_sort(arr):\n    if len(arr) <= 1:\n        return arr\n    mid = len(arr) // 2\n    ...',
-    },
-    {
-      name: 'partition',
-      predicted_label: 'Human',
-      confidence_score: 0.82,
-      flagged: false,
-      needs_review: false,
-      line_count: 16,
-      snippet: 'def partition(a, lo, hi):\n    pivot = a[hi]\n    i = lo\n    for j in range(lo, hi):\n        ...',
-    },
-    {
-      name: 'quick_sort',
-      predicted_label: 'Human',
-      confidence_score: 0.58,
-      flagged: false,
-      needs_review: true,
-      line_count: 12,
-      snippet: 'def quick_sort(a, lo=0, hi=None):\n    if hi is None:\n        hi = len(a) - 1\n    ...',
-    },
-    {
-      name: 'demo',
-      predicted_label: 'Human',
-      confidence_score: 0.88,
-      flagged: false,
-      needs_review: false,
-      line_count: 8,
-      snippet: 'def demo():\n    data = [5, 1, 9, 3]\n    print(merge_sort(data))\n',
-    },
-  ],
-  similar_submissions: [
-    {
-      student: 's21xxxx',
-      similarity: 72,
-      matched_function: 'merge_sort',
-    },
-  ],
-}
+export const register = (username, email, password) =>
+  api('/auth/register', { method: 'POST', body: { username, email, password } })
 
-/** Analyze a .py file (mock demo or live upload when wired). */
-export async function analyzePythonFile({ file, assignmentId }) {
-  if (USE_MOCK) {
-    await new Promise((r) => setTimeout(r, 2200))
-    return {
-      ...MOCK_RESULT,
-      filename: file?.name || MOCK_RESULT.filename,
-      submission_id: `mock-${Date.now()}`,
-      assignment_id: assignmentId || 'mock-assignment',
-    }
-  }
+export const me = () => api('/auth/me')
 
+export const listAssignments = () => api('/assignments')
+
+export const getAssignment = (id) => api(`/assignments/${id}`)
+
+export const createAssignment = (body) =>
+  api('/assignments', { method: 'POST', body })
+
+export const updateAssignment = (id, body) =>
+  api(`/assignments/${id}`, { method: 'PATCH', body })
+
+export const deleteAssignment = (id) =>
+  api(`/assignments/${id}`, { method: 'DELETE' })
+
+export const uploadFile = (assignmentId, file) => {
   const form = new FormData()
   form.append('file', file)
-  const { data } = await http.post(`/assignments/${assignmentId}/submissions`, form, {
-    headers: { 'Content-Type': 'multipart/form-data' },
+  return api(`/assignments/${assignmentId}/submissions`, { method: 'POST', form })
+}
+
+export const submissionStatus = (id, opts) =>
+  api(`/submissions/${id}/status`, opts)
+
+export const mySubmissions = () => api('/me/submissions')
+
+export const queue = (assignmentId, params = {}) => {
+  const q = new URLSearchParams()
+  Object.entries(params).forEach(([k, v]) => {
+    if (v !== undefined && v !== null && v !== '') q.set(k, String(v))
   })
-  return data
+  const qs = q.toString()
+  return api(`/assignments/${assignmentId}/submissions${qs ? `?${qs}` : ''}`)
 }
 
-export async function listAssignments() {
-  if (USE_MOCK) {
-    await new Promise((r) => setTimeout(r, 300))
-    return [
-      {
-        assignment_id: 'a1',
-        title: 'Sorting & Recursion Lab',
-        description: 'Implement merge sort and quick sort.',
-        due_date: '2026-12-15',
-      },
-      {
-        assignment_id: 'a2',
-        title: 'Graph Traversal',
-        description: 'BFS / DFS on adjacency lists.',
-        due_date: '2026-12-22',
-      },
-    ]
-  }
+export const submissionDetail = (id) => api(`/submissions/${id}`)
 
-  const { data } = await http.get('/assignments')
-  return data
-}
+export const functionDetail = (id) => api(`/functions/${id}`)
 
-export async function getMySubmissions() {
-  if (USE_MOCK) {
-    return []
+export const overrideVerdict = (id, new_verdict, remark) =>
+  api(`/submissions/${id}/override`, { method: 'POST', body: { new_verdict, remark } })
+
+export const escalateSubmission = (id, remark) =>
+  api(`/submissions/${id}/escalate`, { method: 'POST', body: { remark } })
+
+export const reviewActions = (id) => api(`/submissions/${id}/review-actions`)
+
+/** Poll until Complete or aborted. Never faster than 2s (API rate limit). */
+export async function waitUntilComplete(submissionId, { signal, onUpdate } = {}) {
+  while (!signal?.aborted) {
+    const res = await submissionStatus(submissionId, { signal })
+    onUpdate?.(res)
+    if (res.state === 'Complete') return res
+    await new Promise((r) => setTimeout(r, 2000))
   }
-  const { data } = await http.get('/me/submissions')
-  return data
+  return null
 }

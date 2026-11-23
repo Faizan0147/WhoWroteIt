@@ -61,16 +61,16 @@ export default function Home() {
             className="mt-10 flex flex-wrap gap-3"
           >
             <Link
-              to="/analyze"
+              to="/login?role=student"
               className="inline-flex items-center gap-2 rounded-md bg-[#0c6b6b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#084848]"
             >
-              Open analyzer <ArrowRight size={17} />
+              Student login <ArrowRight size={17} />
             </Link>
             <Link
-              to="/about"
+              to="/login?role=instructor"
               className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/5 px-5 py-3 text-sm font-medium text-[#e8eef4] transition hover:border-white/40 hover:bg-white/10"
             >
-              How it works
+              Instructor login
             </Link>
           </motion.div>
         </div>

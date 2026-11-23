@@ -1,9 +1,13 @@
-"""Upload and processing status (SR-06 to SR-09). Nothing here reveals analysis results."""
+"""Upload and processing status (SR-06 to SR-09).
+
+Students never receive model analysis (confidence, features, plagiarism, function lists).
+After an instructor Override, they may see that human review (verdict + remark) only.
+"""
 from datetime import datetime
 
 from pydantic import BaseModel, Field
 
-from .common import OrmModel, StudentState, SubmissionStatus
+from .common import ActionType, OrmModel, StudentState, SubmissionStatus, Verdict
 
 
 class SubmissionAccepted(BaseModel):
@@ -17,6 +21,15 @@ class SubmissionAccepted(BaseModel):
     message: str = "File accepted. Analysis has started."
 
 
+class InstructorFeedback(BaseModel):
+    """Shown to the student after the instructor Override or Escalate (remark always; verdict on Override)."""
+
+    action_type: ActionType
+    verdict: Verdict | None = None
+    remark: str
+    reviewed_at: datetime
+
+
 class SubmissionStatusOut(BaseModel):
     """Poll this until `state` is `Complete`. Poll at most every 2 s (rate limit: 50 requests/min)."""
 
@@ -25,6 +38,9 @@ class SubmissionStatusOut(BaseModel):
     status: SubmissionStatus | None = Field(
         default=None, description="Full status, only for instructors and admins; null for students")
     message: str
+    instructor_feedback: InstructorFeedback | None = Field(
+        default=None,
+        description="Set when an instructor has overridden; otherwise null. Never includes model scores.")
 
 
 class StudentSubmissionOut(OrmModel):
@@ -36,3 +52,4 @@ class StudentSubmissionOut(OrmModel):
     filename: str
     upload_timestamp: datetime
     state: StudentState
+    instructor_feedback: InstructorFeedback | None = None

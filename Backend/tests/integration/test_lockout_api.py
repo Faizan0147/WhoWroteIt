@@ -32,17 +32,17 @@ def test_sr03_four_failures_do_not_lock(client, conn, user_id):
     assert login(client, PASSWORD).status_code == 200
 
 
-def test_sr03_fifth_failure_locks_for_30_minutes(client, conn, user_id):
+def test_sr03_fifth_failure_locks_for_30_seconds(client, conn, user_id):
     for _ in range(4):
         login(client, "wrong-password")
     r = login(client, "wrong-password")
     assert r.status_code == 403
     error = r.json()["error"]
-    assert error["code"] == "ACCOUNT_LOCKED" and "30 minutes" in error["message"]
+    assert error["code"] == "ACCOUNT_LOCKED" and "30 seconds" in error["message"]
     row = state(conn, user_id)
     assert row.failed_login_count == 0
     remaining = row.locked_until - datetime.now(UTC)
-    assert timedelta(minutes=29) < remaining <= timedelta(minutes=30)
+    assert timedelta(seconds=25) < remaining <= timedelta(seconds=30)
 
 
 def test_sr03_locked_account_refuses_even_the_right_password(client, conn, user_id):
@@ -61,13 +61,13 @@ def test_sr03_lock_expires_and_login_clears_it(client, conn, user_id):
     assert tuple(state(conn, user_id)) == (0, None)
 
 
-def test_message_counts_down_the_minutes_left(client, conn, user_id):
+def test_message_counts_down_the_time_left(client, conn, user_id):
     conn.execute(text("UPDATE users SET locked_until = now() + interval '61 seconds' WHERE user_id = :u"),
                  {"u": user_id})
     assert "2 minutes" in login(client, PASSWORD).json()["error"]["message"]
     conn.execute(text("UPDATE users SET locked_until = now() + interval '20 seconds' WHERE user_id = :u"),
                  {"u": user_id})
-    assert "1 minute." in login(client, PASSWORD).json()["error"]["message"]
+    assert "20 seconds" in login(client, PASSWORD).json()["error"]["message"]
 
 
 def test_sr03_only_consecutive_failures_count(client, conn, user_id):
@@ -101,7 +101,7 @@ def test_failed_logins_on_a_deactivated_account_still_count(client, conn, user_i
 def test_lockout_settings_are_configurable(client, conn, user_id, monkeypatch):
     from app.config import settings
     monkeypatch.setattr(settings, "lockout_threshold", 2)
-    monkeypatch.setattr(settings, "lockout_minutes", 5)
+    monkeypatch.setattr(settings, "lockout_seconds", 5)
     login(client, "wrong-password")
     r = login(client, "wrong-password")
-    assert r.json()["error"]["code"] == "ACCOUNT_LOCKED" and "5 minutes" in r.json()["error"]["message"]
+    assert r.json()["error"]["code"] == "ACCOUNT_LOCKED" and "5 seconds" in r.json()["error"]["message"]

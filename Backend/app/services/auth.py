@@ -46,10 +46,16 @@ def register_student(db: Session, data: RegisterRequest) -> User:
 
 
 def _locked(locked_until: datetime, now: datetime) -> AppError:
-    minutes = max(1, math.ceil((locked_until - now).total_seconds() / 60))
-    unit = "minute" if minutes == 1 else "minutes"
+    seconds = max(1, math.ceil((locked_until - now).total_seconds()))
+    if seconds < 60:
+        unit = "second" if seconds == 1 else "seconds"
+        wait = f"{seconds} {unit}"
+    else:
+        minutes = max(1, math.ceil(seconds / 60))
+        unit = "minute" if minutes == 1 else "minutes"
+        wait = f"{minutes} {unit}"
     return AppError(403, "ACCOUNT_LOCKED",
-                    f"Too many failed logins. This account is locked; try again in {minutes} {unit}.")
+                    f"Too many failed logins. This account is locked; try again in {wait}.")
 
 
 def _record_failure(db: Session, user: User, now: datetime) -> None:
@@ -59,7 +65,7 @@ def _record_failure(db: Session, user: User, now: datetime) -> None:
                           .values(failed_login_count=User.failed_login_count + 1)
                           .returning(User.failed_login_count)).scalar_one()
     if failures >= settings.lockout_threshold:
-        locked_until = now + timedelta(minutes=settings.lockout_minutes)
+        locked_until = now + timedelta(seconds=settings.lockout_seconds)
         db.execute(update(User).where(User.user_id == user.user_id)
                    .values(failed_login_count=0, locked_until=locked_until))
         db.commit()

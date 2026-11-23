@@ -98,7 +98,7 @@ def test_status_hides_the_result_from_students_only(api, conn):
     sid = api.upload("stu1").json()["submission_id"]
     student = api("stu1", "get", f"/api/v1/submissions/{sid}/status").json()
     assert student == {"submission_id": sid, "state": "Processing", "status": None,
-                       "message": "Analysis is in progress."}
+                       "message": "Analysis is in progress.", "instructor_feedback": None}
     assert api("inst1", "get", f"/api/v1/submissions/{sid}/status").json()["status"] == "Pending"
 
     conn.execute(text("UPDATE submissions SET status = 'Processed', aggregate_verdict = 'AI_Generated' "
@@ -116,4 +116,5 @@ def test_my_submissions_lists_own_uploads_newest_first(api, world):
     assert [r["submission_id"] for r in rows] == [second, first]
     assert rows[0]["assignment_title"] == "Lab 2" and rows[0]["state"] == "Processing"
     assert set(rows[0]) == {"submission_id", "assignment_id", "assignment_title", "filename",
-                            "upload_timestamp", "state"}
+                            "upload_timestamp", "state", "instructor_feedback"}
+    assert rows[0]["instructor_feedback"] is None

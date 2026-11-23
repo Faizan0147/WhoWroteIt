@@ -21,22 +21,22 @@ const steps = [
   {
     n: '04',
     title: 'Review',
-    body: 'Instructors open a risk-sorted queue, inspect functions and matches, then override or escalate. The system never closes the case alone.',
+    body: 'Instructors open a risk-sorted queue, inspect functions and matches, then override or escalate. When they override, the student can see that final review in History.',
   },
 ]
 
 const faqs = [
   {
     q: 'Does WhoWroteIt accuse students?',
-    a: 'No. It is decision support. High-confidence AI signals and plagiarism scores are inputs for instructors, not automatic penalties.',
+    a: 'No. It is decision support. Model scores and plagiarism matches help instructors; they are not automatic penalties.',
   },
   {
-    q: 'What makes a function “needs review”?',
-    a: 'When model confidence sits below the configured threshold (default 0.60), the function is marked for human eyes instead of a hard flag.',
+    q: 'What does “needs review” mean on a function?',
+    a: 'When model confidence is below the threshold (default 0.60), that function is marked uncertain for the instructor — not as a hard AI flag.',
   },
   {
-    q: 'Who can see results?',
-    a: 'Students can upload and track processing. Full verdicts, features, and plagiarism pairs are for the assignment’s instructor (and admins for read access).',
+    q: 'What can students see vs instructors?',
+    a: 'Students upload and track Processing → Complete. They do not see model confidence, function lists, or plagiarism. After an instructor Override, students can open History and see that final verdict plus the instructor’s remark. Full analysis detail stays on the instructor review screens.',
   },
 ]
 
@@ -76,7 +76,7 @@ export default function About() {
       </ol>
 
       <section className="mt-8 border-t border-border pt-14">
-        <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Questions instructors ask</h2>
+        <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Common questions</h2>
         <div className="mt-8 space-y-6">
           {faqs.map((f, i) => (
             <motion.div
@@ -94,9 +94,12 @@ export default function About() {
         </div>
       </section>
 
-      <div className="mt-16">
-        <Link to="/analyze" className="btn-primary">
-          Try the analyzer <ArrowRight size={17} />
+      <div className="mt-16 flex flex-wrap gap-3">
+        <Link to="/login?role=student" className="btn-primary">
+          Student login <ArrowRight size={17} />
+        </Link>
+        <Link to="/login?role=instructor" className="btn-ghost">
+          Instructor login
         </Link>
       </div>
     </div>

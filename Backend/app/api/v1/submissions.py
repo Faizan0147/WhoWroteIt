@@ -36,24 +36,29 @@ def upload_submission(assignment_id: int, file: Annotated[UploadFile, File()], u
 
 @router.get("/me/submissions", response_model=list[StudentSubmissionOut], responses=error_responses(401, 403))
 def my_submissions(user: StudentUser, db: DbSession) -> list[StudentSubmissionOut]:
-    """Students only: their own uploads, newest first, with processing state only, never verdicts."""
-    return [StudentSubmissionOut(submission_id=sub.submission_id, assignment_id=sub.assignment_id,
-                                 assignment_title=title, filename=sub.filename,
-                                 upload_timestamp=sub.upload_timestamp, state=service.student_state(sub.status))
-            for sub, title in service.list_for_student(db, user)]
+    """Students only: their own uploads, newest first. No model scores; instructor Override feedback if any."""
+    return [StudentSubmissionOut(
+        submission_id=sub.submission_id, assignment_id=sub.assignment_id,
+        assignment_title=title, filename=sub.filename,
+        upload_timestamp=sub.upload_timestamp, state=service.student_state(sub.status),
+        instructor_feedback=service.instructor_feedback_for(db, sub),
+    ) for sub, title in service.list_for_student(db, user)]
 
 
 @router.get("/submissions/{submission_id}/status", response_model=SubmissionStatusOut,
             responses=error_responses(401, 404))
 def submission_status(submission_id: int, user: CurrentUser, db: DbSession) -> SubmissionStatusOut:
     """Poll after upload (NFR-01). The owner student, the assignment's instructor, or an admin;
-    404 for anyone else (SR-04). Students see only `state`; `status` is null for them."""
+    404 for anyone else (SR-04). Students see `state` and optional instructor feedback; `status` is null for them."""
     sub = access.submission_for_view(db, user, submission_id)
     state = service.student_state(sub.status)
-    message = ("Analysis is in progress." if state == "Processing"
-               else "Analysis is complete. Your instructor will review the results.")
-    return SubmissionStatusOut(submission_id=sub.submission_id, state=state, message=message,
-                               status=None if user.role == "Student" else sub.status)
+    feedback = service.instructor_feedback_for(db, sub) if user.role == "Student" else None
+    return SubmissionStatusOut(
+        submission_id=sub.submission_id, state=state,
+        message=service.student_status_message(sub.status, has_feedback=feedback is not None),
+        status=None if user.role == "Student" else sub.status,
+        instructor_feedback=feedback,
+    )
 
 
 @router.get("/assignments/{assignment_id}/submissions", response_model=QueuePage,

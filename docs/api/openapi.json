@@ -64,7 +64,7 @@
           "auth"
         ],
         "summary": "Login",
-        "description": "Log in (SR-01). 401 `INVALID_CREDENTIALS`. 5 wrong passwords in a row lock the account for 30 minutes\n(SR-03): the 5th attempt and every attempt while locked get 403 `ACCOUNT_LOCKED`, with the minutes left in\nthe message. A correct password resets the count. 403 `ACCOUNT_INACTIVE` for a deactivated account.",
+        "description": "Log in (SR-01). 401 `INVALID_CREDENTIALS`. 5 wrong passwords in a row lock the account for 30 seconds\n(SR-03): the 5th attempt and every attempt while locked get 403 `ACCOUNT_LOCKED`, with the time left in\nthe message. A correct password resets the count. 403 `ACCOUNT_INACTIVE` for a deactivated account.",
         "operationId": "login_api_v1_auth_login_post",
         "requestBody": {
           "content": {
@@ -814,7 +814,7 @@
           "submissions"
         ],
         "summary": "My Submissions",
-        "description": "Students only: their own uploads, newest first, with processing state only, never verdicts.",
+        "description": "Students only: their own uploads, newest first. No model scores; instructor Override feedback if any.",
         "operationId": "my_submissions_api_v1_me_submissions_get",
         "responses": {
           "200": {
@@ -875,7 +875,7 @@
           "submissions"
         ],
         "summary": "Submission Status",
-        "description": "Poll after upload (NFR-01). The owner student, the assignment's instructor, or an admin;\n404 for anyone else (SR-04). Students see only `state`; `status` is null for them.",
+        "description": "Poll after upload (NFR-01). The owner student, the assignment's instructor, or an admin;\n404 for anyone else (SR-04). Students see `state` and optional instructor feedback; `status` is null for them.",
         "operationId": "submission_status_api_v1_submissions__submission_id__status_get",
         "security": [
           {
@@ -1818,6 +1818,51 @@
         ],
         "title": "FunctionVerdictOut"
       },
+      "InstructorFeedback": {
+        "properties": {
+          "action_type": {
+            "type": "string",
+            "enum": [
+              "Override",
+              "Escalate"
+            ],
+            "title": "Action Type"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Human",
+                  "AI_Generated",
+                  "Needs_Review"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict"
+          },
+          "remark": {
+            "type": "string",
+            "title": "Remark"
+          },
+          "reviewed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Reviewed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_type",
+          "remark",
+          "reviewed_at"
+        ],
+        "title": "InstructorFeedback",
+        "description": "Shown to the student after the instructor Override or Escalate (remark always; verdict on Override)."
+      },
       "LoginRequest": {
         "properties": {
           "username": {
@@ -2199,6 +2244,16 @@
               "Complete"
             ],
             "title": "State"
+          },
+          "instructor_feedback": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InstructorFeedback"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2428,6 +2483,17 @@
           "message": {
             "type": "string",
             "title": "Message"
+          },
+          "instructor_feedback": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InstructorFeedback"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when an instructor has overridden; otherwise null. Never includes model scores."
           }
         },
         "type": "object",

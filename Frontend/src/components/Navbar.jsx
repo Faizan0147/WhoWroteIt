@@ -3,13 +3,29 @@ import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, LogOut } from 'lucide-react'
 import { useAuth } from '../context/authcontext'
+import { homeForRole } from '../services/auth'
 
-const links = [
-  { to: '/', label: 'Home' },
-  { to: '/analyze', label: 'Analyze' },
-  { to: '/history', label: 'History' },
-  { to: '/about', label: 'About' },
-]
+function linksFor(role) {
+  if (role === 'Instructor' || role === 'Admin') {
+    return [
+      { to: '/', label: 'Home' },
+      { to: '/assignments', label: 'Assignments' },
+      { to: '/about', label: 'About' },
+    ]
+  }
+  if (role === 'Student') {
+    return [
+      { to: '/', label: 'Home' },
+      { to: '/analyze', label: 'Upload' },
+      { to: '/history', label: 'History' },
+      { to: '/about', label: 'About' },
+    ]
+  }
+  return [
+    { to: '/', label: 'Home' },
+    { to: '/about', label: 'About' },
+  ]
+}
 
 export default function Navbar() {
   const { user, logout } = useAuth()
@@ -17,6 +33,7 @@ export default function Navbar() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const onHero = pathname === '/'
+  const links = linksFor(user?.role)
 
   const handleLogout = () => {
     logout()
@@ -33,7 +50,11 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        <Link to="/" className="group flex items-baseline gap-2" onClick={() => setOpen(false)}>
+        <Link
+          to={user ? homeForRole(user.role) : '/'}
+          className="group flex items-baseline gap-2"
+          onClick={() => setOpen(false)}
+        >
           <span
             className={`font-display brand-mark text-xl font-semibold tracking-tight sm:text-2xl ${
               onHero ? 'text-[#f0f3f6]' : 'text-ink'
@@ -106,22 +127,22 @@ export default function Navbar() {
           ) : (
             <>
               <Link
-                to="/login"
+                to="/login?role=student"
                 className={`text-sm font-medium ${
                   onHero ? 'text-[#c5d0de] hover:text-white' : 'text-ink-soft hover:text-ink'
                 }`}
               >
-                Log in
+                Student
               </Link>
               <Link
-                to="/signup"
+                to="/login?role=instructor"
                 className={
                   onHero
                     ? 'inline-flex items-center rounded-md bg-[#0c6b6b] px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-[#084848]'
                     : 'btn-primary !px-3.5 !py-1.5 text-sm'
                 }
               >
-                Sign up
+                Instructor
               </Link>
             </>
           )}
@@ -182,18 +203,18 @@ export default function Navbar() {
                 ) : (
                   <div className="flex gap-2 px-1">
                     <Link
-                      to="/login"
+                      to="/login?role=student"
                       onClick={() => setOpen(false)}
                       className="btn-ghost flex-1 !py-2 text-sm"
                     >
-                      Log in
+                      Student
                     </Link>
                     <Link
-                      to="/signup"
+                      to="/login?role=instructor"
                       onClick={() => setOpen(false)}
                       className="btn-primary flex-1 !py-2 text-sm"
                     >
-                      Sign up
+                      Instructor
                     </Link>
                   </div>
                 )}

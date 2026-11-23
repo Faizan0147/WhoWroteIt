@@ -1,20 +1,45 @@
-import { createContext, useContext, useState } from 'react'
-import { loginUser, signupUser, logoutUser, getSession } from '../services/auth'
+import { createContext, useContext, useEffect, useState } from 'react'
+import { loginUser, signupUser, logoutUser, getSession, restoreSession } from '../services/auth'
 
 const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(getSession())
+  const [ready, setReady] = useState(false)
 
-  const login = async (creds) => setUser(await loginUser(creds))
-  const signup = async (data) => setUser(await signupUser(data))
+  useEffect(() => {
+    let cancelled = false
+    ;(async () => {
+      const restored = await restoreSession()
+      if (!cancelled) {
+        setUser(restored)
+        setReady(true)
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const login = async (creds) => {
+    const u = await loginUser(creds)
+    setUser(u)
+    return u
+  }
+
+  const signup = async (data) => {
+    const u = await signupUser(data)
+    setUser(u)
+    return u
+  }
+
   const logout = () => {
     logoutUser()
     setUser(null)
   }
 
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout }}>
+    <AuthContext.Provider value={{ user, ready, login, signup, logout }}>
       {children}
     </AuthContext.Provider>
   )

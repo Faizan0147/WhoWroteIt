@@ -6,9 +6,13 @@ import ProtectedRoute from './components/protectedroute'
 import Home from './pages/Home'
 import Analyze from './pages/Analyze'
 import History from './pages/History'
+import SubmissionStatus from './pages/SubmissionStatus'
 import About from './pages/About'
 import Auth from './pages/auth'
 import NotFound from './pages/NotFound'
+import Assignments from './pages/instructor/Assignments'
+import Queue from './pages/instructor/Queue'
+import SubmissionDetail from './pages/instructor/SubmissionDetail'
 
 function PageFade({ children }) {
   return (
@@ -67,7 +71,7 @@ export default function App() {
             <Route
               path="/analyze"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute roles={['Student']}>
                   <PageFade>
                     <Analyze />
                   </PageFade>
@@ -77,9 +81,49 @@ export default function App() {
             <Route
               path="/history"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute roles={['Student']}>
                   <PageFade>
                     <History />
+                  </PageFade>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/history/:submissionId"
+              element={
+                <ProtectedRoute roles={['Student']}>
+                  <PageFade>
+                    <SubmissionStatus />
+                  </PageFade>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/assignments"
+              element={
+                <ProtectedRoute roles={['Instructor', 'Admin']}>
+                  <PageFade>
+                    <Assignments />
+                  </PageFade>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/assignments/:assignmentId/queue"
+              element={
+                <ProtectedRoute roles={['Instructor', 'Admin']}>
+                  <PageFade>
+                    <Queue />
+                  </PageFade>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/submissions/:submissionId"
+              element={
+                <ProtectedRoute roles={['Instructor', 'Admin']}>
+                  <PageFade>
+                    <SubmissionDetail />
                   </PageFade>
                 </ProtectedRoute>
               }

@@ -1,8 +1,14 @@
-import { useState } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
+import { useMemo, useState } from 'react'
+import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Mail, Lock, User, Loader2, AlertCircle } from 'lucide-react'
 import { useAuth } from '../context/authcontext'
+import { homeForRole } from '../services/auth'
+
+function roleMatches(userRole, wanted) {
+  if (wanted === 'instructor') return userRole === 'Instructor' || userRole === 'Admin'
+  return userRole === 'Student'
+}
 
 function Field({ icon: Icon, ...props }) {
   return (
@@ -15,15 +21,76 @@ function Field({ icon: Icon, ...props }) {
 
 export default function Auth({ mode = 'login' }) {
   const isLogin = mode === 'login'
-  const { user, login, signup } = useAuth()
-  const location = useLocation()
-  const redirectTo = location.state?.from || '/analyze'
+  const { user, login, signup, logout } = useAuth()
+  const [params, setParams] = useSearchParams()
+  const role = params.get('role') === 'instructor' ? 'instructor' : 'student'
 
   const [form, setForm] = useState({ username: '', email: '', password: '', confirm: '' })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  if (user) return <Navigate to={redirectTo} replace />
+  const setRole = (next) => {
+    const nextParams = new URLSearchParams(params)
+    nextParams.set('role', next)
+    setParams(nextParams, { replace: true })
+    setError('')
+  }
+
+  const copy = useMemo(() => {
+    if (role === 'instructor') {
+      return {
+        title: isLogin ? 'Instructor log in' : 'Instructors don’t sign up here',
+        blurb: isLogin
+          ? 'Use the account created for you by an admin.'
+          : 'Instructor accounts are created by an admin. Switch to Log in, or choose Student to register.',
+        side: 'Open your assignments, review queue, and decide on flagged submissions.',
+      }
+    }
+    return {
+      title: isLogin ? 'Student log in' : 'Create student account',
+      blurb: isLogin
+        ? 'Upload coursework and track processing status.'
+        : 'Uses your @neduet.edu.pk email. New accounts are always Student.',
+      side: 'Submit .py files, watch Processing → Complete, and let instructors review the analysis.',
+    }
+  }, [role, isLogin])
+
+  // Same role already signed in → their dashboard
+  if (user && roleMatches(user.role, role)) {
+    return <Navigate to={homeForRole(user.role)} replace />
+  }
+
+  // Instructors cannot register — send them to login with instructor role selected
+  if (!isLogin && role === 'instructor') {
+    return <Navigate to="/login?role=instructor" replace />
+  }
+
+  // Different role already signed in → offer switch instead of dumping into Upload
+  if (user && !roleMatches(user.role, role)) {
+    return (
+      <div className="mx-auto max-w-md px-4 py-16">
+        <div className="panel p-8 text-center">
+          <h1 className="font-display text-2xl font-semibold text-ink">Switch account</h1>
+          <p className="mt-3 text-sm text-ink-soft">
+            You are signed in as <strong className="text-ink">{user.username}</strong> ({user.role}).
+            Log out to continue as {role === 'instructor' ? 'an instructor' : 'a student'}.
+          </p>
+          <div className="mt-6 flex flex-col gap-2">
+            <Link to={homeForRole(user.role)} className="btn-ghost w-full justify-center">
+              Stay as {user.role}
+            </Link>
+            <button
+              type="button"
+              className="btn-primary w-full"
+              onClick={() => logout()}
+            >
+              Log out and continue
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
@@ -63,11 +130,7 @@ export default function Auth({ mode = 'login' }) {
         <p className="font-display brand-mark text-4xl font-semibold text-ink">
           WhoWrote<span className="text-accent">It</span>
         </p>
-        <p className="mt-4 max-w-sm text-lg leading-relaxed text-ink-soft">
-          {isLogin
-            ? 'Sign in to upload coursework or open the instructor review queue.'
-            : 'Student registration uses your institutional email. Instructors are provisioned by an admin.'}
-        </p>
+        <p className="mt-4 max-w-sm text-lg leading-relaxed text-ink-soft">{copy.side}</p>
       </motion.div>
 
       <motion.div
@@ -76,22 +139,73 @@ export default function Auth({ mode = 'login' }) {
         transition={{ duration: 0.5 }}
         className="panel mx-auto w-full max-w-md p-8"
       >
-        <h1 className="font-display text-3xl font-semibold text-ink">
-          {isLogin ? 'Welcome back' : 'Create student account'}
-        </h1>
-        <p className="mt-2 text-sm text-muted">
-          {isLogin
-            ? 'Use your username and password.'
-            : 'Accounts created here are always Student role.'}
-        </p>
+        <div className="grid grid-cols-2 gap-2 rounded-md border border-border bg-surface/80 p-1">
+          <button
+            type="button"
+            onClick={() => setRole('student')}
+            className={`rounded px-3 py-2.5 text-sm font-semibold transition ${
+              role === 'student'
+                ? 'bg-accent text-white'
+                : 'text-ink-soft hover:bg-white hover:text-ink'
+            }`}
+          >
+            Student
+          </button>
+          <button
+            type="button"
+            onClick={() => setRole('instructor')}
+            className={`rounded px-3 py-2.5 text-sm font-semibold transition ${
+              role === 'instructor'
+                ? 'bg-accent text-white'
+                : 'text-ink-soft hover:bg-white hover:text-ink'
+            }`}
+          >
+            Instructor
+          </button>
+        </div>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+        <h1 className="font-display mt-6 text-3xl font-semibold text-ink">{copy.title}</h1>
+        <p className="mt-2 text-sm text-muted">{copy.blurb}</p>
+
+        {role === 'instructor' && isLogin && (
+          <p className="mt-3 rounded-md border border-border bg-accent-soft/50 px-3 py-2 text-xs text-ink-soft">
+            Demo instructor: <code className="font-mono text-accent">instructor1</code> /{' '}
+            <code className="font-mono text-accent">Instructor1!</code>
+          </p>
+        )}
+
+        <div className="mt-5 flex gap-2 text-sm">
+          <Link
+            to={`/login?role=${role}`}
+            className={`rounded-md px-3 py-1.5 font-medium ${
+              isLogin ? 'bg-white text-accent shadow-sm' : 'text-muted hover:text-ink'
+            }`}
+          >
+            Log in
+          </Link>
+          {role === 'student' ? (
+            <Link
+              to="/signup?role=student"
+              className={`rounded-md px-3 py-1.5 font-medium ${
+                !isLogin ? 'bg-white text-accent shadow-sm' : 'text-muted hover:text-ink'
+              }`}
+            >
+              Sign up
+            </Link>
+          ) : (
+            <span className="rounded-md px-3 py-1.5 text-muted" title="Instructors cannot self-register">
+              Sign up unavailable
+            </span>
+          )}
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <Field
             icon={User}
             name="username"
             value={form.username}
             onChange={update}
-            placeholder={isLogin ? 'Username / student ID' : 'Student ID (username)'}
+            placeholder={role === 'instructor' ? 'Instructor username' : 'Student ID (username)'}
             autoComplete="username"
           />
 
@@ -102,7 +216,7 @@ export default function Auth({ mode = 'login' }) {
               type="email"
               value={form.email}
               onChange={update}
-              placeholder="Institutional email"
+              placeholder="you@neduet.edu.pk"
               autoComplete="email"
             />
           )}
@@ -141,23 +255,12 @@ export default function Auth({ mode = 'login' }) {
                 <Loader2 size={16} className="animate-spin" /> Please wait…
               </>
             ) : isLogin ? (
-              'Log in'
+              role === 'instructor' ? 'Log in as instructor' : 'Log in as student'
             ) : (
-              'Create account'
+              'Create student account'
             )}
           </button>
         </form>
-
-        <p className="mt-6 text-center text-sm text-muted">
-          {isLogin ? "Don't have an account? " : 'Already have an account? '}
-          <Link
-            to={isLogin ? '/signup' : '/login'}
-            state={location.state}
-            className="font-medium text-accent hover:underline"
-          >
-            {isLogin ? 'Sign up' : 'Log in'}
-          </Link>
-        </p>
       </motion.div>
     </div>
   )
