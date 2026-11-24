@@ -65,6 +65,11 @@ def test_sr07_syntax_error_names_the_line_without_quoting_code():
     assert "line 4" in message and "secret_token" not in message
 
 
+def test_syntax_error_message_ends_with_one_punctuation_mark():
+    *_, message = _code("py2.py", b"print 'hello'\n")
+    assert message.endswith("?") and not message.endswith("?.")
+
+
 @pytest.mark.parametrize("raw, clean", [
     (r"C:\Users\me\Desktop\lab1.py", "lab1.py"), ("../../etc/lab1.py", "lab1.py"),
     ("lab\x001.py", "lab1.py"), ("  lab1.py  ", "lab1.py"), ("a" * 300 + ".py", ("a" * 300 + ".py")[-255:]),

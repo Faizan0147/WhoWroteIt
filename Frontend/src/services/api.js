@@ -79,13 +79,31 @@ export const adminChangeRole = (id, role, transferTo) =>
 export const adminDeactivateUser = (id, transferTo) =>
   api(`/admin/users/${id}/deactivate`, { method: 'POST', body: { transfer_to: transferTo ?? null } })
 
-/** Poll until Complete or aborted. Never faster than 2s (API rate limit). */
+/** Resolves once this browser tab is visible (or the signal aborts). Background tabs stop polling, so a
+ *  student with several tabs open does not use up the 50-requests-a-minute limit. */
+export function whenVisible(signal) {
+  return new Promise((resolve) => {
+    if (!document.hidden || signal?.aborted) return resolve()
+    const done = () => {
+      document.removeEventListener('visibilitychange', onChange)
+      signal?.removeEventListener('abort', done)
+      resolve()
+    }
+    const onChange = () => !document.hidden && done()
+    document.addEventListener('visibilitychange', onChange)
+    signal?.addEventListener('abort', done)
+  })
+}
+
+/** Poll until Complete or aborted: every 2 s for the first 20 s, then every 5 s; paused while the tab is hidden. */
 export async function waitUntilComplete(submissionId, { signal, onUpdate } = {}) {
-  while (!signal?.aborted) {
+  for (let polls = 0; !signal?.aborted; polls++) {
+    await whenVisible(signal)
+    if (signal?.aborted) break
     const res = await submissionStatus(submissionId, { signal })
     onUpdate?.(res)
     if (res.state === 'Complete') return res
-    await new Promise((r) => setTimeout(r, 2000))
+    await new Promise((r) => setTimeout(r, polls < 10 ? 2000 : 5000))
   }
   return null
 }

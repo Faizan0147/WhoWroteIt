@@ -10,8 +10,10 @@ from src import config
 def splits():
     cols = ["sample_id", "problem_id", "split_group", "label", "source",
             "code_sha1"]
-    return {s: pd.read_parquet(config.PROCESSED_DIR / f"{s}.parquet", columns=cols)
-            for s in config.SPLITS}
+    paths = {s: config.PROCESSED_DIR / f"{s}.parquet" for s in config.SPLITS}
+    if not all(p.exists() for p in paths.values()):
+        pytest.skip("data/processed/ is not in git: run run_pipeline.py first")
+    return {s: pd.read_parquet(p, columns=cols) for s, p in paths.items()}
 
 
 def test_no_problem_or_code_shared_between_splits(splits):

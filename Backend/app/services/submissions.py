@@ -67,7 +67,9 @@ def validate(raw_filename: str | None, data: bytes) -> ValidFile:
     parsed = parse_source(source, filename=filename)
     if not parsed.is_valid:
         if parsed.error_line is not None:
-            message = f"Syntax error on line {parsed.error_line}: {parsed.error_message}."
+            detail = parsed.error_message.rstrip()
+            end = "" if detail.endswith((".", "?", "!")) else "."
+            message = f"Syntax error on line {parsed.error_line}: {detail}{end}"
         else:
             message = "The file could not be parsed as Python."
         raise _rejected("SYNTAX_ERROR", message)

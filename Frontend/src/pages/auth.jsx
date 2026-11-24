@@ -27,6 +27,7 @@ function signupProblems({ username, email, password, confirm }) {
     problems.email = `Use your university e-mail ending in @${EMAIL_DOMAIN}.`
 
   if (password.length < 8) problems.password = 'Use at least 8 characters.'
+  else if (!password.trim()) problems.password = 'A password cannot be only spaces.'
   else if (password.length > 128) problems.password = 'Use at most 128 characters.'
 
   if (confirm !== password) problems.confirm = 'The passwords do not match.'

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react'
-import { getAssignment, queue } from '../../services/api'
+import { getAssignment, queue, whenVisible } from '../../services/api'
 import {
   verdictClass,
   verdictLabel,
@@ -49,14 +49,19 @@ export default function Queue() {
       .finally(() => setLoading(false))
   }, [fetchPage])
 
-  // While a file is still being analysed, refresh quietly every 5 s so its result appears on its own
+  // While a file is still being analysed, refresh quietly every 5 s (only while this tab is visible)
   const analysing = page.items.some((row) => row.status === 'Pending')
   useEffect(() => {
     if (!analysing) return undefined
-    const timer = setTimeout(() => {
-      fetchPage().then(setPage).catch(() => {})
+    const ctrl = new AbortController()
+    const timer = setTimeout(async () => {
+      await whenVisible(ctrl.signal)
+      if (!ctrl.signal.aborted) fetchPage().then(setPage).catch(() => {})
     }, 5000)
-    return () => clearTimeout(timer)
+    return () => {
+      clearTimeout(timer)
+      ctrl.abort()
+    }
   }, [analysing, page, fetchPage])
 
   const clearFilters = () => {

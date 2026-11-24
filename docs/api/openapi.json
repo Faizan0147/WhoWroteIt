@@ -173,7 +173,7 @@
           "assignments"
         ],
         "summary": "List Assignments",
-        "description": "Students: every assignment (to choose one for upload). Instructors: only their own. Admins: all.\nSoonest due date first; assignments without one last.",
+        "description": "Students: every assignment (to choose one for upload). Instructors: only their own. Admins: all.\nOpen assignments first (soonest due, then undated), then past-due ones, most recently due first.",
         "operationId": "list_assignments_api_v1_assignments_get",
         "responses": {
           "200": {
@@ -2110,6 +2110,11 @@
             "type": "integer",
             "title": "Instructor Id"
           },
+          "instructor_username": {
+            "type": "string",
+            "title": "Instructor Username",
+            "description": "Username of the owning instructor"
+          },
           "title": {
             "type": "string",
             "title": "Title"
@@ -2142,6 +2147,7 @@
         "required": [
           "assignment_id",
           "instructor_id",
+          "instructor_username",
           "title",
           "description",
           "due_date"

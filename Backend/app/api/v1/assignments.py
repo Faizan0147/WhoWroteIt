@@ -12,7 +12,7 @@ router = APIRouter(prefix="/assignments", tags=["assignments"], dependencies=req
 @router.get("", response_model=list[AssignmentOut], responses=error_responses(401))
 def list_assignments(user: CurrentUser, db: DbSession) -> list[AssignmentOut]:
     """Students: every assignment (to choose one for upload). Instructors: only their own. Admins: all.
-    Soonest due date first; assignments without one last."""
+    Open assignments first (soonest due, then undated), then past-due ones, most recently due first."""
     return [AssignmentOut.model_validate(a) for a in service.list_for(db, user)]
 
 

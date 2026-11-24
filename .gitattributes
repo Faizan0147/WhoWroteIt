@@ -3,3 +3,7 @@
 *.png binary
 *.gz binary
 *.joblib binary
+
+# Data files are hashed and measured byte for byte: keep them exactly as committed (LF) on every OS
+*.csv -text
+*.sha256 -text

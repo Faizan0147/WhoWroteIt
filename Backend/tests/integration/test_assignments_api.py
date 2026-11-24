@@ -76,19 +76,30 @@ def test_database_enforces_unique_title_too(conn, as_user):
                      {"i": inst.user_id})
 
 
-def test_list_is_scoped_by_role_and_sorted_by_due_date(as_user):
+def test_list_is_scoped_by_role_and_sorted_open_first(as_user):
     inst1, inst2 = as_user("inst1"), as_user("inst2")
     later = (datetime.now(UTC) + timedelta(days=30)).isoformat()
+    long_ago = (datetime.now(UTC) - timedelta(days=30)).isoformat()
     inst1("post", "", json={"title": "Undated"})
     inst1("post", "", json={"title": "Later", "due_date": later})
     inst1("post", "", json={"title": "Soon", "due_date": FUTURE})
+    for title, due in (("Long past", long_ago), ("Just past", PAST)):
+        made = inst1("post", "", json={"title": title}).json()
+        inst1("patch", f"/{made['assignment_id']}", json={"due_date": due})
     inst2("post", "", json={"title": "Other"})
 
-    assert [a["title"] for a in inst1("get", "").json()] == ["Soon", "Later", "Undated"]
+    # open ones by soonest due, undated after them, then past-due ones, most recently due first
+    assert [a["title"] for a in inst1("get", "").json()] == ["Soon", "Later", "Undated", "Just past", "Long past"]
     assert [a["title"] for a in inst2("get", "").json()] == ["Other"]
-    everything = {"Soon", "Later", "Undated", "Other"}
+    everything = {"Soon", "Later", "Undated", "Just past", "Long past", "Other"}
     for role in ("Student", "Admin"):
         assert {a["title"] for a in as_user(role.lower(), role)("get", "").json()} == everything
+
+
+def test_assignments_name_their_owner(as_user):
+    as_user("owner1")("post", "", json={"title": "Owned"})
+    (row,) = as_user("admin1", "Admin")("get", "").json()
+    assert row["instructor_username"] == "owner1"
 
 
 def test_sr25_edit_changes_only_sent_fields(as_user):

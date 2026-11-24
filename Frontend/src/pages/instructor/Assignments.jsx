@@ -66,7 +66,7 @@ export default function Assignments() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 pb-20 pt-14 sm:px-6 sm:pt-16">
-      <p className="text-sm font-medium uppercase tracking-[0.14em] text-accent">Instructor</p>
+      <p className="text-sm font-medium uppercase tracking-[0.14em] text-accent">{canWrite ? 'Instructor' : user?.role}</p>
       <h1 className="font-display mt-2 text-4xl font-semibold tracking-tight text-ink">
         Assignments
       </h1>
@@ -152,6 +152,7 @@ export default function Assignments() {
                 {a.description && <p className="mt-1 break-words text-sm text-ink-soft">{a.description}</p>}
                 <p className="mt-2 text-xs text-muted">
                   Due {a.due_date ? formatWhen(a.due_date) : '—'}
+                  {!canWrite && <> · Owner <span className="font-medium text-ink-soft">{a.instructor_username}</span></>}
                 </p>
               </div>
               <div className="flex items-center gap-2">

@@ -58,8 +58,8 @@ def test_sr02_non_institutional_email_rejected(client):
     assert r.status_code == 422 and r.json()["error"]["code"] == "INVALID_EMAIL_DOMAIN"
 
 
-@pytest.mark.parametrize("field, value", [("password", "seven77"), ("username", "has space"),
-                                          ("username", "ab")])
+@pytest.mark.parametrize("field, value", [("password", "seven77"), ("password", " " * 8),
+                                          ("username", "has space"), ("username", "ab")])
 def test_sr02_invalid_fields_rejected_with_reason(client, field, value):
     r = client.post("/api/v1/auth/register", json={**STUDENT, field: value})
     assert r.status_code == 422 and field in r.json()["error"]["message"].lower()

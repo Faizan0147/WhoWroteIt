@@ -4,6 +4,7 @@ from unittest.mock import MagicMock
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from app.api.deps import get_current_user
 from app.core.errors import AppError
@@ -169,3 +170,8 @@ def test_admin_deactivate_self_endpoint_returns_409(admin_client):
     r = admin_client.post("/api/v1/admin/users/1/deactivate")
     assert r.status_code == 409
     assert r.json()["error"]["code"] == "CANNOT_CHANGE_OWN_ACCOUNT"
+
+
+def test_create_user_refuses_a_password_of_only_spaces():
+    with pytest.raises(ValidationError, match="only spaces"):
+        CreateUserRequest(username="inst9", email="inst9@neduet.edu.pk", password=" " * 8, role="Instructor")

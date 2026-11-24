@@ -1,9 +1,9 @@
 """Assignments (SR-25): create, list, view, edit and delete. Access rules live in `access.py`."""
 from datetime import UTC, datetime
 
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import AppError
 from app.models import Assignment, Submission, User
@@ -34,11 +34,14 @@ def _save(db: Session, assignment: Assignment) -> Assignment:
 
 
 def list_for(db: Session, user: User) -> list[Assignment]:
-    """Instructors see their own; students and admins see all. Soonest due first, undated last."""
-    query = select(Assignment)
+    """Instructors see their own; students and admins see all. Open ones first (soonest due, then undated),
+    then past-due ones, most recently due first."""
+    past = Assignment.due_date < datetime.now(UTC)
+    query = select(Assignment).options(selectinload(Assignment.instructor))
     if user.role == "Instructor":
         query = query.where(Assignment.instructor_id == user.user_id)
-    query = query.order_by(Assignment.due_date.asc().nulls_last(), Assignment.assignment_id.desc())
+    query = query.order_by(case((past, 1), else_=0), case((past, None), else_=Assignment.due_date).asc().nulls_last(),
+                           Assignment.due_date.desc(), Assignment.assignment_id.desc())
     return list(db.scalars(query))
 
 

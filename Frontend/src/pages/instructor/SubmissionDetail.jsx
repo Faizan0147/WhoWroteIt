@@ -23,6 +23,7 @@ import {
 // Long files: list the first functions and fold the source, so the page stays quick to use
 const FIRST_FUNCTIONS = 20
 const LONG_SOURCE_LINES = 150
+const REMARK_MAX = 2000 // same limit as the API
 
 export default function SubmissionDetail() {
   const { submissionId } = useParams()
@@ -184,10 +185,16 @@ export default function SubmissionDetail() {
           <textarea
             className="input min-h-[80px]"
             placeholder="Remark (optional when accepting)"
+            aria-label="Remark"
+            aria-describedby="remark-count"
+            maxLength={REMARK_MAX}
             value={remark}
             onChange={(e) => setRemark(e.target.value)}
             disabled={locked}
           />
+          <p id="remark-count" className={`-mt-2 text-right text-xs tabular-nums ${remark.length >= REMARK_MAX ? 'text-ai' : 'text-muted'}`}>
+            {remark.length} / {REMARK_MAX}
+          </p>
 
           <div className="flex flex-wrap items-center gap-2">
             <button

@@ -1,9 +1,13 @@
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import CheckConstraint, ForeignKey, Identity, Index, String, Text, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
+
+if TYPE_CHECKING:
+    from .users import User
 
 
 class Assignment(Base):
@@ -15,6 +19,12 @@ class Assignment(Base):
     title: Mapped[str] = mapped_column(String(150))
     description: Mapped[str | None] = mapped_column(Text)
     due_date: Mapped[datetime | None]
+
+    instructor: Mapped["User"] = relationship()
+
+    @property
+    def instructor_username(self) -> str:
+        return self.instructor.username
 
     __table_args__ = (
         CheckConstraint("btrim(title) <> ''", name="title_not_blank"),

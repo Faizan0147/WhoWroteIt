@@ -42,6 +42,7 @@ class AssignmentUpdate(BaseModel):
 class AssignmentOut(OrmModel):
     assignment_id: int
     instructor_id: int
+    instructor_username: str = Field(description="Username of the owning instructor")
     title: str
     description: str | None
     due_date: AwareDatetime | None
