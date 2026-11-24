@@ -112,7 +112,7 @@ export default function Analyze() {
         </h1>
         <p className="mt-3 max-w-xl text-ink-soft">
           Choose an assignment and upload a <code className="rounded bg-white/70 px-1.5 py-0.5 text-sm">.py</code>{' '}
-          file. You will see processing status only — instructors review the analysis.
+          file. Your instructor reviews the analysis; you will see their decision in History.
         </p>
       </motion.div>
 
@@ -136,7 +136,7 @@ export default function Analyze() {
           )}
           {assignments.map((a) => (
             <option key={a.assignment_id} value={a.assignment_id}>
-              {a.title}
+              {a.title} · {a.instructor_username}
               {a.due_date ? ` · due ${formatWhen(a.due_date)}` : ''}
               {isPastDue(a) ? ' (past due)' : ''}
             </option>

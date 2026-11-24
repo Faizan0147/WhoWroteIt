@@ -16,7 +16,7 @@ def filter_submissions(submissions: Iterable[dict],
                        date_from=None, date_to=None,
                        owned_assignment_ids: set[int] | None = None) -> list:
     if date_from and date_to and _to_date(date_from) > _to_date(date_to):
-        raise ValueError("date_from must not be after date_to")
+        raise ValueError("The start date must be on or before the end date.")
 
     rows = []
     for s in submissions:

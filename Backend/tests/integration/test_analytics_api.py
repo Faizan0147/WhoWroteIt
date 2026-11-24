@@ -40,7 +40,8 @@ def test_empty_analytics_report(as_user):
 def test_invalid_date_range_returns_422(as_user):
     r = as_user("inst1")("get", params={"date_from": "2026-11-20", "date_to": "2026-11-10"})
     assert r.status_code == 422, r.text
-    assert r.json()["error"]["code"] == "INVALID_DATE_RANGE"
+    assert r.json()["error"] == {"code": "INVALID_DATE_RANGE",
+                                 "message": "The start date must be on or before the end date."}
 
 
 def test_other_instructor_assignment_returns_404(as_user, conn):

@@ -61,7 +61,10 @@ export default function Analytics() {
           <select className="input input-plain mt-1" value={assignmentId} onChange={(e) => setAssignmentId(e.target.value)}>
             <option value="">All assignments</option>
             {assignments.map((a) => (
-              <option key={a.assignment_id} value={a.assignment_id}>{a.title}</option>
+              <option key={a.assignment_id} value={a.assignment_id}>
+                {a.title}
+                {user?.role === 'Admin' ? ` · ${a.instructor_username}` : ''}
+              </option>
             ))}
           </select>
         </label>
