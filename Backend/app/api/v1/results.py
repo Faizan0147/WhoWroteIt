@@ -41,7 +41,8 @@ def accept_verdict(submission_id: Id, body: AcceptRequest, user: InstructorUser,
              responses=error_responses(401, 403, 404, 409, 422))
 def override_verdict(submission_id: Id, body: OverrideRequest, user: InstructorUser,
                      db: DbSession) -> ReviewActionOut:
-    """Owner instructor only (SR-23); admins get 403. A remark is required. The submission then shows
+    """Owner instructor only (SR-23); admins get 403. A remark is required, and `new_verdict` is Human or
+    AI_Generated (to defer a decision, flag the file instead). The submission then shows
     `new_verdict` and becomes `Reviewed`; the record keeps the system's original verdict. Can be repeated
     (the latest override wins). 409 `NOT_PROCESSED` while still Pending."""
     submission = access.submission_for_review(db, user, submission_id)

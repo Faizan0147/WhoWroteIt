@@ -1215,7 +1215,7 @@
           "review"
         ],
         "summary": "Override Verdict",
-        "description": "Owner instructor only (SR-23); admins get 403. A remark is required. The submission then shows\n`new_verdict` and becomes `Reviewed`; the record keeps the system's original verdict. Can be repeated\n(the latest override wins). 409 `NOT_PROCESSED` while still Pending.",
+        "description": "Owner instructor only (SR-23); admins get 403. A remark is required, and `new_verdict` is Human or\nAI_Generated (to defer a decision, flag the file instead). The submission then shows\n`new_verdict` and becomes `Reviewed`; the record keeps the system's original verdict. Can be repeated\n(the latest override wins). 409 `NOT_PROCESSED` while still Pending.",
         "operationId": "override_verdict_api_v1_submissions__submission_id__override_post",
         "security": [
           {
@@ -2656,8 +2656,7 @@
             "type": "string",
             "enum": [
               "Human",
-              "AI_Generated",
-              "Needs_Review"
+              "AI_Generated"
             ],
             "title": "New Verdict"
           }
@@ -2668,7 +2667,7 @@
           "new_verdict"
         ],
         "title": "OverrideRequest",
-        "description": "The original system verdict is kept in the audit record; the submission becomes Reviewed."
+        "description": "The original system verdict is kept in the audit record; the submission becomes Reviewed.\nAn override is a decision, so it must be Human or AI_Generated; to defer, flag the file instead."
       },
       "QueueItem": {
         "properties": {

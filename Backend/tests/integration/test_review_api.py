@@ -60,9 +60,9 @@ def test_sr23_override_records_original_and_marks_reviewed(api, conn, world):
 
 def test_sr23_re_override_keeps_the_system_verdict(api, conn, world):
     override(api, "Human")
-    second = override(api, "Needs_Review", "Second opinion requested.").json()
+    second = override(api, "AI_Generated", "Changed my mind after the viva.").json()
     assert second["original_verdict"] == "AI_Generated"   # not the first override's "Human"
-    assert _submission(conn, world["done"]).aggregate_verdict == "Needs_Review"
+    assert _submission(conn, world["done"]).aggregate_verdict == "AI_Generated"
 
 
 def test_confirming_the_system_verdict_is_allowed(api, conn, world):
@@ -72,7 +72,8 @@ def test_confirming_the_system_verdict_is_allowed(api, conn, world):
 
 
 @pytest.mark.parametrize("body", [{"new_verdict": "Human"}, {"new_verdict": "Human", "remark": "   "},
-                                  {"new_verdict": "Guilty", "remark": "x"}, {"remark": "no verdict"}])
+                                  {"new_verdict": "Guilty", "remark": "x"}, {"remark": "no verdict"},
+                                  {"new_verdict": "Needs_Review", "remark": "Not sure yet"}])
 def test_sr23_override_needs_a_remark_and_a_valid_verdict(api, conn, world, body):
     r = api("inst1", "post", "/api/v1/submissions/{done}/override", json=body)
     assert r.status_code == 422

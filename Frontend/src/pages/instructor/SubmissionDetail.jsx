@@ -20,6 +20,10 @@ import {
   INVESTIGATION_BADGE,
 } from '../../services/verdicts'
 
+// Long files: list the first functions and fold the source, so the page stays quick to use
+const FIRST_FUNCTIONS = 20
+const LONG_SOURCE_LINES = 150
+
 export default function SubmissionDetail() {
   const { submissionId } = useParams()
   const { user } = useAuth()
@@ -32,6 +36,7 @@ export default function SubmissionDetail() {
   const [newVerdict, setNewVerdict] = useState('Human')
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState('')
+  const [showAll, setShowAll] = useState(false)
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -113,9 +118,11 @@ export default function SubmissionDetail() {
   const alreadyAccepted = actions.at(-1)?.action_type === 'Accept'
   const locked = detail.is_processing || busy
   const hasRemark = Boolean(remark.trim())
+  const shownFunctions = showAll ? detail.functions : detail.functions.slice(0, FIRST_FUNCTIONS)
+  const sourceLines = detail.source_code.split('\n').length
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-20 pt-14 sm:px-6 sm:pt-16">
+    <div className="mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pt-16">
       <Link
         to={`/assignments/${detail.assignment_id}/queue`}
         className="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-ink"
@@ -163,86 +170,11 @@ export default function SubmissionDetail() {
         </p>
       )}
 
-      <section className="mt-10">
-        <h2 className="font-display text-xl font-semibold text-ink">Per function</h2>
-        <ul className="mt-3 space-y-3">
-          {detail.functions.map((fn) => {
-            const v = fn.verdict
-            const display =
-              v?.needs_review && !v?.flagged
-                ? 'Needs_Review'
-                : v?.predicted_label ?? null
-            return (
-              <li key={fn.function_id}>
-                <Link
-                  to={`/functions/${fn.function_id}`}
-                  className="panel flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition hover:border-accent/40"
-                >
-                  <div className="min-w-0">
-                    <code className="break-all font-mono text-sm font-semibold text-ink">{fn.function_name}</code>
-                    <span className="ml-2 text-xs text-muted">
-                      lines {fn.start_line}–{fn.end_line}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {v?.flagged && <span className="text-xs font-medium text-ai">Flagged</span>}
-                    <span className={`rounded px-2 py-0.5 text-xs font-semibold ${verdictClass(display)}`}>
-                      {verdictLabel(display)}
-                    </span>
-                    <span className="text-xs tabular-nums text-muted">
-                      {v ? confidencePct(v.confidence_score) : '—'}
-                    </span>
-                    <ChevronRight size={16} className="text-muted" aria-hidden="true" />
-                  </div>
-                </Link>
-              </li>
-            )
-          })}
-          {detail.functions.length === 0 && (
-            <li className="text-sm text-muted">No functions extracted.</li>
-          )}
-        </ul>
-      </section>
-
-      {detail.similar_submissions?.length > 0 && (
-        <section className="panel mt-10 p-5">
-          <h2 className="font-display flex items-center gap-2 text-xl font-semibold text-ink">
-            <GitCompare size={18} className="text-accent" /> Similar submissions
-          </h2>
-          <ul className="mt-3 space-y-2">
-            {detail.similar_submissions.map((s) => (
-              <li key={s.other_submission_id}>
-                <Link
-                  to={`/submissions/${s.other_submission_id}`}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent-soft/40"
-                >
-                  <span className="text-ink-soft">
-                    Student <strong className="text-ink">{s.other_student_username}</strong>
-                    {s.is_flagged ? ' · possible plagiarism' : ''}
-                    {s.matched_functions?.length > 0 && (
-                      <>
-                        {' '}
-                        · {s.matched_functions.length} matching function{s.matched_functions.length === 1 ? '' : 's'}
-                      </>
-                    )}
-                  </span>
-                  <span className="font-semibold tabular-nums text-flag">{Math.round(s.similarity_score)}% similar</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section className="mt-10">
-        <h2 className="font-display text-xl font-semibold text-ink">Source</h2>
-        <pre className="mt-3 overflow-x-auto rounded-lg border border-border bg-[#12151c] px-4 py-3 font-mono text-[11px] leading-5 text-[#9aa8bc]">
-          {detail.source_code}
-        </pre>
-      </section>
-
+      {/* Evidence on the left; the decision stays in view on the right (on phones it comes first) */}
+      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
+        <aside className="space-y-8 lg:sticky lg:top-20 lg:order-last lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
       {canReview && (
-        <section className="panel mt-10 space-y-3 p-5">
+        <section className="panel space-y-3 p-5">
           <h2 className="font-display text-xl font-semibold text-ink">Review</h2>
           <p className="text-sm text-ink-soft">
             {detail.is_processing
@@ -318,7 +250,7 @@ export default function SubmissionDetail() {
         </section>
       )}
 
-      <section className="mt-10">
+      <section>
         <h2 className="font-display text-xl font-semibold text-ink">Audit trail</h2>
         {actions.length === 0 ? (
           <p className="mt-2 text-sm text-muted">No review actions yet.</p>
@@ -340,6 +272,100 @@ export default function SubmissionDetail() {
           </ul>
         )}
       </section>
+        </aside>
+        <div className="min-w-0">
+      <section>
+        <h2 className="font-display text-xl font-semibold text-ink">
+          Per function{' '}
+          <span className="font-sans text-sm font-normal text-muted">({detail.functions.length})</span>
+        </h2>
+        <ul className="mt-3 space-y-3">
+          {shownFunctions.map((fn) => {
+            const v = fn.verdict
+            const display =
+              v?.needs_review && !v?.flagged
+                ? 'Needs_Review'
+                : v?.predicted_label ?? null
+            return (
+              <li key={fn.function_id}>
+                <Link
+                  to={`/functions/${fn.function_id}`}
+                  className="panel flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition hover:border-accent/40"
+                >
+                  <div className="min-w-0">
+                    <code className="break-all font-mono text-sm font-semibold text-ink">{fn.function_name}</code>
+                    <span className="ml-2 text-xs text-muted">
+                      lines {fn.start_line}–{fn.end_line}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {v?.flagged && <span className="text-xs font-medium text-ai">Flagged</span>}
+                    <span className={`rounded px-2 py-0.5 text-xs font-semibold ${verdictClass(display)}`}>
+                      {verdictLabel(display)}
+                    </span>
+                    <span className="text-xs tabular-nums text-muted">
+                      {v ? confidencePct(v.confidence_score) : '—'}
+                    </span>
+                    <ChevronRight size={16} className="text-muted" aria-hidden="true" />
+                  </div>
+                </Link>
+              </li>
+            )
+          })}
+          {detail.functions.length === 0 && (
+            <li className="text-sm text-muted">No functions extracted.</li>
+          )}
+        </ul>
+        {detail.functions.length > FIRST_FUNCTIONS && (
+          <button type="button" className="btn-ghost mt-3 !py-2 text-sm" onClick={() => setShowAll(!showAll)}>
+            {showAll ? 'Show fewer' : `Show all ${detail.functions.length} functions`}
+          </button>
+        )}
+      </section>
+
+      {detail.similar_submissions?.length > 0 && (
+        <section className="panel mt-10 p-5">
+          <h2 className="font-display flex items-center gap-2 text-xl font-semibold text-ink">
+            <GitCompare size={18} className="text-accent" /> Similar submissions
+          </h2>
+          <ul className="mt-3 space-y-2">
+            {detail.similar_submissions.map((s) => (
+              <li key={s.other_submission_id}>
+                <Link
+                  to={`/submissions/${s.other_submission_id}`}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent-soft/40"
+                >
+                  <span className="text-ink-soft">
+                    Student <strong className="text-ink">{s.other_student_username}</strong>
+                    {s.is_flagged ? ' · possible plagiarism' : ''}
+                    {s.matched_functions?.length > 0 && (
+                      <>
+                        {' '}
+                        · {s.matched_functions.length} matching function{s.matched_functions.length === 1 ? '' : 's'}
+                      </>
+                    )}
+                  </span>
+                  <span className="font-semibold tabular-nums text-flag">{Math.round(s.similarity_score)}% similar</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="mt-10">
+        <details open={sourceLines <= LONG_SOURCE_LINES}>
+          <summary className="cursor-pointer font-display text-xl font-semibold text-ink">
+            Source <span className="font-sans text-sm font-normal text-muted">({sourceLines} lines)</span>
+          </summary>
+          <pre className="mt-3 max-h-[70vh] overflow-auto rounded-lg border border-border bg-[#12151c] px-4 py-3 font-mono text-[11px] leading-5 text-[#9aa8bc]">
+          {detail.source_code}
+        </pre>
+        </details>
+      </section>
+
+        </div>
+      </div>
     </div>
   )
 }

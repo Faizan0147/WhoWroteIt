@@ -3,7 +3,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field, field_validator
 
-from .common import ActionType, OrmModel, Verdict
+from .common import ActionType, Label, OrmModel, Verdict
 
 
 class _WithRemark(BaseModel):
@@ -18,9 +18,10 @@ class _WithRemark(BaseModel):
 
 
 class OverrideRequest(_WithRemark):
-    """The original system verdict is kept in the audit record; the submission becomes Reviewed."""
+    """The original system verdict is kept in the audit record; the submission becomes Reviewed.
+    An override is a decision, so it must be Human or AI_Generated; to defer, flag the file instead."""
 
-    new_verdict: Verdict
+    new_verdict: Label
 
 
 class EscalateRequest(_WithRemark):
